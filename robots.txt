@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://yanellegit.github.io/personal_portfolio_yanelle/sitemap.xml

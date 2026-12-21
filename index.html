@@ -3,16 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Yanelle Tan | Web Designer & Developer</title>
-  
-  <!-- Tailwind CSS CDN -->
+  <title>Mianelle Tan | Web Designer for Clinics and Small Businesses</title>
+  <meta name="description" content="Mianelle Tan designs fast, mobile-friendly websites for dental practices, clinics and small businesses, and automates inquiries and follow-up. See her portfolio and get in touch." />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://yanellegit.github.io/personal_portfolio_yanelle/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Mianelle Tan | Web Designer for Clinics and Small Businesses" />
+  <meta property="og:description" content="Websites that book clients, with inquiries and follow-up automated." />
+  <meta property="og:image" content="https://yanellegit.github.io/personal_portfolio_yanelle/img/laura-hockey.webp" />
+
+  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- FontAwesome Icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
-  <!-- Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <!-- Google Fonts: Nunito, Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Nunito:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
 
   <script>
     tailwind.config = {
@@ -20,776 +25,2248 @@
       theme: {
         extend: {
           fontFamily: {
-            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-            heading: ['"Space Grotesk"', 'sans-serif'],
+            sans: ['Nunito', '"Plus Jakarta Sans"', 'Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            display: ['"Plus Jakarta Sans"', 'Nunito', 'sans-serif'],
           },
           colors: {
-            brand: {
-              cyan: '#06b6d4',
-              purple: '#a855f7',
-              pink: '#ec4899',
-            }
-          }
-        }
-      }
-    }
+            obsidian: '#06080b',
+            periwinkle: '#a5b4fc',
+            indigoGlow: '#818cf8',
+            appleBlue: '#007AFF',
+          },
+        },
+      },
+    };
   </script>
 
   <style>
-    /* Custom Smooth Scroll & Base resets */
-    html {
-      transition: background-color 0.3s ease, color 0.3s ease;
-    }
-    
-    /* LIGHT MODE STYLING: Full Pure White Background */
-    html:not(.dark) body {
-      background-color: #ffffff !important;
-      color: #0f172a !important;
-    }
-
-    /* DARK MODE STYLING */
-    html.dark body {
-      background-color: #0b0f19 !important;
-      color: #f1f5f9 !important;
+    /* =====================================================================
+       Core Design Tokens — Original Obsidian Dark + Periwinkle/Indigo Glow
+       Strict GPU-accelerated transforms for zero-lag 60fps performance.
+       ===================================================================== */
+    :root {
+      --bg-base: #06080b;
+      --bg-hero-glow: #0a1419;
+      --surface-glass: rgba(12, 16, 22, 0.72);
+      --border-subtle: rgba(255, 255, 255, 0.10);
+      --accent-soft: #a5b4fc;
+      --accent-bright: #818cf8;
+      --ink-primary: #ffffff;
+      --ink-muted: #94a3b8;
     }
 
-    /* Custom Glassmorphism Panels */
-    .glass-card {
-      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-    
-    /* Light Mode Cards */
-    html:not(.dark) .glass-card {
-      background-color: #f8fafc;
-      border: 1px solid #e2e8f0;
-      box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05);
-    }
-    html:not(.dark) .glass-card:hover {
-      border-color: #cbd5e1;
-      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08);
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-base);
+      color: var(--ink-primary);
+      font-family: "Nunito", "Plus Jakarta Sans", Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
     }
 
-    /* Dark Mode Cards */
-    html.dark .glass-card {
-      background-color: rgba(17, 24, 39, 0.7);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      backdrop-filter: blur(16px);
+    /* Venom-Style Liquid Gloss Button (No Bullets) */
+    .venom-btn {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(145deg, #11131a 0%, #050608 55%, #161926 100%);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow:
+        0 10px 26px -10px rgba(0, 0, 0, 0.9),
+        inset 0 1px 0 rgba(255, 255, 255, 0.26),
+        inset 0 -3px 10px rgba(0, 0, 0, 0.65);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease;
     }
-    html.dark .glass-card:hover {
-      border-color: rgba(255, 255, 255, 0.2);
-    }
-
-    /* White Circle Custom Follower Cursor */
-    #cursor-follower {
+    .venom-btn::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(120% 90% at 15% 0%, rgba(255, 255, 255, 0.22) 0%, rgba(129, 140, 248, 0.14) 35%, transparent 65%);
+      opacity: 0.75;
       pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    .venom-btn::after {
+      content: "";
+      position: absolute;
+      top: -60%;
+      left: -120%;
+      width: 65%;
+      height: 220%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+      transform: skewX(-24deg);
+      transition: left 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+    .venom-btn:hover {
+      transform: translateY(-2px);
+      border-color: rgba(165, 180, 252, 0.65);
+      box-shadow:
+        0 14px 32px -10px rgba(0, 0, 0, 0.95),
+        0 0 18px rgba(129, 140, 248, 0.32),
+        inset 0 1px 0 rgba(255, 255, 255, 0.38);
+    }
+    .venom-btn:hover::after {
+      left: 145%;
+    }
+    .venom-btn > span {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Full-Screen Fixed 2D Particle Canvas */
+    #particleCanvas {
       position: fixed;
-      top: 0;
-      left: 0;
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      background-color: #ffffff;
-      mix-blend-mode: difference;
-      z-index: 9999;
-      transform: translate(-50%, -50%);
-      transition: transform 0.15s ease-out, width 0.2s ease, height 0.2s ease;
-      box-shadow: 0 0 12px rgba(255, 255, 255, 0.8);
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      display: block;
+      cursor: grab;
+      touch-action: pan-y;
+    }
+    #particleCanvas:active {
+      cursor: grabbing;
     }
 
-    /* Text Gradient */
-    .text-gradient {
-      background: linear-gradient(135deg, #06b6d4 0%, #a855f7 50%, #ec4899 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+    /* Subtle Hero Atmospheric Glow */
+    .hero-ambient {
+      background:
+        radial-gradient(55% 45% at 50% 50%, rgba(16, 185, 129, 0.08) 0%, transparent 70%),
+        radial-gradient(45% 40% at 22% 72%, rgba(99, 102, 241, 0.10) 0%, transparent 70%),
+        radial-gradient(45% 40% at 80% 25%, rgba(56, 189, 248, 0.09) 0%, transparent 70%);
     }
 
-    /* Scroll Hide Utility */
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
+    /* Chapter Section Sizing */
+    .story-section {
+      position: relative;
+      z-index: 10;
+      min-height: 100vh;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      pointer-events: none;
     }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
+    .story-interactive {
+      pointer-events: auto;
     }
 
-    /* Scroll Animation Base Styles */
-    .reveal {
+    /* Giant Watermark Chapter Number */
+    .chapter-watermark {
+      font-size: clamp(110px, 16vw, 220px);
+      font-weight: 800;
+      line-height: 0.85;
+      letter-spacing: -0.06em;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(255, 255, 255, 0.06);
+      user-select: none;
+      pointer-events: none;
+    }
+
+    /* Desktop Floating Perimeter Website Cards (Chapter 01 Hero) */
+    .float-card {
+      position: absolute;
+      border-radius: 10px;
+      overflow: hidden;
+      background-color: #0e1419;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 26px 56px -18px rgba(0, 0, 0, 0.9);
+      will-change: transform;
+      cursor: pointer;
+      transition: border-color 0.25s ease, box-shadow 0.3s ease;
+    }
+    .float-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .float-card:hover {
+      z-index: 30 !important;
+      border-color: rgba(165, 180, 252, 0.65);
+      box-shadow: 0 32px 72px -16px rgba(0, 0, 0, 0.95), 0 0 24px rgba(129, 140, 248, 0.28);
+    }
+    .float-card:hover img {
+      transform: scale(1.07);
+    }
+    .float-card .card-caption {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 10px 12px;
+      background: linear-gradient(180deg, transparent 35%, rgba(6, 8, 11, 0.88) 100%);
       opacity: 0;
-      transform: translateY(30px) scale(0.98);
-      transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
-      will-change: opacity, transform;
+      transition: opacity 0.25s ease;
+    }
+    .float-card:hover .card-caption {
+      opacity: 1;
     }
 
-    .reveal.active {
+    /* Infinite Marquee Rows */
+    @keyframes marqueeLeft {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-50%, 0, 0); }
+    }
+    @keyframes marqueeRight {
+      0% { transform: translate3d(-50%, 0, 0); }
+      100% { transform: translate3d(0, 0, 0); }
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      will-change: transform;
+    }
+    .marquee-left-slow { animation: marqueeLeft 32s linear infinite; }
+    .marquee-right-slow { animation: marqueeRight 36s linear infinite; }
+    .marquee-left-med { animation: marqueeLeft 28s linear infinite; }
+    .marquee-right-med { animation: marqueeRight 34s linear infinite; }
+    .zuppo-marquee-anim { animation: marqueeLeft 24s linear infinite; }
+    .zuppo-marquee-wrapper:hover .zuppo-marquee-anim { animation-play-state: paused; }
+
+    .marquee-card {
+      width: 152px;
+      height: 88px;
+      border-radius: 10px;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: #0e1419;
+    }
+    .marquee-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Zuppo-Style Sticker Marquee Banner — Dark Obsidian/Slate Restyle */
+    .zuppo-sticker-banner {
+      position: relative;
+      z-index: 15;
+      width: 100%;
+      background-color: #0b0f15;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+      padding: 16px 0;
+      pointer-events: auto;
+    }
+    .zuppo-sticker-word {
+      font-size: clamp(28px, 4.4vw, 52px);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      text-transform: uppercase;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .sticker-svg {
+      flex-shrink: 0;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .sticker-svg:hover {
+      transform: scale(1.12) rotate(-6deg);
+    }
+
+    /* Zuppo-Style Interactive Accordion — Dark Obsidian Shades */
+    .zuppo-acc-item {
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      transition: border-color 0.25s ease, box-shadow 0.3s ease;
+      box-shadow: 0 14px 36px -18px rgba(0, 0, 0, 0.78);
+    }
+    .zuppo-acc-item:hover {
+      border-color: rgba(165, 180, 252, 0.35);
+    }
+    .zuppo-acc-item.is-open {
+      border-color: rgba(165, 180, 252, 0.55);
+      box-shadow: 0 22px 48px -18px rgba(0, 0, 0, 0.9), 0 0 28px rgba(129, 140, 248, 0.12);
+    }
+    .zuppo-acc-stripes {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(255, 255, 255, 0.0) 0px,
+        rgba(255, 255, 255, 0.0) 8px,
+        rgba(255, 255, 255, 0.025) 8px,
+        rgba(255, 255, 255, 0.025) 11px
+      );
+    }
+    .zuppo-acc-body {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .zuppo-acc-item.is-open .zuppo-acc-body {
+      grid-template-rows: 1fr;
+    }
+    .zuppo-acc-inner {
+      overflow: hidden;
+    }
+
+    /* Floating Pill Dock & Glass Elements */
+    .glass-pill {
+      background: rgba(14, 17, 23, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 20px 50px -12px rgba(0, 0, 0, 0.85);
+    }
+
+    /* Blurry See-Through Glassmorphism Cards (Chapters 02 & 03) */
+    .glass-card {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.06) 0%, rgba(12, 16, 22, 0.30) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(22px) saturate(140%);
+      -webkit-backdrop-filter: blur(22px) saturate(140%);
+      box-shadow:
+        0 18px 40px -20px rgba(0, 0, 0, 0.75),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+    .glass-card-hover:hover {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.10) 0%, rgba(18, 24, 34, 0.38) 100%);
+      border-color: rgba(165, 180, 252, 0.45);
+    }
+
+    /* Floating Planet & Cube Pill Labels (Rendered over Canvas) */
+    .canvas-label-pill {
+      position: fixed;
+      z-index: 15;
+      transform: translate(-50%, -100%);
+      padding: 5px 12px;
+      border-radius: 9999px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, opacity 0.25s ease;
+      background: rgba(12, 16, 22, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #e2e8f0;
+      backdrop-filter: blur(10px);
+      pointer-events: auto;
+    }
+    .canvas-label-pill.is-active,
+    .canvas-label-pill:hover {
+      background: #ffffff;
+      color: #090c10;
+      border-color: #ffffff;
+      box-shadow: 0 0 22px rgba(165, 180, 252, 0.65);
+      z-index: 25;
+    }
+    .canvas-label-pill.is-active .dot,
+    .canvas-label-pill:hover .dot {
+      background: #6366f1;
+    }
+
+    /* Cube Tooltip Card */
+    #cubeTooltip {
+      position: fixed;
+      z-index: 30;
+      width: 260px;
+      padding: 16px 18px;
+      border-radius: 16px;
+      background: linear-gradient(145deg, rgba(22, 26, 46, 0.94), rgba(10, 13, 20, 0.96));
+      border: 1px solid rgba(165, 180, 252, 0.35);
+      backdrop-filter: blur(18px);
+      box-shadow: 0 24px 60px -12px rgba(0, 0, 0, 0.9), 0 0 32px rgba(129, 140, 248, 0.18);
+      pointer-events: none;
+      opacity: 0;
+      transform: translate3d(0, 8px, 0) scale(0.96);
+      transition: opacity 0.22s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #cubeTooltip.is-visible {
       opacity: 1;
-      transform: translateY(0) scale(1);
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    /* Right-side Drag Ring Animation */
+    .drag-ring.is-dragging {
+      border-color: #a5b4fc !important;
+      box-shadow: 0 0 18px rgba(165, 180, 252, 0.55);
+    }
+    .drag-ring.is-dragging .drag-dot {
+      background: #a5b4fc;
+      transform: scale(1.3);
+    }
+
+    /* Timeline Indicator Active */
+    .timeline-tick {
+      width: 10px;
+      height: 2px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.25);
+      transition: width 0.28s ease, background-color 0.28s ease, box-shadow 0.28s ease;
+    }
+    .timeline-item.is-active .timeline-tick {
+      width: 22px;
+      background: #a5b4fc;
+      box-shadow: 0 0 12px rgba(165, 180, 252, 0.8);
+    }
+
+    /* Modal Smooth Transitions */
+    .modal-backdrop { transition: opacity 0.25s ease; }
+    .modal-panel {
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+    }
+
+    /* iMessage Bubble Tail */
+    .imsg-in-tail {
+      position: relative;
+    }
+    .imsg-in-tail::before {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: -6px;
+      width: 14px;
+      height: 16px;
+      background-color: #e9e9eb;
+      border-bottom-right-radius: 14px 12px;
+    }
+    .imsg-in-tail::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: -12px;
+      width: 12px;
+      height: 18px;
+      background-color: #ffffff;
+      border-bottom-right-radius: 10px;
+    }
+    .imsg-out-tail {
+      position: relative;
+    }
+    .imsg-out-tail::before {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      right: -6px;
+      width: 14px;
+      height: 16px;
+      background-color: #007AFF;
+      border-bottom-left-radius: 14px 12px;
+    }
+    .imsg-out-tail::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      right: -12px;
+      width: 12px;
+      height: 18px;
+      background-color: #ffffff;
+      border-bottom-left-radius: 10px;
+    }
+
+    /* Typing Indicator Dots */
+    @keyframes typingBounce {
+      0%, 60%, 100% { transform: translateY(0); opacity: 0.45; }
+      30% { transform: translateY(-4px); opacity: 1; }
+    }
+    .typing-dot {
+      animation: typingBounce 1.2s infinite ease-in-out;
+    }
+    .typing-dot:nth-child(2) { animation-delay: 0.18s; }
+    .typing-dot:nth-child(3) { animation-delay: 0.36s; }
+
+    /* Site Mode (Original Lusion-Inspired) */
+    #siteOverlay {
+      transition: opacity 0.35s ease;
+    }
+    .lusion-hero {
+      background-color: #f4f4fc;
+      color: #0b0d14;
+      position: relative;
+      overflow: hidden;
+    }
+    .lusion-arc-path {
+      stroke-dasharray: 1800;
+      stroke-dashoffset: 1800;
+      transition: stroke-dashoffset 1.35s cubic-bezier(0.22, 1, 0.36, 1) 0.1s;
+    }
+    #siteOverlay.is-entered .lusion-arc-path {
+      stroke-dashoffset: 0;
+    }
+    .lusion-line-mask {
+      overflow: hidden;
+      display: block;
+    }
+    .lusion-line-inner {
+      display: block;
+      transform: translate3d(0, 110%, 0);
+      opacity: 0;
+      transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.7s ease;
+    }
+    #siteOverlay.is-entered .lusion-line-inner.delay-1 {
+      transform: translate3d(0, 0, 0);
+      opacity: 1;
+      transition-delay: 0.12s;
+    }
+    #siteOverlay.is-entered .lusion-line-inner.delay-2 {
+      transform: translate3d(0, 0, 0);
+      opacity: 1;
+      transition-delay: 0.24s;
+    }
+    .lusion-fade-up {
+      opacity: 0;
+      transform: translate3d(0, 26px, 0);
+      transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.75s ease;
+    }
+    #siteOverlay.is-entered .lusion-fade-up.delay-3 { opacity: 1; transform: translate3d(0, 0, 0); transition-delay: 0.38s; }
+    #siteOverlay.is-entered .lusion-fade-up.delay-4 { opacity: 1; transform: translate3d(0, 0, 0); transition-delay: 0.5s; }
+    #siteOverlay.is-entered .lusion-fade-up.delay-5 { opacity: 1; transform: translate3d(0, 0, 0); transition-delay: 0.58s; }
+    .lusion-iridescent {
+      position: absolute;
+      pointer-events: none;
+      border-radius: 9999px;
+      background:
+        radial-gradient(closest-side, rgba(255, 255, 255, 0.9) 0%, rgba(196, 206, 255, 0.5) 45%, rgba(255, 204, 213, 0.28) 70%, transparent 100%);
+      filter: blur(28px);
+      animation: iridescentFloat 10s ease-in-out infinite alternate;
+    }
+    @keyframes iridescentFloat {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(28px, -18px, 0) scale(1.08); }
+    }
+    .lusion-reel-card {
+      transform: perspective(1200px) rotateY(-4deg) rotateX(2deg) skewX(-3deg) scale(0.96);
+      opacity: 0.92;
+      transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.8s ease, box-shadow 0.5s ease;
+    }
+    .lusion-reel-card:hover,
+    #lusionVideoSection.in-view .lusion-reel-card {
+      transform: perspective(1200px) rotateY(0deg) rotateX(0deg) skewX(0deg) scale(1);
+      opacity: 1;
+    }
+    .lusion-wave-path {
+      stroke-dasharray: 2200;
+      stroke-dashoffset: 2200;
+      transition: stroke-dashoffset 1.6s cubic-bezier(0.22, 1, 0.36, 1) 0.15s;
+    }
+    #lusionVideoSection.in-view .lusion-wave-path {
+      stroke-dashoffset: 0;
     }
   </style>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://yanellegit.github.io/personal_portfolio_yanelle/#website","url":"https://yanellegit.github.io/personal_portfolio_yanelle/","name":"Mianelle Tan","inLanguage":"en"},{"@type":"Person","@id":"https://yanellegit.github.io/personal_portfolio_yanelle/#person","name":"Mianelle Tan","jobTitle":"Web Designer & Developer","url":"https://yanellegit.github.io/personal_portfolio_yanelle/","email":"mailto:Tmianelle@gmail.com","sameAs":["https://www.behance.net/miatan88","https://www.linkedin.com/in/mianelle-tan-6b0a4a145/"],"knowsAbout":["Web design","WordPress","Wix","SEO","Business automation","Lead generation"]},{"@type":"ProfessionalService","@id":"https://yanellegit.github.io/personal_portfolio_yanelle/#service","name":"Mianelle Tan Web Design","url":"https://yanellegit.github.io/personal_portfolio_yanelle/","email":"Tmianelle@gmail.com","founder":{"@id":"https://yanellegit.github.io/personal_portfolio_yanelle/#person"},"description":"Web design, development, SEO and lead automation for clinics, dental practices and small businesses.","serviceType":["Web design","Web development","SEO","Lead automation"]},{"@type":"ItemList","name":"Selected website projects","itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"CreativeWork","name":"Rechip","description":"Clean green IT-integration site for finance teams, with service packages, pricing and a clear consultation call-to-action.","creator":{"@id":"https://yanellegit.github.io/personal_portfolio_yanelle/#person"}}},{"@type":"ListItem","position":2,"item":{"@type":"CreativeWork","name":"Dog Academy","description":"Friendly dog-training site with a playful orange and green brand, trainer profiles and an assessment booking button.","creator":{"@id":"https://yanellegit.github.io/personal_portfolio_yanelle/#person"}}},{"@type":"ListItem","position":3,"item":{"@type":"CreativeWork","name":"Construction Inc.","description":"Bold yellow and charcoal site for a construction firm, with service highlights, project stats and a project gallery.","creator":{"@id":"https://yanellegit.github.io/personal_portfolio_yanelle/#person"}}},{"@type":"ListItem","position":4,"item":{"@type":"CreativeWork","name":"RADwrx Technology","description":"Dark, technical site for a radiation shielding and power quality company, with a strong hero and a get-a-quote path.","creator":{"@id":"https://yanellegit.github.io/personal_portfolio_yanelle/#person"}}},{"@type":"ListItem","position":5,"item":{"@type":"CreativeWork","name":"Jollibee Ordering (Concept)","description":"Concept redesign of a fast-food ordering experience, with a featured menu, category filters and a step-by-step cart.","creator":{"@id":"https://yanellegit.github.io/personal_portfolio_yanelle/#person"}}},{"@type":"ListItem","position":6,"item":{"@type":"CreativeWork","name":"Milton's Bakers","description":"Bright bakery storefront with a bold hero, best-seller product grid and simple online ordering.","creator":{"@id":"https://yanellegit.github.io/personal_portfolio_yanelle/#person"}}},{"@type":"ListItem","position":7,"item":{"@type":"CreativeWork","name":"William Mitchell Paint","description":"Dark, elegant landing page for a painting and pressure washing service, built around a moody interior hero.","creator":{"@id":"https://yanellegit.github.io/personal_portfolio_yanelle/#person"}}},{"@type":"ListItem","position":8,"item":{"@type":"CreativeWork","name":"Golden Fire","description":"Concept site for a firearms retailer and training range, with featured products, categories and a registration path.","creator":{"@id":"https://yanellegit.github.io/personal_portfolio_yanelle/#person"}}},{"@type":"ListItem","position":9,"item":{"@type":"CreativeWork","name":"Urban Commercial Property Group","description":"Property management site with a skyline hero, available listings, sold properties and an agent team section.","creator":{"@id":"https://yanellegit.github.io/personal_portfolio_yanelle/#person"}}},{"@type":"ListItem","position":10,"item":{"@type":"CreativeWork","name":"BE Hospitality","description":"Private chef and hospitality site with an elegant brown palette, service highlights and a specialties menu.","creator":{"@id":"https://yanellegit.github.io/personal_portfolio_yanelle/#person"}}},{"@type":"ListItem","position":11,"item":{"@type":"CreativeWork","name":"The Martin Event Space","description":"Warm, romantic site for a wedding and event venue, with packages, a gallery and tour scheduling.","creator":{"@id":"https://yanellegit.github.io/personal_portfolio_yanelle/#person"}}},{"@type":"ListItem","position":12,"item":{"@type":"CreativeWork","name":"DrinkUP","description":"Playful mobile bar hire site with a bright palette, a featured cocktail menu, reviews and event booking.","creator":{"@id":"https://yanellegit.github.io/personal_portfolio_yanelle/#person"}}},{"@type":"ListItem","position":13,"item":{"@type":"CreativeWork","name":"Laura Hockey","description":"Personal brand site for a health and wellness speaker and coach, with a bold type-led hero and a clear contact path.","url":"https://laurahockey.com/","creator":{"@id":"https://yanellegit.github.io/personal_portfolio_yanelle/#person"}}},{"@type":"ListItem","position":14,"item":{"@type":"CreativeWork","name":"InterFlex","description":"Architecture and interior studio site with a dark, elegant look, gold accents and four clear service areas.","url":"https://yanellegit.github.io/architecture/","creator":{"@id":"https://yanellegit.github.io/personal_portfolio_yanelle/#person"}}},{"@type":"ListItem","position":15,"item":{"@type":"CreativeWork","name":"Livingston Family Dentistry","description":"Family dentistry and dental implants site with a strong call-to-action, insurance information and easy appointment requests.","url":"https://livingstondentistry.com/","creator":{"@id":"https://yanellegit.github.io/personal_portfolio_yanelle/#person"}}},{"@type":"ListItem","position":16,"item":{"@type":"CreativeWork","name":"Lancaster Coffee and Pastry Shop","description":"Menu-led site for a coffee and pastry shop, with product cards, pricing and customer testimonials.","creator":{"@id":"https://yanellegit.github.io/personal_portfolio_yanelle/#person"}}},{"@type":"ListItem","position":17,"item":{"@type":"CreativeWork","name":"TheraCare","description":"Warm therapy practice site with an illustrated style, therapist profiles and a simple find-a-therapist path.","creator":{"@id":"https://yanellegit.github.io/personal_portfolio_yanelle/#person"}}},{"@type":"ListItem","position":18,"item":{"@type":"CreativeWork","name":"Numa Psychiatry and Psychedelic Medicine","description":"Calm, trust-focused site for a psychiatry practice, with clear text and call actions on every screen.","url":"https://numapsych.com/","creator":{"@id":"https://yanellegit.github.io/personal_portfolio_yanelle/#person"}}},{"@type":"ListItem","position":19,"item":{"@type":"CreativeWork","name":"Realtor Website","description":"Real estate agent site with a property search hero, featured listings and a personal about section.","creator":{"@id":"https://yanellegit.github.io/personal_portfolio_yanelle/#person"}}},{"@type":"ListItem","position":20,"item":{"@type":"CreativeWork","name":"Roseville Center","description":"Interventional psychiatry clinic site with a calm green palette, treatment pages and private-care messaging.","url":"https://rosevillecenter.org/","creator":{"@id":"https://yanellegit.github.io/personal_portfolio_yanelle/#person"}}},{"@type":"ListItem","position":21,"item":{"@type":"CreativeWork","name":"Wilshire Institute for Interventional Psychiatry","description":"Treatment-focused clinic site with a warm hero image, conditions navigation and text or call actions.","url":"https://wilshireinstitute.com/","creator":{"@id":"https://yanellegit.github.io/personal_portfolio_yanelle/#person"}}},{"@type":"ListItem","position":22,"item":{"@type":"CreativeWork","name":"Tooth Patrol Pediatric Dentistry","description":"Playful, kid-friendly dental site with a colorful brand, two office locations and easy contact.","url":"https://www.toothpatrolpd.com/","creator":{"@id":"https://yanellegit.github.io/personal_portfolio_yanelle/#person"}}},{"@type":"ListItem","position":23,"item":{"@type":"CreativeWork","name":"Sunnyside Al's Barn","description":"Toy swap and donation marketplace concept with a playful sky-blue brand and a clear step-by-step explainer.","url":"https://yanellegit.github.io/sunnysidexalsbarn/","creator":{"@id":"https://yanellegit.github.io/personal_portfolio_yanelle/#person"}}},{"@type":"ListItem","position":24,"item":{"@type":"CreativeWork","name":"Intellicomms","description":"Dark, modern IT services site with service cards, partner logos and a clear call to get IT support.","creator":{"@id":"https://yanellegit.github.io/personal_portfolio_yanelle/#person"}}},{"@type":"ListItem","position":25,"item":{"@type":"CreativeWork","name":"AudioCare (Concept)","description":"Audiology clinic concept with a bold hero, service cards and an FAQ section.","creator":{"@id":"https://yanellegit.github.io/personal_portfolio_yanelle/#person"}}},{"@type":"ListItem","position":26,"item":{"@type":"CreativeWork","name":"DentalCare (Concept)","description":"Bright dental clinic concept with treatments, team profiles and a virtual clinic tour.","creator":{"@id":"https://yanellegit.github.io/personal_portfolio_yanelle/#person"}}},{"@type":"ListItem","position":27,"item":{"@type":"CreativeWork","name":"Stratus IT (SA)","description":"Managed IT services website focused on clarity, enterprise trust, and streamlined inquiry capture.","url":"https://www.stratusit.co.za/","creator":{"@id":"https://yanellegit.github.io/personal_portfolio_yanelle/#person"}}},{"@type":"ListItem","position":28,"item":{"@type":"CreativeWork","name":"Stratus IT (Ireland)","description":"Regional IT solutions platform tailored for Irish business clients with clean service navigation.","url":"https://stratusit.ie/","creator":{"@id":"https://yanellegit.github.io/personal_portfolio_yanelle/#person"}}},{"@type":"ListItem","position":29,"item":{"@type":"CreativeWork","name":"Vhalemba Mining","description":"Industrial mining group website highlighting operations, safety standards, and stakeholder updates.","url":"https://www.vhalemba.com/","creator":{"@id":"https://yanellegit.github.io/personal_portfolio_yanelle/#person"}}},{"@type":"ListItem","position":30,"item":{"@type":"CreativeWork","name":"Moepathutsi (Consulting)","description":"Advisory and consulting firm website structured for executive readability and direct contact.","url":"https://moepathutsiconsulting.co.za/","creator":{"@id":"https://yanellegit.github.io/personal_portfolio_yanelle/#person"}}},{"@type":"ListItem","position":31,"item":{"@type":"CreativeWork","name":"Moepathutsi (Financial Services)","description":"Financial services portal engineered for trust, compliance clarity, and client onboarding.","url":"https://www.moepathutsifs.co.za/","creator":{"@id":"https://yanellegit.github.io/personal_portfolio_yanelle/#person"}}},{"@type":"ListItem","position":32,"item":{"@type":"CreativeWork","name":"NGM Advisory Group","description":"Modern advisory firm presence presenting core services, leadership, and consultation booking.","url":"https://www.ngmadvisoryfirm.com/","creator":{"@id":"https://yanellegit.github.io/personal_portfolio_yanelle/#person"}}},{"@type":"ListItem","position":33,"item":{"@type":"CreativeWork","name":"Apexx Wealth","description":"Financial advisory platform designed for authority, structured service tiers, and automated client onboarding inquiries.","url":"https://apexxwealth.co.za/","creator":{"@id":"https://yanellegit.github.io/personal_portfolio_yanelle/#person"}}},{"@type":"ListItem","position":34,"item":{"@type":"CreativeWork","name":"Unpolished (SA)","description":"Editorial lifestyle brand experience balancing minimal aesthetics with bold product storytelling.","url":"https://www.unpolished.co.za/","creator":{"@id":"https://yanellegit.github.io/personal_portfolio_yanelle/#person"}}},{"@type":"ListItem","position":35,"item":{"@type":"CreativeWork","name":"MetSoP","description":"Training and corporate education site structured for fast program discovery and enrollment.","url":"https://www.metsop.com/","creator":{"@id":"https://yanellegit.github.io/personal_portfolio_yanelle/#person"}}},{"@type":"ListItem","position":36,"item":{"@type":"CreativeWork","name":"The Dental Management Partners (TDMP)","description":"Dental management group platform built for authority and multi-practice partnership inquiries.","url":"https://tdmpartnership.com/","creator":{"@id":"https://yanellegit.github.io/personal_portfolio_yanelle/#person"}}},{"@type":"ListItem","position":37,"item":{"@type":"CreativeWork","name":"Rose Guesthouse (Klerksdorp)","description":"Guesthouse site with a price-led hero, WhatsApp and call buttons, room details, a local guide and a quick availability form.","url":"https://www.roseguesthouseklerksdorp.co.za/","creator":{"@id":"https://yanellegit.github.io/personal_portfolio_yanelle/#person"}}}]}]}</script>
 </head>
-<body class="font-sans antialiased selection:bg-brand-purple selection:text-white relative min-h-screen overflow-x-hidden">
+<body class="bg-obsidian text-white selection:bg-indigo-500/30 selection:text-white">
 
-  <!-- White Circle Cursor Follower -->
-  <div id="cursor-follower" class="hidden md:block"></div>
+  <!-- Full-Screen Fixed 2D Particle Canvas -->
+  <canvas id="particleCanvas" aria-hidden="true"></canvas>
 
-  <!-- HEADER / NAVIGATION -->
-  <header class="fixed top-0 left-0 w-full z-50 backdrop-blur-md transition-colors duration-300 border-b border-slate-200/50 dark:border-slate-800/50 bg-white/80 dark:bg-slate-950/80">
-    <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-      
-      <!-- Brand Logo -->
-      <a href="#" class="font-heading font-bold text-xl tracking-tight text-slate-900 dark:text-white flex items-center gap-2">
-        <span class="w-8 h-8 rounded-lg bg-gradient-to-tr from-brand-cyan to-brand-purple flex items-center justify-center text-white text-sm font-extrabold">YT</span>
-        <span>Yanelle<span class="text-brand-purple">.</span></span>
-      </a>
+  <!-- Floating Planet & Cube Label Pills Layer -->
+  <div id="canvasLabelsLayer" class="fixed inset-0 z-15 pointer-events-none" aria-hidden="true"></div>
 
-      <!-- Desktop Navigation Links -->
-      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-700 dark:text-slate-300">
-        <a href="#about" class="hover:text-brand-cyan transition-colors">About</a>
-        <a href="#projects" class="hover:text-brand-cyan transition-colors">Live Projects</a>
-        <a href="#skills" class="hover:text-brand-cyan transition-colors">Skills</a>
-        <a href="#experience" class="hover:text-brand-cyan transition-colors">Experience</a>
-        <a href="#contact" class="hover:text-brand-cyan transition-colors">Contact</a>
-      </nav>
+  <!-- Cube Hover Tooltip Card (Chapter 03 Why Work With Me) -->
+  <div id="cubeTooltip" role="tooltip">
+    <div class="flex items-center justify-between gap-2 mb-1.5">
+      <h4 id="cubeTooltipTitle" class="text-[14px] font-bold text-white"></h4>
+      <span id="cubeTooltipStatus" class="text-[10px] font-bold uppercase tracking-[0.1em] px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-400/30"></span>
+    </div>
+    <p id="cubeTooltipDesc" class="text-[12.5px] leading-relaxed text-slate-300"></p>
+    <p class="mt-2.5 text-[11px] font-semibold text-indigo-300">Click cube to book / inquire →</p>
+  </div>
 
-      <!-- Theme Switcher & Actions -->
-      <div class="flex items-center gap-3">
-        <button id="theme-toggle" class="p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" title="Toggle Theme">
-          <i id="theme-toggle-dark-icon" class="fa-solid fa-moon text-base"></i>
-          <i id="theme-toggle-light-icon" class="fa-solid fa-sun text-base hidden"></i>
+  <!-- =====================================================================
+       SITE MODE OVERLAY (Original Lusion-Inspired Light Lavender + Cobalt Blue)
+       ===================================================================== -->
+  <div id="siteOverlay" class="fixed inset-0 z-30 hidden overflow-y-auto bg-[#f4f4fc] text-[#0b0d14]">
+    <!-- Top Lusion-Style Header -->
+    <div class="sticky top-0 z-20 px-6 sm:px-10 py-5 flex items-center justify-between bg-[#f4f4fc]/85 backdrop-blur-md border-b border-black/5">
+      <button type="button" id="lusionLogoBtn" class="text-[15px] font-extrabold tracking-[0.06em] uppercase text-[#0b0d14] hover:opacity-70 transition-opacity">
+        <span data-name="firstUpper">MIANELLE</span>
+      </button>
+      <div class="flex items-center gap-2.5">
+        <button type="button" id="siteBackToStoryBtn" class="hidden sm:inline-flex items-center justify-center w-9 h-9 rounded-full bg-white border border-black/10 text-[#0b0d14] hover:bg-black/5 transition-colors" title="Back to Story">
+          —
         </button>
-
-        <a href="#contact" class="hidden sm:inline-flex px-5 py-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-950 font-semibold text-sm hover:opacity-90 transition-opacity">
-          Hire Yanelle
-        </a>
-
-        <!-- Mobile Menu Toggle Button -->
-        <button id="mobile-menu-btn" class="md:hidden p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" aria-label="Toggle Navigation Menu">
-          <i class="fa-solid fa-bars text-lg" id="mobile-menu-icon"></i>
+        <button type="button" data-open-inquiry="Let's Talk" class="venom-btn px-5 py-2 rounded-full text-[11px] font-bold tracking-[0.08em] uppercase inline-flex items-center">
+          <span>Let's Talk</span>
+        </button>
+        <button type="button" id="siteScrollArchiveBtn" class="px-4 py-2 rounded-full bg-white hover:bg-black/5 border border-black/10 text-[#0b0d14] text-[11px] font-bold tracking-[0.08em] uppercase inline-flex items-center gap-2 transition-colors">
+          <span>Menu</span>
+          <span class="tracking-tighter">••</span>
         </button>
       </div>
     </div>
 
-    <!-- Mobile Drawer Navigation -->
-    <div id="mobile-menu" class="hidden md:hidden border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-6 py-6 space-y-4">
-      <a href="#about" class="mobile-link block text-base font-semibold text-slate-800 dark:text-slate-200 hover:text-brand-cyan">About</a>
-      <a href="#projects" class="mobile-link block text-base font-semibold text-slate-800 dark:text-slate-200 hover:text-brand-cyan">Live Projects</a>
-      <a href="#skills" class="mobile-link block text-base font-semibold text-slate-800 dark:text-slate-200 hover:text-brand-cyan">Skills</a>
-      <a href="#experience" class="mobile-link block text-base font-semibold text-slate-800 dark:text-slate-200 hover:text-brand-cyan">Experience</a>
-      <a href="#contact" class="mobile-link block text-base font-semibold text-slate-800 dark:text-slate-200 hover:text-brand-cyan">Contact</a>
-      <a href="#contact" class="mobile-link block w-full text-center py-3 rounded-xl bg-gradient-to-r from-brand-cyan to-brand-purple text-white font-bold text-sm">Hire Yanelle</a>
-    </div>
+    <!-- Lusion "Bold Ideas, Brought to Life" Hero Section -->
+    <section class="lusion-hero min-h-[82vh] px-6 sm:px-12 lg:px-20 pt-10 pb-20 flex flex-col justify-between">
+      <!-- Sweeping Animated Cobalt Blue Arc -->
+      <svg class="absolute -left-24 sm:-left-16 -top-12 w-[520px] sm:w-[760px] h-[520px] sm:h-[760px] pointer-events-none" viewBox="0 0 700 700" fill="none" aria-hidden="true">
+        <path class="lusion-arc-path" d="M 0 30 A 560 560 0 0 1 560 690" stroke="#2632ff" stroke-width="18" stroke-linecap="round" />
+      </svg>
+
+      <!-- Soft Iridescent Glow -->
+      <div class="lusion-iridescent right-[8%] top-[36%] w-72 h-72 sm:w-96 sm:h-96" aria-hidden="true"></div>
+
+      <!-- Main Giant Editorial Headline -->
+      <div class="relative z-10 max-w-6xl mx-auto w-full mt-4 sm:mt-8">
+        <h1 class="text-[clamp(48px,8.6vw,122px)] font-semibold tracking-[-0.04em] leading-[0.98] text-[#0b0d14]">
+          <span class="lusion-line-mask">
+            <span class="lusion-line-inner delay-1 sm:pl-[12%]">Websites that</span>
+          </span>
+          <span class="lusion-line-mask">
+            <span class="lusion-line-inner delay-2">book clients.</span>
+          </span>
+        </h1>
+      </div>
+
+      <!-- Bottom Split: Soft Lavender Preview Card (Left) + CTA Pill (Right) -->
+      <div class="relative z-10 max-w-6xl mx-auto w-full mt-12 sm:mt-16 grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
+        <div class="lg:col-span-5 lusion-fade-up delay-5">
+          <div class="rounded-2xl overflow-hidden shadow-[0_24px_60px_-20px_rgba(38,50,255,0.28)] border border-indigo-200/70 bg-[#b8bfff] relative aspect-[16/10] group cursor-pointer" id="lusionPreviewCard">
+            <img id="siteHeroImg"
+              src="img/laura-hockey.webp"
+              alt="Featured Interactive Build Preview"
+              class="w-full h-full object-cover mix-blend-luminosity opacity-70 group-hover:scale-105 group-hover:opacity-90 transition-all duration-700"
+            />
+            <div class="absolute inset-0 bg-gradient-to-tr from-[#4b58ff]/45 via-[#8d96ff]/25 to-white/30"></div>
+            <div class="absolute bottom-3.5 left-4 right-4 flex items-center justify-between text-white">
+              <span class="text-[11px] font-bold uppercase tracking-[0.12em]">Featured Work</span>
+              <span class="text-[11px] font-semibold bg-white/20 backdrop-blur-md px-2.5 py-1 rounded-full">Live Builds ↗</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 lg:col-start-7 space-y-5 pb-2">
+          <p class="lusion-fade-up delay-3 text-[15px] sm:text-[16px] leading-[1.65] text-[#434a59] font-normal max-w-xl">
+            I design and build fast, mobile-friendly websites for clinics, dental practices and small businesses, then automate the follow-up so no inquiry goes cold.
+          </p>
+          <div class="lusion-fade-up delay-4 pt-1">
+            <button
+              type="button"
+              id="lusionApproachBtn"
+              class="venom-btn px-6 py-3 rounded-full text-[11px] font-bold tracking-[0.12em] uppercase inline-flex items-center"
+            >
+              <span>View Featured Work</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lusion-Inspired Showreel Video Section -->
+    <section id="lusionVideoSection" class="relative py-20 sm:py-28 px-6 sm:px-12 lg:px-20 bg-[#f4f4fc] overflow-hidden">
+      <!-- Flowing Cobalt Blue Wave Ribbon SVG -->
+      <svg class="absolute inset-x-0 top-1/2 -translate-y-1/2 w-[125%] -left-[12%] h-[360px] sm:h-[460px] pointer-events-none" viewBox="0 0 1440 420" fill="none" preserveAspectRatio="none" aria-hidden="true">
+        <path class="lusion-wave-path" d="M-60 220 C 160 20, 320 390, 560 210 C 800 30, 960 360, 1200 180 C 1340 80, 1420 260, 1520 150" stroke="#2632ff" stroke-width="22" stroke-linecap="round" />
+      </svg>
+
+      <div class="relative z-10 max-w-6xl mx-auto">
+        <div class="lusion-reel-card rounded-[28px] overflow-hidden bg-[#b8bfff] shadow-[0_32px_90px_-24px_rgba(38,50,255,0.34)] border border-indigo-200/80 aspect-[16/9] relative group">
+          <video id="siteHeroVideo"
+            class="w-full h-full object-cover"
+            autoplay
+            loop
+            muted
+            playsinline
+            poster="video/poster.webp"
+          >
+            <source src="video/video.mp4" type="video/mp4" />
+          </video>
+          <div class="absolute inset-0 bg-gradient-to-tr from-[#2632ff]/25 via-transparent to-white/15 pointer-events-none"></div>
+          <div class="absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-6 flex flex-wrap items-center justify-end gap-3">
+            <button
+              type="button"
+              data-open-inquiry="Book a Strategy Call"
+              class="venom-btn px-6 py-3 rounded-full text-[11px] font-bold tracking-[0.12em] uppercase inline-flex items-center"
+            >
+              <span>Automate Your Leads →</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lusion-Inspired Light "Featured Work" 2-Column Editorial Section -->
+    <section id="lusionFeaturedSection" class="py-16 sm:py-24 px-6 sm:px-12 lg:px-20 bg-[#f4f4fc] text-[#0b0d14]">
+      <div class="max-w-6xl mx-auto">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+          <h2 class="text-[clamp(44px,7.2vw,96px)] font-semibold tracking-[-0.04em] leading-[0.96] text-[#0b0d14]">
+            Featured Work
+          </h2>
+          <p class="font-sans text-[13px] sm:text-[14px] font-medium leading-relaxed text-[#2c3342] max-w-xs md:text-right">
+            A curated selection of high-converting websites and lead-capture systems built to help growing businesses turn traffic into booked clients.
+          </p>
+        </div>
+
+        <div id="lusionFeaturedGrid" class="grid grid-cols-1 md:grid-cols-2 gap-8"></div>
+      </div>
+    </section>
+
+    <!-- Verified Client Archive Section -->
+    <section id="siteArchiveSection" class="px-5 sm:px-10 pt-16 pb-32 bg-[#060a0d] text-white rounded-t-[32px] sm:rounded-t-[48px]">
+      <div class="max-w-6xl mx-auto space-y-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-indigo-300">Verified Client Archive</p>
+            <h2 class="text-[34px] sm:text-[44px] font-extrabold tracking-[-0.03em] mt-1">All Selected Work</h2>
+          </div>
+          <button type="button" data-open-inquiry="Start a Project" class="venom-btn px-6 py-3 rounded-full text-[11px] font-bold tracking-[0.12em] uppercase inline-flex items-center self-start sm:self-auto">
+            <span>Start a Project</span>
+          </button>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div id="archiveFilters" class="flex flex-wrap items-center gap-2">
+          <button type="button" data-filter="All" class="filter-pill px-4 py-1.5 rounded-full text-[12px] font-semibold bg-white text-[#090c10] transition-colors">All</button>
+          <button type="button" data-filter="Dental & Healthcare" class="filter-pill px-4 py-1.5 rounded-full text-[12px] font-semibold bg-white/5 text-slate-300 border border-white/10 hover:border-indigo-400/50 transition-colors">Dental &amp; Healthcare</button>
+          <button type="button" data-filter="Corporate & Finance" class="filter-pill px-4 py-1.5 rounded-full text-[12px] font-semibold bg-white/5 text-slate-300 border border-white/10 hover:border-indigo-400/50 transition-colors">Corporate &amp; Finance</button>
+          <button type="button" data-filter="E-commerce & Retail" class="filter-pill px-4 py-1.5 rounded-full text-[12px] font-semibold bg-white/5 text-slate-300 border border-white/10 hover:border-indigo-400/50 transition-colors">E-commerce &amp; Retail</button>
+          <button type="button" data-filter="Hospitality & Local" class="filter-pill px-4 py-1.5 rounded-full text-[12px] font-semibold bg-white/5 text-slate-300 border border-white/10 hover:border-indigo-400/50 transition-colors">Hospitality &amp; Local</button>
+          <button type="button" data-filter="Trades & Auto" class="filter-pill px-4 py-1.5 rounded-full text-[12px] font-semibold bg-white/5 text-slate-300 border border-white/10 hover:border-indigo-400/50 transition-colors">Trades &amp; Auto</button>
+        </div>
+
+        <div id="siteModeGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- =====================================================================
+       1. TOP FIXED HEADER
+       ===================================================================== -->
+  <header class="fixed top-0 inset-x-0 z-40 px-5 sm:px-8 py-5 flex items-center justify-between pointer-events-none">
+    <a href="#intro" class="pointer-events-auto text-[13px] sm:text-[14px] font-medium tracking-[-0.01em] text-white/90 hover:text-white transition-colors">
+      <span class="font-bold text-white" data-name="full">Mianelle Tan</span>
+      <span class="text-slate-400"> - a story in particles</span>
+    </a>
+
+    <button
+      type="button"
+      id="skipToWorkBtn"
+      class="pointer-events-auto text-[13px] font-medium text-slate-300 hover:text-white transition-colors inline-flex items-center gap-1.5"
+    >
+      <span>Skip to the site</span>
+      <span aria-hidden="true">→</span>
+    </button>
   </header>
 
-  <main class="pt-24 sm:pt-28">
+  <!-- =====================================================================
+       2. RIGHT-SIDE VERTICAL TIMELINE SCRUBBER & • DRAG INDICATOR (5 Chapters)
+       ===================================================================== -->
+  <aside
+    aria-label="Chapter Timeline"
+    class="hidden sm:flex fixed right-5 lg:right-7 top-1/2 -translate-y-1/2 z-40 flex-col items-end gap-5 pointer-events-auto"
+  >
+    <div id="timelineTicks" class="flex flex-col items-end gap-3.5 pr-1">
+      <button type="button" data-scroll-chapter="0" class="timeline-item is-active group flex items-center gap-2.5 py-0.5" aria-label="Chapter 01 Hero">
+        <span class="text-[10px] font-semibold tracking-[0.1em] uppercase text-slate-400 opacity-0 group-hover:opacity-100 transition-opacity">01 Intro</span>
+        <span class="timeline-tick"></span>
+      </button>
+      <button type="button" data-scroll-chapter="1" class="timeline-item group flex items-center gap-2.5 py-0.5" aria-label="Chapter 02 About">
+        <span class="text-[10px] font-semibold tracking-[0.1em] uppercase text-slate-400 opacity-0 group-hover:opacity-100 transition-opacity">02 About</span>
+        <span class="timeline-tick"></span>
+      </button>
+      <button type="button" data-scroll-chapter="2" class="timeline-item group flex items-center gap-2.5 py-0.5" aria-label="Chapter 03 Why Work With Me">
+        <span class="text-[10px] font-semibold tracking-[0.1em] uppercase text-slate-400 opacity-0 group-hover:opacity-100 transition-opacity">03 Why Me</span>
+        <span class="timeline-tick"></span>
+      </button>
+      <button type="button" data-scroll-chapter="3" class="timeline-item group flex items-center gap-2.5 py-0.5" aria-label="Chapter 04 Work Experience">
+        <span class="text-[10px] font-semibold tracking-[0.1em] uppercase text-slate-400 opacity-0 group-hover:opacity-100 transition-opacity">04 Experience</span>
+        <span class="timeline-tick"></span>
+      </button>
+      <button type="button" data-scroll-chapter="4" class="timeline-item group flex items-center gap-2.5 py-0.5" aria-label="Chapter 05 Selected Work">
+        <span class="text-[10px] font-semibold tracking-[0.1em] uppercase text-slate-400 opacity-0 group-hover:opacity-100 transition-opacity">05 Work</span>
+        <span class="timeline-tick"></span>
+      </button>
+    </div>
 
-    <!-- HERO SECTION -->
-    <section id="about" class="py-16 sm:py-24 md:py-32 px-6 max-w-5xl mx-auto text-center reveal">
-      
-      <!-- Experience Badge -->
-      <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-slate-300 dark:border-slate-800 bg-slate-100/80 dark:bg-slate-900/80 text-xs font-semibold tracking-wide text-slate-800 dark:text-slate-300 mb-8 max-w-full flex-wrap justify-center">
-        <span class="w-2 h-2 rounded-full bg-brand-cyan animate-pulse"></span>
-        <span>WEB DESIGN & PLATFORM DEVELOPMENT</span>
+    <!-- Circular • DRAG Indicator -->
+    <div class="mt-4 flex items-center gap-2 select-none">
+      <div id="dragRing" class="drag-ring w-9 h-9 rounded-full border border-white/25 flex items-center justify-center transition-all duration-200">
+        <span class="drag-dot w-2 h-2 rounded-full bg-white transition-transform duration-200"></span>
+      </div>
+      <span class="text-[10px] font-semibold tracking-[0.16em] uppercase text-slate-400">DRAG</span>
+    </div>
+  </aside>
+
+  <!-- =====================================================================
+       3. BOTTOM FLOATING PILL DOCK
+       ===================================================================== -->
+  <nav
+    aria-label="Story Controls"
+    class="fixed bottom-5 left-1/2 -translate-x-1/2 z-40 glass-pill rounded-full px-2 py-1.5 flex items-center gap-1.5 sm:gap-2"
+  >
+    <!-- Particle Mode Toggle -->
+    <button
+      type="button"
+      id="particleModeBtn"
+      title="Toggle particle motion mode"
+      class="px-3.5 py-1.5 rounded-full text-[12px] font-medium text-slate-300 hover:text-white hover:bg-white/10 transition-colors inline-flex items-center"
+    >
+      <span id="particleModeLabel">Orbit</span>
+    </button>
+
+    <span class="h-4 w-px bg-white/15"></span>
+
+    <!-- Site / Story Toggle -->
+    <div class="flex items-center bg-white/5 rounded-full p-0.5">
+      <button
+        type="button"
+        id="modeSiteBtn"
+        class="px-3.5 py-1 rounded-full text-[12px] font-semibold text-slate-300 hover:text-white transition-colors"
+      >
+        Site
+      </button>
+      <button
+        type="button"
+        id="modeStoryBtn"
+        class="px-3.5 py-1 rounded-full text-[12px] font-semibold bg-white text-[#090c10] transition-colors"
+      >
+        Story
+      </button>
+    </div>
+
+    <span class="hidden sm:block h-4 w-px bg-white/15"></span>
+
+    <!-- Quick Jump Dots (Desktop) -->
+    <div class="hidden sm:flex items-center gap-1 pr-1">
+      <button type="button" data-scroll-chapter="0" class="px-2 py-1 rounded-full text-[11px] font-semibold text-slate-400 hover:text-white hover:bg-white/10 transition-colors">01</button>
+      <button type="button" data-scroll-chapter="1" class="px-2 py-1 rounded-full text-[11px] font-semibold text-slate-400 hover:text-white hover:bg-white/10 transition-colors">02</button>
+      <button type="button" data-scroll-chapter="2" class="px-2 py-1 rounded-full text-[11px] font-semibold text-slate-400 hover:text-white hover:bg-white/10 transition-colors">03</button>
+      <button type="button" data-scroll-chapter="3" class="px-2 py-1 rounded-full text-[11px] font-semibold text-slate-400 hover:text-white hover:bg-white/10 transition-colors">04</button>
+      <button type="button" data-scroll-chapter="4" class="px-2 py-1 rounded-full text-[11px] font-semibold text-slate-400 hover:text-white hover:bg-white/10 transition-colors">05</button>
+    </div>
+
+    <!-- Book / Inquire Button -->
+    <button
+      type="button"
+      data-open-inquiry="Start a Project"
+      class="venom-btn px-4 py-1.5 rounded-full text-[11px] font-bold tracking-[0.08em] uppercase inline-flex items-center"
+    >
+      <span>Book</span>
+    </button>
+  <span class="hidden md:block h-4 w-px bg-white/15"></span>
+    <div id="dockLinks" class="hidden md:flex items-center gap-1 pr-1"></div>
+  </nav>
+
+  <!-- =====================================================================
+       STORY MODE MAIN CONTENT (5 Full-Viewport Scrollable Chapters)
+       ===================================================================== -->
+  <main id="storyMain" class="relative z-10 w-full">
+
+    <!-- -------------------------------------------------------------------
+         CHAPTER 01: HERO & PARALLAX PERIMETER
+         ------------------------------------------------------------------- -->
+    <section id="intro" data-chapter="0" class="story-section hero-ambient min-h-screen flex-col justify-between md:justify-center overflow-hidden">
+      <!-- Mobile Top Dual Marquee Rows -->
+      <div class="md:hidden relative z-10 w-full pt-16 space-y-2.5 overflow-hidden story-interactive">
+        <div id="marqueeTop1" class="marquee-track marquee-left-slow gap-2.5 px-2"></div>
+        <div id="marqueeTop2" class="marquee-track marquee-right-slow gap-2.5 px-2"></div>
       </div>
 
-      <!-- Main Headline -->
-      <h1 class="font-heading text-3xl sm:text-5xl md:text-7xl font-extrabold text-slate-900 dark:text-white tracking-tight leading-[1.15] mb-6">
-        Crafting Digital Products with <br class="hidden sm:inline" />
-        <span class="text-gradient">Precision & Visual Artistry</span>
-      </h1>
+      <!-- Desktop Floating Perimeter Website Preview Cards -->
+      <div id="desktopFloatLayer" class="hidden md:block absolute inset-0 z-10 overflow-hidden story-interactive" aria-label="Floating website showcase"></div>
 
-      <!-- Sub-headline -->
-      <p class="font-heading text-base sm:text-lg font-bold uppercase tracking-wider text-brand-cyan mb-8">
-        Yanelle Tan — Web Designer & Developer
-      </p>
-
-      <!-- Clean Quote/Summary Text -->
-      <p class="max-w-3xl mx-auto text-base sm:text-xl text-slate-700 dark:text-slate-300 font-normal leading-relaxed mb-10">
-        "Building custom, responsive, and SEO-optimized websites tailored precisely to your business goals and growth, blended with creative, standout design."
-      </p>
-
-      <!-- Tech Stack Pill Badges -->
-      <div class="flex flex-wrap justify-center gap-2 sm:gap-3 mb-10">
-        <span class="px-4 py-2 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-800 text-xs font-medium text-slate-800 dark:text-slate-300">Adaptable CMS & Page Builders</span>
-        <span class="px-4 py-2 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-800 text-xs font-medium text-slate-800 dark:text-slate-300">WordPress, Shopify & Wix Expertise</span>
-        <span class="px-4 py-2 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-800 text-xs font-medium text-slate-800 dark:text-slate-300">Figma-to-Web Conversion</span>
-        <span class="px-4 py-2 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-800 text-xs font-medium text-slate-800 dark:text-slate-300">Custom Code & Modern Web Stacks</span>
-      </div>
-
-      <!-- CTA Action Buttons -->
-      <div class="flex flex-col sm:flex-row justify-center gap-4">
-        <a href="https://www.behance.net/miatan88" class="px-8 py-4 rounded-xl bg-gradient-to-r from-brand-cyan to-brand-purple text-white font-bold text-sm shadow-lg hover:shadow-brand-cyan/25 hover:scale-[1.02] transition-all">
-          <i class="fa-solid fa-layer-group mr-2"></i> View Live Work
-        </a>
-        <a href="#contact" class="px-8 py-4 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white font-bold text-sm bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
-          <i class="fa-solid fa-paper-plane mr-2"></i> Hire Yanelle
-        </a>
-      </div>
-    </section>
-
-    <!-- HORIZONTAL SCROLLABLE LIVE CLIENT PROJECTS SECTION -->
-    <section id="projects" class="py-20 border-y border-slate-200/60 dark:border-slate-800/60 relative overflow-hidden reveal">
-      <div class="max-w-7xl mx-auto px-6 mb-8 flex flex-col md:flex-row md:items-end justify-between gap-4">
-        <div>
-          <span class="text-xs font-bold text-brand-cyan tracking-widest uppercase mb-2 block">Proven Results</span>
-          <h2 class="font-heading text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white">Recent Live Client Projects</h2>
-          <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base mt-2">Explore custom website builds launched for global clients across diverse industries.</p>
-        </div>
-        <div class="flex items-center gap-3">
-          <button id="scroll-left" class="p-3 rounded-xl border border-slate-300 dark:border-slate-800 text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" aria-label="Scroll Left">
-            <i class="fa-solid fa-chevron-left text-sm"></i>
-          </button>
-          <button id="scroll-right" class="p-3 rounded-xl border border-slate-300 dark:border-slate-800 text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" aria-label="Scroll Right">
-            <i class="fa-solid fa-chevron-right text-sm"></i>
-          </button>
-        </div>
-      </div>
-
-      <!-- Horizontal Cards Container -->
-      <div id="projects-carousel" class="flex gap-6 overflow-x-auto no-scrollbar px-6 md:px-12 pb-6 pt-2 scroll-smooth">
-
-        <!-- Card 1: Tooth Patrol -->
-        <div class="glass-card min-w-[300px] sm:min-w-[360px] md:min-w-[400px] max-w-[400px] p-6 sm:p-8 rounded-3xl flex flex-col justify-between shrink-0 group">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-6">
-              <span class="px-3 py-1 rounded-full bg-cyan-500/10 text-cyan-500 text-xs font-bold uppercase tracking-wider">Dental / Healthcare</span>
-              <span class="w-2 h-2 rounded-full bg-emerald-500" title="Live Site"></span>
-            </div>
-            <h3 class="font-heading text-2xl font-bold text-slate-900 dark:text-white mb-3 group-hover:text-brand-cyan transition-colors">Tooth Patrol</h3>
-            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
-              Pediatric dentistry platform focused on welcoming visual hierarchy, patient scheduling, and reassuring clinical design.
-            </p>
-            <ul class="space-y-2 text-xs font-medium text-slate-700 dark:text-slate-300 mb-8">
-              <li><i class="fa-solid fa-check text-brand-cyan mr-2"></i>Custom Responsive Design</li>
-              <li><i class="fa-solid fa-check text-brand-cyan mr-2"></i>Patient Booking Structure</li>
-              <li><i class="fa-solid fa-check text-brand-cyan mr-2"></i>Speed & Mobile Optimized</li>
-            </ul>
-          </div>
-          <a href="https://www.toothpatrolpd.com/" target="_blank" rel="noopener noreferrer" class="w-full py-3 px-4 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white font-bold text-xs flex items-center justify-center gap-2 hover:bg-brand-cyan hover:text-white hover:border-brand-cyan transition-all">
-            <span>Visit Live Site</span>
-            <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
-          </a>
-        </div>
-
-        <!-- Card 2: Apexx Wealth -->
-        <div class="glass-card min-w-[300px] sm:min-w-[360px] md:min-w-[400px] max-w-[400px] p-6 sm:p-8 rounded-3xl flex flex-col justify-between shrink-0 group">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-6">
-              <span class="px-3 py-1 rounded-full bg-purple-500/10 text-brand-purple text-xs font-bold uppercase tracking-wider">Financial Services</span>
-              <span class="w-2 h-2 rounded-full bg-emerald-500" title="Live Site"></span>
-            </div>
-            <h3 class="font-heading text-2xl font-bold text-slate-900 dark:text-white mb-3 group-hover:text-brand-purple transition-colors">Apexx Wealth</h3>
-            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
-              Sophisticated wealth management & corporate financial firm website engineered with corporate branding aesthetics.
-            </p>
-            <ul class="space-y-2 text-xs font-medium text-slate-700 dark:text-slate-300 mb-8">
-              <li><i class="fa-solid fa-check text-brand-purple mr-2"></i>Corporate Web Layout</li>
-              <li><i class="fa-solid fa-check text-brand-purple mr-2"></i>High-Trust Visual Design</li>
-              <li><i class="fa-solid fa-check text-brand-purple mr-2"></i>Secure & SEO Prepared</li>
-            </ul>
-          </div>
-          <a href="https://apexxwealth.co.za/" target="_blank" rel="noopener noreferrer" class="w-full py-3 px-4 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white font-bold text-xs flex items-center justify-center gap-2 hover:bg-brand-purple hover:text-white hover:border-brand-purple transition-all">
-            <span>Visit Live Site</span>
-            <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
-          </a>
-        </div>
-
-        <!-- Card 3: Roseville Center -->
-        <div class="glass-card min-w-[300px] sm:min-w-[360px] md:min-w-[400px] max-w-[400px] p-6 sm:p-8 rounded-3xl flex flex-col justify-between shrink-0 group">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-6">
-              <span class="px-3 py-1 rounded-full bg-pink-500/10 text-brand-pink text-xs font-bold uppercase tracking-wider">Community / Non-Profit</span>
-              <span class="w-2 h-2 rounded-full bg-emerald-500" title="Live Site"></span>
-            </div>
-            <h3 class="font-heading text-2xl font-bold text-slate-900 dark:text-white mb-3 group-hover:text-brand-pink transition-colors">Roseville Center</h3>
-            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
-              Community platform highlighting services, accessible information hierarchy, and engagement gateways.
-            </p>
-            <ul class="space-y-2 text-xs font-medium text-slate-700 dark:text-slate-300 mb-8">
-              <li><i class="fa-solid fa-check text-brand-pink mr-2"></i>Accessible UI Navigation</li>
-              <li><i class="fa-solid fa-check text-brand-pink mr-2"></i>Community Portal Layout</li>
-              <li><i class="fa-solid fa-check text-brand-pink mr-2"></i>Cross-Device Smoothness</li>
-            </ul>
-          </div>
-          <a href="https://rosevillecenter.org/" target="_blank" rel="noopener noreferrer" class="w-full py-3 px-4 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white font-bold text-xs flex items-center justify-center gap-2 hover:bg-brand-pink hover:text-white hover:border-brand-pink transition-all">
-            <span>Visit Live Site</span>
-            <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
-          </a>
-        </div>
-
-        <!-- Card 4: Traditions Dental -->
-        <div class="glass-card min-w-[300px] sm:min-w-[360px] md:min-w-[400px] max-w-[400px] p-6 sm:p-8 rounded-3xl flex flex-col justify-between shrink-0 group">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-6">
-              <span class="px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-500 text-xs font-bold uppercase tracking-wider">Dental Practice</span>
-              <span class="w-2 h-2 rounded-full bg-emerald-500" title="Live Site"></span>
-            </div>
-            <h3 class="font-heading text-2xl font-bold text-slate-900 dark:text-white mb-3 group-hover:text-emerald-500 transition-colors">Traditions Dental</h3>
-            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
-              Modern dental care web build emphasizing client trust, services breakdown, and seamless contact points.
-            </p>
-            <ul class="space-y-2 text-xs font-medium text-slate-700 dark:text-slate-300 mb-8">
-              <li><i class="fa-solid fa-check text-emerald-500 mr-2"></i>Patient Conversion Focused</li>
-              <li><i class="fa-solid fa-check text-emerald-500 mr-2"></i>Interactive Service Cards</li>
-              <li><i class="fa-solid fa-check text-emerald-500 mr-2"></i>Mobile First Layout</li>
-            </ul>
-          </div>
-          <a href="https://www.traditionsdental.com/" target="_blank" rel="noopener noreferrer" class="w-full py-3 px-4 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white font-bold text-xs flex items-center justify-center gap-2 hover:bg-emerald-500 hover:text-white hover:border-emerald-500 transition-all">
-            <span>Visit Live Site</span>
-            <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
-          </a>
-        </div>
-
-        <!-- Card 5: Laura Hockey -->
-        <div class="glass-card min-w-[300px] sm:min-w-[360px] md:min-w-[400px] max-w-[400px] p-6 sm:p-8 rounded-3xl flex flex-col justify-between shrink-0 group">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-6">
-              <span class="px-3 py-1 rounded-full bg-amber-500/10 text-amber-500 text-xs font-bold uppercase tracking-wider">Personal Brand / Coaching</span>
-              <span class="w-2 h-2 rounded-full bg-emerald-500" title="Live Site"></span>
-            </div>
-            <h3 class="font-heading text-2xl font-bold text-slate-900 dark:text-white mb-3 group-hover:text-amber-500 transition-colors">Laura Hockey</h3>
-            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
-              Personal branding website tailored for high-impact visual representation, coaching services, and bio presentation.
-            </p>
-            <ul class="space-y-2 text-xs font-medium text-slate-700 dark:text-slate-300 mb-8">
-              <li><i class="fa-solid fa-check text-amber-500 mr-2"></i>Personal Brand Architecture</li>
-              <li><i class="fa-solid fa-check text-amber-500 mr-2"></i>Sleek Typography Styling</li>
-              <li><i class="fa-solid fa-check text-amber-500 mr-2"></i>Lead Generation Integration</li>
-            </ul>
-          </div>
-          <a href="https://laurahockey.com/" target="_blank" rel="noopener noreferrer" class="w-full py-3 px-4 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white font-bold text-xs flex items-center justify-center gap-2 hover:bg-amber-500 hover:text-white hover:border-amber-500 transition-all">
-            <span>Visit Live Site</span>
-            <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
-          </a>
-        </div>
-
-        <!-- Card 6: TDMP LaunchWeb -->
-        <div class="glass-card min-w-[300px] sm:min-w-[360px] md:min-w-[400px] max-w-[400px] p-6 sm:p-8 rounded-3xl flex flex-col justify-between shrink-0 group">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-6">
-              <span class="px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-500 text-xs font-bold uppercase tracking-wider">Digital Agency Build</span>
-              <span class="w-2 h-2 rounded-full bg-emerald-500" title="Live Site"></span>
-            </div>
-            <h3 class="font-heading text-2xl font-bold text-slate-900 dark:text-white mb-3 group-hover:text-indigo-500 transition-colors">TDMP LaunchWeb</h3>
-            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
-              Performance-driven marketing agency portal created for fast load speeds and strong conversion paths.
-            </p>
-            <ul class="space-y-2 text-xs font-medium text-slate-700 dark:text-slate-300 mb-8">
-              <li><i class="fa-solid fa-check text-indigo-500 mr-2"></i>High Conversion Funnel UI</li>
-              <li><i class="fa-solid fa-check text-indigo-500 mr-2"></i>Modular Landing Layout</li>
-              <li><i class="fa-solid fa-check text-indigo-500 mr-2"></i>SEO & Speed Optimized</li>
-            </ul>
-          </div>
-          <a href="https://tdmp.launchweb.co.za/" target="_blank" rel="noopener noreferrer" class="w-full py-3 px-4 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white font-bold text-xs flex items-center justify-center gap-2 hover:bg-indigo-500 hover:text-white hover:border-indigo-500 transition-all">
-            <span>Visit Live Site</span>
-            <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
-          </a>
-        </div>
-
-        <!-- Card 7: Rose Guesthouse Klerksdorp -->
-        <div class="glass-card min-w-[300px] sm:min-w-[360px] md:min-w-[400px] max-w-[400px] p-6 sm:p-8 rounded-3xl flex flex-col justify-between shrink-0 group">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-6">
-              <span class="px-3 py-1 rounded-full bg-teal-500/10 text-teal-500 text-xs font-bold uppercase tracking-wider">Hospitality & Booking</span>
-              <span class="w-2 h-2 rounded-full bg-emerald-500" title="Live Site"></span>
-            </div>
-            <h3 class="font-heading text-2xl font-bold text-slate-900 dark:text-white mb-3 group-hover:text-teal-500 transition-colors">Rose Guesthouse</h3>
-            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
-              Warm hospitality lodging website integrated with accommodation galleries, room details, and direct inquiries.
-            </p>
-            <ul class="space-y-2 text-xs font-medium text-slate-700 dark:text-slate-300 mb-8">
-              <li><i class="fa-solid fa-check text-teal-500 mr-2"></i>Room Showcase Gallery</li>
-              <li><i class="fa-solid fa-check text-teal-500 mr-2"></i>Direct Booking Links</li>
-              <li><i class="fa-solid fa-check text-teal-500 mr-2"></i>Mobile Friendly Navigation</li>
-            </ul>
-          </div>
-          <a href="https://www.roseguesthouseklerksdorp.co.za/" target="_blank" rel="noopener noreferrer" class="w-full py-3 px-4 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white font-bold text-xs flex items-center justify-center gap-2 hover:bg-teal-500 hover:text-white hover:border-teal-500 transition-all">
-            <span>Visit Live Site</span>
-            <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
-          </a>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- CORE SKILLS SECTION -->
-    <section id="skills" class="py-20 px-6 max-w-7xl mx-auto reveal">
-      <div class="text-center mb-16">
-        <h2 class="font-heading text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mb-4">Capabilities & Expertise</h2>
-        <p class="text-slate-600 dark:text-slate-400 max-w-2xl mx-auto text-sm sm:text-base">Adaptable to any page builder, content platform, or custom design ecosystem.</p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-        
-        <!-- Web Platforms -->
-        <div class="glass-card p-8 rounded-2xl reveal">
-          <div class="w-12 h-12 rounded-xl bg-brand-cyan/10 text-brand-cyan flex items-center justify-center text-xl mb-6">
-            <i class="fa-solid fa-globe"></i>
-          </div>
-          <h3 class="font-heading text-xl font-bold text-slate-900 dark:text-white mb-3">Versatile Web Platforms</h3>
-          <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
-            Fluent in deploying and tailoring websites on any CMS environment based on client preferences.
-          </p>
-          <ul class="space-y-2 text-xs font-semibold text-slate-700 dark:text-slate-300">
-            <li><i class="fa-solid fa-check text-brand-cyan mr-2"></i>WordPress, Shopify & Wix Primary Projects</li>
-            <li><i class="fa-solid fa-check text-brand-cyan mr-2"></i>Adaptable to Any Content Management System</li>
-            <li><i class="fa-solid fa-check text-brand-cyan mr-2"></i>Custom PHP, HTML5, CSS3 & JavaScript</li>
-          </ul>
-        </div>
-
-        <!-- Visual Page Builders -->
-        <div class="glass-card p-8 rounded-2xl reveal">
-          <div class="w-12 h-12 rounded-xl bg-brand-purple/10 text-brand-purple flex items-center justify-center text-xl mb-6">
-            <i class="fa-solid fa-cubes"></i>
-          </div>
-          <h3 class="font-heading text-xl font-bold text-slate-900 dark:text-white mb-3">Visual Builders & Frameworks</h3>
-          <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
-            Quickly adapting to any visual editor, block environment, or page builder stack effortlessly.
-          </p>
-          <ul class="space-y-2 text-xs font-semibold text-slate-700 dark:text-slate-300">
-            <li><i class="fa-solid fa-check text-brand-purple mr-2"></i>Elementor, Divi, Avada & Beaver Builder</li>
-            <li><i class="fa-solid fa-check text-brand-purple mr-2"></i>Gutenberg & Custom Block Solutions</li>
-            <li><i class="fa-solid fa-check text-brand-purple mr-2"></i>Flexible Editor Customization for Clients</li>
-          </ul>
-        </div>
-
-        <!-- Design & Prototyping -->
-        <div class="glass-card p-8 rounded-2xl reveal">
-          <div class="w-12 h-12 rounded-xl bg-brand-pink/10 text-brand-pink flex items-center justify-center text-xl mb-6">
-            <i class="fa-solid fa-bezier-curve"></i>
-          </div>
-          <h3 class="font-heading text-xl font-bold text-slate-900 dark:text-white mb-3">Design & Prototyping</h3>
-          <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
-            Translating brand requirements into pixel-perfect Figma prototypes and visual assets.
-          </p>
-          <ul class="space-y-2 text-xs font-semibold text-slate-700 dark:text-slate-300">
-            <li><i class="fa-solid fa-check text-brand-pink mr-2"></i>Figma UI/UX Mockups & Design Systems</li>
-            <li><i class="fa-solid fa-check text-brand-pink mr-2"></i>Adobe Photoshop & Illustrator</li>
-            <li><i class="fa-solid fa-check text-brand-pink mr-2"></i>Figma-to-Web Pixel-Perfect Translation</li>
-          </ul>
-        </div>
-
-        <!-- Optimization & Maintenance -->
-        <div class="glass-card p-8 rounded-2xl reveal">
-          <div class="w-12 h-12 rounded-xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center text-xl mb-6">
-            <i class="fa-solid fa-gauge-high"></i>
-          </div>
-          <h3 class="font-heading text-xl font-bold text-slate-900 dark:text-white mb-3">Site Optimization</h3>
-          <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
-            Ensuring high search visibility, rapid loading speeds, and multi-device compliance.
-          </p>
-          <ul class="space-y-2 text-xs font-semibold text-slate-700 dark:text-slate-300">
-            <li><i class="fa-solid fa-check text-emerald-500 mr-2"></i>On-Page SEO Best Practices</li>
-            <li><i class="fa-solid fa-check text-emerald-500 mr-2"></i>Core Web Vitals Performance Tuning</li>
-            <li><i class="fa-solid fa-check text-emerald-500 mr-2"></i>100% Mobile & Tablet Responsiveness</li>
-          </ul>
-        </div>
-
-        <!-- Migrations & Code Fixing -->
-        <div class="glass-card p-8 rounded-2xl reveal">
-          <div class="w-12 h-12 rounded-xl bg-amber-500/10 text-amber-500 flex items-center justify-center text-xl mb-6">
-            <i class="fa-solid fa-wrench"></i>
-          </div>
-          <h3 class="font-heading text-xl font-bold text-slate-900 dark:text-white mb-3">Migrations & Fixes</h3>
-          <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
-            Seamless server transitions and taking over broken or unfinished inherited codebases.
-          </p>
-          <ul class="space-y-2 text-xs font-semibold text-slate-700 dark:text-slate-300">
-            <li><i class="fa-solid fa-check text-amber-500 mr-2"></i>Full Website & Server Migrations</li>
-            <li><i class="fa-solid fa-check text-amber-500 mr-2"></i>Troubleshooting Inherited Projects</li>
-            <li><i class="fa-solid fa-check text-amber-500 mr-2"></i>Security & Bug Fixes</li>
-          </ul>
-        </div>
-
-        <!-- Branding & Graphics -->
-        <div class="glass-card p-8 rounded-2xl reveal">
-          <div class="w-12 h-12 rounded-xl bg-indigo-500/10 text-indigo-500 flex items-center justify-center text-xl mb-6">
-            <i class="fa-solid fa-palette"></i>
-          </div>
-          <h3 class="font-heading text-xl font-bold text-slate-900 dark:text-white mb-3">Branding & AI Workflows</h3>
-          <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
-            Creating cohesive brand collateral and deploying AI tools for research and coding speed.
-          </p>
-          <ul class="space-y-2 text-xs font-semibold text-slate-700 dark:text-slate-300">
-            <li><i class="fa-solid fa-check text-indigo-500 mr-2"></i>Visual Identity & Product Assets</li>
-            <li><i class="fa-solid fa-check text-indigo-500 mr-2"></i>Marketing Collateral & Canva</li>
-            <li><i class="fa-solid fa-check text-indigo-500 mr-2"></i>AI-Assisted Accelerated Workflows</li>
-          </ul>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- WORK EXPERIENCE SECTION -->
-    <section id="experience" class="py-20 px-6 max-w-5xl mx-auto reveal">
-      <div class="text-center mb-16">
-        <h2 class="font-heading text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mb-4">Work Experience</h2>
-        <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base">Comprehensive career history across client builds, agencies, and dev teams.</p>
-      </div>
-
-      <div class="space-y-8">
-
-        <!-- Role 1: LaunchDigital -->
-        <div class="glass-card p-6 sm:p-8 rounded-2xl relative reveal">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
-            <div>
-              <h3 class="font-heading text-xl font-bold text-slate-900 dark:text-white">Web Designer & Developer</h3>
-              <p class="text-sm font-semibold text-brand-cyan">LaunchDigital</p>
-            </div>
-            <span class="px-3 py-1 rounded-full bg-slate-200 dark:bg-slate-800 text-xs font-bold text-slate-700 dark:text-slate-300 w-fit">
-              Apr 2025 – Oct 2026
-            </span>
-          </div>
-          <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-400 list-disc list-inside">
-            <li>Customized themes and templates to build unique, brand-aligned websites for clients.</li>
-            <li>Applied on-page SEO best practices and performance tuning to improve loading speed and search visibility.</li>
-            <li>Integrated brand identity and visual elements into custom layouts using Figma and Adobe tools.</li>
-          </ul>
-        </div>
-
-        <!-- Role 2: WriteWay Digital -->
-        <div class="glass-card p-6 sm:p-8 rounded-2xl relative reveal">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
-            <div>
-              <h3 class="font-heading text-xl font-bold text-slate-900 dark:text-white">Web Developer</h3>
-              <p class="text-sm font-semibold text-brand-purple">WriteWay Digital</p>
-            </div>
-            <span class="px-3 py-1 rounded-full bg-slate-200 dark:bg-slate-800 text-xs font-bold text-slate-700 dark:text-slate-300 w-fit">
-              Sep 2025 – Sep 2026
-            </span>
-          </div>
-          <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-400 list-disc list-inside">
-            <li>Built custom websites tailored to client requirements and brand identities across various platforms.</li>
-            <li>Handled full website migrations, ensuring a smooth transition to new hosting environments.</li>
-            <li>Took over unfinished web projects, troubleshooting existing design code and completing layouts efficiently.</li>
-          </ul>
-        </div>
-
-        <!-- Role 3: Serenity -->
-        <div class="glass-card p-6 sm:p-8 rounded-2xl relative reveal">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
-            <div>
-              <h3 class="font-heading text-xl font-bold text-slate-900 dark:text-white">Web Designer & Developer</h3>
-              <p class="text-sm font-semibold text-brand-pink">Serenity</p>
-            </div>
-            <span class="px-3 py-1 rounded-full bg-slate-200 dark:bg-slate-800 text-xs font-bold text-slate-700 dark:text-slate-300 w-fit">
-              Feb 2024 – Sep 2026
-            </span>
-          </div>
-          <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-400 list-disc list-inside">
-            <li>Designed and built healthcare and psychiatric websites focused on user accessibility and empathy.</li>
-            <li>Optimized site functionality for full responsiveness and SEO-friendliness across all mobile devices.</li>
-            <li>Coordinated with cross-functional teams to meet strict design and production deadlines.</li>
-          </ul>
-        </div>
-
-        <!-- Role 4: Haven Media Solution -->
-        <div class="glass-card p-6 sm:p-8 rounded-2xl relative reveal">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
-            <div>
-              <h3 class="font-heading text-xl font-bold text-slate-900 dark:text-white">Web Designer</h3>
-              <p class="text-sm font-semibold text-emerald-500">Haven Media Solution</p>
-            </div>
-            <span class="px-3 py-1 rounded-full bg-slate-200 dark:bg-slate-800 text-xs font-bold text-slate-700 dark:text-slate-300 w-fit">
-              May 2024 – May 2025
-            </span>
-          </div>
-          <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-400 list-disc list-inside">
-            <li>Designed and developed client websites for businesses across various industries.</li>
-            <li>Created responsive, user-friendly, and visually appealing page layouts targeting conversion.</li>
-          </ul>
-        </div>
-
-        <!-- Role 5: Fab Web Designs -->
-        <div class="glass-card p-6 sm:p-8 rounded-2xl relative reveal">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
-            <div>
-              <h3 class="font-heading text-xl font-bold text-slate-900 dark:text-white">Web & Graphic Designer</h3>
-              <p class="text-sm font-semibold text-amber-500">Fab Web Designs</p>
-            </div>
-            <span class="px-3 py-1 rounded-full bg-slate-200 dark:bg-slate-800 text-xs font-bold text-slate-700 dark:text-slate-300 w-fit">
-              Feb 2023 – May 2025
-            </span>
-          </div>
-          <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-400 list-disc list-inside">
-            <li>Designed website graphics and site pages in Figma from initial concept to detailed wireframe.</li>
-            <li>Converted Figma designs into fully functional websites using custom builders and code.</li>
-            <li>Collaborated with content writers, SEO specialists, and developers to improve site performance and search rankings.</li>
-          </ul>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ADDITIONAL PORTFOLIO LINKS SECTION -->
-    <section class="py-12 px-6 max-w-7xl mx-auto reveal">
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-        
-        <!-- Behance External Box -->
-        <a href="https://www.behance.net/miatan88" target="_blank" rel="noopener noreferrer" class="glass-card p-8 rounded-2xl flex items-center justify-between group">
-          <div>
-            <span class="text-xs font-bold text-brand-cyan tracking-wider uppercase mb-2 block">External Portfolio</span>
-            <h3 class="font-heading text-2xl font-bold text-slate-900 dark:text-white group-hover:text-brand-cyan transition-colors">Behance Showcase <i class="fa-solid fa-arrow-up-right-from-square text-lg ml-2"></i></h3>
-            <p class="text-sm text-slate-600 dark:text-slate-400 mt-2">View visual design work, Figma UI mockups, and client branding projects.</p>
-          </div>
-          <div class="w-14 h-14 rounded-2xl bg-blue-600/10 text-blue-600 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform shrink-0">
-            <i class="fa-brands fa-behance"></i>
-          </div>
-        </a>
-
-        <!-- Custom Solutions Box -->
-        <div class="glass-card p-8 rounded-2xl flex items-center justify-between">
-          <div>
-            <span class="text-xs font-bold text-brand-purple tracking-wider uppercase mb-2 block">Custom Solutions</span>
-            <h3 class="font-heading text-2xl font-bold text-slate-900 dark:text-white">Figma to Website</h3>
-            <p class="text-sm text-slate-600 dark:text-slate-400 mt-2">1:1 precision translation from design files into responsive web platforms.</p>
-          </div>
-          <div class="w-14 h-14 rounded-2xl bg-brand-purple/10 text-brand-purple flex items-center justify-center text-2xl shrink-0">
-            <i class="fa-brands fa-figma"></i>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- CONTACT SECTION -->
-    <section id="contact" class="py-20 px-6 max-w-4xl mx-auto reveal">
-      <div class="glass-card p-8 sm:p-12 rounded-3xl text-center">
-        <h2 class="font-heading text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mb-4">Let's Work Together</h2>
-        <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base max-w-xl mx-auto mb-8">
-          Have an upcoming project, website migration, or custom website build? Get in touch directly!
+      <!-- Centered Hero Focal Typography -->
+      <div class="relative z-20 text-center px-6 py-8 md:py-0 max-w-2xl mx-auto story-interactive">
+        <h1 class="text-[36px] sm:text-[52px] lg:text-[64px] font-extrabold tracking-[-0.04em] leading-[1.04] text-white">
+          Built to Evolve,<br />Designed to Lead.
+        </h1>
+        <p class="mt-4 sm:mt-5 text-[15px] sm:text-[17px] leading-[1.6] text-slate-300 max-w-xl mx-auto">
+          Websites, creative development, and smarter digital solutions shaped for a world that's always evolving.
         </p>
+        <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
+          <button
+            type="button"
+            data-open-inquiry="Start a Project"
+            class="venom-btn px-6 py-3 rounded-full text-[11px] font-bold tracking-[0.12em] uppercase inline-flex items-center"
+          >
+            <span>Start a Project</span>
+          </button>
+          <button
+            type="button"
+            data-scroll-chapter="4"
+            class="venom-btn px-6 py-3 rounded-full text-[11px] font-bold tracking-[0.12em] uppercase inline-flex items-center"
+          >
+            <span>Explore the Orbit ↓</span>
+          </button>
+        </div>
+      </div>
 
-        <!-- Direct Email -->
-        <div class="mb-10">
-          <a href="mailto:Tmianelle@gmail.com" class="inline-flex items-center gap-3 px-6 py-3 rounded-2xl bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-800 text-slate-900 dark:text-white font-bold text-sm sm:text-base hover:border-brand-cyan transition-colors max-w-full overflow-hidden text-ellipsis">
-            <i class="fa-solid fa-envelope text-brand-cyan shrink-0"></i>
-            <span class="truncate">Tmianelle@gmail.com</span>
-          </a>
+      <!-- Mobile Bottom Dual Marquee Rows -->
+      <div class="md:hidden relative z-10 w-full pb-24 space-y-2.5 overflow-hidden story-interactive">
+        <div id="marqueeBot1" class="marquee-track marquee-left-med gap-2.5 px-2"></div>
+        <div id="marqueeBot2" class="marquee-track marquee-right-med gap-2.5 px-2"></div>
+      </div>
+    </section>
+
+    <!-- -------------------------------------------------------------------
+         CHAPTER 02: A LITTLE ABOUT ME
+         ------------------------------------------------------------------- -->
+    <section id="about" data-chapter="1" class="story-section py-24 px-6 sm:px-12 lg:px-20">
+      <div class="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-6 relative story-interactive">
+          <span class="chapter-watermark absolute -top-20 -left-4 hidden sm:block">02</span>
+          <p class="relative text-[11px] font-bold tracking-[0.2em] uppercase text-indigo-300 mb-3">
+            02 &nbsp;A LITTLE ABOUT ME
+          </p>
+          <p class="relative text-[12px] font-semibold tracking-[0.18em] uppercase text-slate-400 mb-3">
+            WEB DESIGN · DEVELOPMENT · DIGITAL SOLUTIONS
+          </p>
+          <h2 class="relative text-[36px] sm:text-[48px] lg:text-[54px] font-extrabold tracking-[-0.04em] leading-[1.04] text-white">
+            Design-minded.<br />Development-focused.<br />Always evolving.
+          </h2>
         </div>
 
-        <!-- Web3Forms Contact Form -->
-        
+        <div class="lg:col-span-6 story-interactive space-y-4 rounded-3xl glass-card p-6 sm:p-8">
+          <p class="text-[15px] leading-[1.7] text-slate-200">
+            I'm <span data-name="first">Mianelle</span>, a Web Designer &amp; Developer with nearly 4 years of experience turning ideas into functional, engaging digital experiences.
+          </p>
+          <p class="text-[15px] leading-[1.7] text-slate-300">
+            My work brings together creative design and practical development — from planning website layouts and creating user-friendly experiences to building responsive websites, customizing platforms, and improving existing projects.
+          </p>
+          <p class="text-[15px] leading-[1.7] text-slate-300">
+            I've worked across different industries and collaborated on projects both independently and as part of a team. Whether supporting a digital agency or helping a business establish its online presence, I enjoy finding thoughtful ways to make websites work better.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- -------------------------------------------------------------------
+         CHAPTER 03: WHY WORK WITH ME (Interactive Particle Cubes)
+         ------------------------------------------------------------------- -->
+    <section id="why" data-chapter="2" class="story-section py-24 px-6 sm:px-12 lg:px-20">
+      <div class="max-w-7xl mx-auto w-full">
+        <div class="max-w-xl relative story-interactive">
+          <span class="chapter-watermark absolute -top-20 -left-4 hidden sm:block">03</span>
+          <p class="relative text-[11px] font-bold tracking-[0.2em] uppercase text-indigo-300 mb-3">
+            03 &nbsp;WHY WORK WITH ME
+          </p>
+          <h2 class="relative text-[38px] sm:text-[50px] lg:text-[56px] font-extrabold tracking-[-0.04em] leading-[1.03] text-white">
+            Creative Thinking.<br />Practical Execution.
+          </h2>
+          <p class="relative mt-4 text-[14.5px] leading-relaxed text-slate-300 max-w-md">
+            I bring together design, development, and adaptability to help turn project requirements into thoughtful digital experiences.
+          </p>
+          <div class="relative mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-lg">
+            <div class="rounded-2xl glass-card glass-card-hover transition-all p-4">
+              <h3 class="text-[13.5px] font-bold text-white">Design Meets Development</h3>
+              <p class="text-[12px] leading-relaxed text-slate-300 mt-1">I understand both the visual and technical sides of building websites, from Figma concepts to responsive implementation.</p>
+            </div>
+            <div class="rounded-2xl glass-card glass-card-hover transition-all p-4">
+              <h3 class="text-[13.5px] font-bold text-white">Adaptable Across Platforms</h3>
+              <p class="text-[12px] leading-relaxed text-slate-300 mt-1">Comfortable working with WordPress, Elementor, Divi, Shopify, Wix, and other website tools to meet different project needs.</p>
+            </div>
+            <div class="rounded-2xl glass-card glass-card-hover transition-all p-4">
+              <h3 class="text-[13.5px] font-bold text-white">Collaborative &amp; Detail-Oriented</h3>
+              <p class="text-[12px] leading-relaxed text-slate-300 mt-1">Able to follow project briefs, work with established workflows, communicate with teams, and handle feedback and revisions.</p>
+            </div>
+            <div class="rounded-2xl glass-card glass-card-hover transition-all p-4">
+              <h3 class="text-[13.5px] font-bold text-white">AI-Assisted &amp; Always Evolving</h3>
+              <p class="text-[12px] leading-relaxed text-slate-300 mt-1">I use AI tools to support research, creative exploration, coding assistance, and more efficient project workflows.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- -------------------------------------------------------------------
+         CHAPTER 04: WORK EXPERIENCE — DARK ZUPPO-STYLE ACCORDION
+         ------------------------------------------------------------------- -->
+    <section id="experience" data-chapter="3" class="story-section py-24 px-5 sm:px-10 lg:px-16">
+      <div class="max-w-5xl mx-auto w-full story-interactive">
+        <div class="relative mb-10">
+          <span class="chapter-watermark absolute -top-20 -left-4 hidden sm:block">04</span>
+          <p class="relative text-[11px] font-bold tracking-[0.2em] uppercase text-indigo-300 mb-2">
+            04 — WORK EXPERIENCE
+          </p>
+          <h2 class="relative text-[38px] sm:text-[50px] lg:text-[56px] font-extrabold tracking-[-0.04em] leading-[1.03] text-white">
+            Built with agencies &amp; direct clients.
+          </h2>
+          <p class="relative mt-3 text-[15px] leading-relaxed text-slate-300 max-w-2xl">
+            Click any role below to expand the full story of my work, platforms, and creative impact.
+          </p>
+        </div>
+
+        <!-- Stacked Dark Obsidian Accordion -->
+        <div id="experienceAccordion" class="space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- -------------------------------------------------------------------
+         CHAPTER 05: SELECTED WORK (Concentric orbital particle rings & planets)
+         ------------------------------------------------------------------- -->
+    <section id="work" data-chapter="4" class="story-section py-24 px-6 sm:px-12 lg:px-20 pb-36">
+      <div class="max-w-7xl mx-auto w-full">
+        <div class="max-w-md relative story-interactive">
+          <span class="chapter-watermark absolute -top-20 -left-4 hidden sm:block">05</span>
+          <p class="relative text-[11px] font-bold tracking-[0.2em] uppercase text-indigo-300 mb-3">
+            05 &nbsp;SELECTED WORK
+          </p>
+          <h2 class="relative text-[40px] sm:text-[52px] lg:text-[58px] font-extrabold tracking-[-0.04em] leading-[1.03] text-white">
+            Ideas Turned Into<br />Digital Experiences.
+          </h2>
+          <p class="relative mt-4 text-[14.5px] leading-relaxed text-slate-300">
+            A selection of websites, design concepts, and creative projects showcasing my approach to web design, development, and digital experiences.
+          </p>
+          <div class="relative mt-6 flex flex-wrap items-center gap-3">
+            <button
+              type="button"
+              id="viewAllProjectsBtn"
+              class="venom-btn px-6 py-3 rounded-full text-[11px] font-bold tracking-[0.12em] uppercase inline-flex items-center"
+            >
+              <span>View All Projects →</span>
+            </button>
+          </div>
+        </div>
       </div>
     </section>
 
   </main>
 
-  <!-- FOOTER -->
-  <footer class="py-8 px-6 border-t border-slate-200 dark:border-slate-800 text-center text-xs text-slate-500 dark:text-slate-400">
-    <p>© 2026 Yanelle Tan. Web Designer & Developer. All rights reserved.</p>
+  <!-- CONTACT / PROFILE LINKS (edit the links in the SITE block near the bottom of this file) -->
+  <footer id="contact" class="relative z-10 px-6 sm:px-12 lg:px-20 pb-28 text-white">
+
+    <div class="max-w-6xl mx-auto border-t border-white/10 pt-12 flex flex-col md:flex-row md:items-end md:justify-between gap-8">
+      <div>
+        <p class="text-[11px] font-bold uppercase tracking-[0.14em] text-indigo-300">Let&rsquo;s work together</p>
+        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight mt-2">Have a project in mind?</h2>
+        <p class="text-slate-400 mt-2 max-w-md">Send me a message, or find me on the platforms below.</p>
+      </div>
+      <div id="siteLinks" class="flex flex-wrap gap-3"></div>
+    </div>
+    <p class="max-w-6xl mx-auto mt-10 text-[12px] text-slate-500">&copy; 2026 <span data-name="full">Mianelle Tan</span></p>
   </footer>
 
-  <!-- JAVASCRIPT: Theme Toggle, Cursor, Mobile Drawer, Horizontal Carousel & Scroll Animations -->
+  <!-- =====================================================================
+       PROJECT DETAIL / PREVIEW MODAL
+       ===================================================================== -->
+  <div id="projectModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div id="projectBackdrop" class="modal-backdrop absolute inset-0 bg-black/80 backdrop-blur-md opacity-0"></div>
+    <div id="projectPanel" class="modal-panel relative w-full max-w-2xl rounded-3xl bg-[#0e1218] border border-white/15 overflow-hidden shadow-2xl opacity-0 scale-95">
+      <button type="button" id="closeProjectModalBtn" aria-label="Close project preview" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-black/60 backdrop-blur-md border border-white/15 text-white flex items-center justify-center hover:bg-black/80 transition-colors">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+      <div class="aspect-[16/10] w-full bg-black overflow-hidden">
+        <img id="projModalImg" src="" alt="" class="w-full h-full object-cover" />
+      </div>
+      <div class="p-6 sm:p-7 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span id="projModalCat" class="text-[11px] font-bold uppercase tracking-[0.14em] text-indigo-300"></span>
+        </div>
+        <div>
+          <h3 id="projModalTitle" class="text-[24px] font-extrabold tracking-[-0.02em] text-white"></h3>
+          <p id="projModalDesc" class="mt-2 text-[14px] leading-relaxed text-slate-300"></p>
+        </div>
+        <div class="pt-2 flex flex-wrap items-center gap-3">
+          <a id="projModalUrl" href="#" target="_blank" rel="noopener noreferrer" class="venom-btn px-6 py-3 rounded-full text-[11px] font-bold tracking-[0.12em] uppercase inline-flex items-center">
+            <span>Visit Live Site ↗</span>
+          </a>
+          <button type="button" id="projModalInquireBtn" class="venom-btn px-6 py-3 rounded-full text-[11px] font-bold tracking-[0.12em] uppercase inline-flex items-center">
+            <span>Build Something Similar</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       INQUIRY MODAL — AUTHENTIC iMESSAGE CHAT INTERFACE (Matching image_473ce0.png)
+       ===================================================================== -->
+  <div id="inquiryModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Message Mianelle">
+    <div id="inquiryBackdrop" class="modal-backdrop absolute inset-0 bg-black/70 backdrop-blur-md opacity-0"></div>
+    <div id="inquiryPanel" class="modal-panel relative w-full max-w-[390px] rounded-[28px] bg-white text-[#111111] shadow-[0_28px_80px_-16px_rgba(0,0,0,0.85)] overflow-hidden opacity-0 scale-95 flex flex-col max-h-[86vh]">
+
+      <!-- Top Close Button (subtle, top-right) -->
+      <button type="button" id="closeInquiryBtn" aria-label="Close message window" class="absolute top-3.5 right-3.5 z-10 w-7 h-7 rounded-full bg-[#f2f2f7] hover:bg-[#e5e5ea] text-[#6e6e73] flex items-center justify-center transition-colors">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <!-- Centered iOS Contact Header -->
+      <div class="pt-5 pb-3.5 px-4 flex flex-col items-center justify-center border-b border-[#e5e5ea] shrink-0 bg-white/95 backdrop-blur-sm">
+        <div class="w-14 h-14 rounded-full bg-gradient-to-br from-[#e2e8f0] via-[#f1f5f9] to-[#cbd5e1] border border-black/5 flex items-center justify-center overflow-hidden shadow-sm">
+          <!-- 3D-style cute avatar (soft shading, glossy eyes, round glasses). To use your own 3D render, set avatarImage in the EDIT HERE block. -->
+          <svg id="imsgAvatarSvg" viewBox="0 0 64 64" class="w-14 h-14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <radialGradient id="avSkin" cx="40%" cy="30%" r="75%"><stop offset="0" stop-color="#ffeadb"/><stop offset=".6" stop-color="#f8cdb6"/><stop offset="1" stop-color="#eba98f"/></radialGradient>
+              <radialGradient id="avHair" cx="35%" cy="25%" r="85%"><stop offset="0" stop-color="#7a4b3a"/><stop offset=".55" stop-color="#4a2b21"/><stop offset="1" stop-color="#26130f"/></radialGradient>
+              <linearGradient id="avShirt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9fd8"/><stop offset="1" stop-color="#ff4fb0"/></linearGradient>
+              <radialGradient id="avEye" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#8a5444"/><stop offset=".5" stop-color="#3b2019"/><stop offset="1" stop-color="#1c0e0b"/></radialGradient>
+            </defs>
+            <circle cx="12" cy="38" r="7.5" fill="url(#avHair)"/>
+            <circle cx="52" cy="38" r="7.5" fill="url(#avHair)"/>
+            <ellipse cx="32" cy="29" rx="20" ry="20.5" fill="url(#avHair)"/>
+            <path d="M15 66 C15 53 22 48 32 48 C42 48 49 53 49 66 Z" fill="url(#avShirt)"/>
+            <path d="M26 48 Q32 54 38 48" stroke="#ffffff" stroke-opacity=".55" stroke-width="1.6" stroke-linecap="round"/>
+            <ellipse cx="32" cy="45" rx="5" ry="4.5" fill="#eba98f"/>
+            <ellipse cx="32" cy="30" rx="17" ry="16" fill="url(#avSkin)"/>
+            <path d="M14.5 28 C14.5 13.5 24 9 32 9 C40 9 49.5 13.5 49.5 28 C46 20.5 40.5 18.2 32 18.2 C23.5 18.2 18 20.5 14.5 28 Z" fill="url(#avHair)"/>
+            <path d="M21 13.5 C25 10.8 30 10.2 34 10.8" stroke="#ffffff" stroke-opacity=".38" stroke-width="2" stroke-linecap="round"/>
+            <ellipse cx="25.5" cy="31" rx="3" ry="3.8" fill="url(#avEye)"/>
+            <ellipse cx="38.5" cy="31" rx="3" ry="3.8" fill="url(#avEye)"/>
+            <circle cx="24.6" cy="29.6" r="1.25" fill="#fff"/><circle cx="26.8" cy="32.6" r=".6" fill="#fff" opacity=".9"/>
+            <circle cx="37.6" cy="29.6" r="1.25" fill="#fff"/><circle cx="39.8" cy="32.6" r=".6" fill="#fff" opacity=".9"/>
+            <circle cx="25.5" cy="31" r="5.3" stroke="#3d2b55" stroke-width="1.2" fill="#ffffff" fill-opacity=".16"/>
+            <circle cx="38.5" cy="31" r="5.3" stroke="#3d2b55" stroke-width="1.2" fill="#ffffff" fill-opacity=".16"/>
+            <path d="M30.8 30.6 Q32 29.8 33.2 30.6" stroke="#3d2b55" stroke-width="1.1" stroke-linecap="round"/>
+            <path d="M22.6 28.4 Q24 27.2 25.6 27" stroke="#fff" stroke-opacity=".7" stroke-width="1" stroke-linecap="round"/>
+            <ellipse cx="20.5" cy="37" rx="3.2" ry="1.9" fill="#ff8aa0" opacity=".55"/>
+            <ellipse cx="43.5" cy="37" rx="3.2" ry="1.9" fill="#ff8aa0" opacity=".55"/>
+            <path d="M31.2 35.6 Q32 36.3 32.8 35.6" stroke="#d58f7b" stroke-width="1" stroke-linecap="round"/>
+            <path d="M28.6 38.6 Q32 41.6 35.4 38.6 Q32 39.6 28.6 38.6 Z" fill="#d9707f" stroke="#c0586a" stroke-width=".8" stroke-linejoin="round"/>
+            <g transform="translate(46.5 17)"><circle r="1.6" fill="#ff4fb0"/><ellipse cx="-3" cy="0" rx="3" ry="2" fill="#ff7ac6"/><ellipse cx="3" cy="0" rx="3" ry="2" fill="#ff7ac6"/><circle r="1.2" fill="#ffd1ec"/></g>
+          </svg>
+        </div>
+        <div class="mt-1.5 inline-flex items-center gap-0.5 text-[13px] font-semibold text-[#111111]">
+          <span id="imsgContactName" data-name="first">Mianelle</span>
+          <span class="text-[#8e8e93] text-[14px] leading-none">›</span>
+        </div>
+      </div>
+
+      <!-- Chat Thread Area -->
+      <div id="imsgThread" class="flex-1 overflow-y-auto px-4 py-4 space-y-2.5 bg-white">
+        <p id="imsgTimestamp" class="text-center text-[11px] font-medium text-[#8e8e93] pb-2">
+          Today at 10:09 PM
+        </p>
+
+        <!-- Incoming Bubble 1 -->
+        <div class="flex justify-start">
+          <div class="max-w-[78%] px-3.5 py-2 rounded-[18px] bg-[#e9e9eb] text-[#111111] text-[14.5px] leading-[1.35]">
+            Hey there!
+          </div>
+        </div>
+
+        <!-- Incoming Bubble 2 -->
+        <div class="flex justify-start">
+          <div class="max-w-[82%] px-3.5 py-2 rounded-[18px] bg-[#e9e9eb] text-[#111111] text-[14.5px] leading-[1.35]">
+            What can I help you with? Type your message below, and I&rsquo;ll ask for your email next so I can reply.
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Service Tags Drawer (Toggled by + Button) -->
+      <div id="imsgQuickTags" class="hidden px-4 py-2.5 border-t border-[#f0f0f3] bg-[#fafafa] flex flex-wrap gap-1.5">
+        <button type="button" data-quick-tag="LeadFlow Auto" class="px-3 py-1 rounded-full bg-white border border-[#d1d1d6] text-[12px] font-medium text-[#111111] hover:border-[#007AFF] hover:text-[#007AFF] transition-colors">LeadFlow Auto</button>
+        <button type="button" data-quick-tag="Web Build" class="px-3 py-1 rounded-full bg-white border border-[#d1d1d6] text-[12px] font-medium text-[#111111] hover:border-[#007AFF] hover:text-[#007AFF] transition-colors">Web Build</button>
+        <button type="button" data-quick-tag="Redesign" class="px-3 py-1 rounded-full bg-white border border-[#d1d1d6] text-[12px] font-medium text-[#111111] hover:border-[#007AFF] hover:text-[#007AFF] transition-colors">Redesign</button>
+      </div>
+
+      <!-- Bottom iMessage Composer Bar -->
+      <form id="inquiryForm" class="px-3.5 py-3 bg-white flex items-center gap-2 shrink-0">
+        <button
+          type="button"
+          id="imsgPlusBtn"
+          aria-label="Toggle quick service tags"
+          class="w-8 h-8 rounded-full bg-[#e9e9eb] hover:bg-[#dcdce0] text-[#55555a] flex items-center justify-center shrink-0 transition-transform duration-200"
+        >
+          <svg class="w-4.5 h-4.5" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M5 12h14"/>
+          </svg>
+        </button>
+
+        <div class="flex-1 flex items-center rounded-full border border-[#c7c7cc] bg-white pl-3.5 pr-1.5 py-1 focus-within:border-[#007AFF] transition-colors">
+          <input
+            id="imsgInput"
+            type="text"
+            autocomplete="off"
+            placeholder="iMessage"
+            class="w-full bg-transparent text-[14.5px] text-[#111111] placeholder-[#a0a0a5] focus:outline-none py-0.5"
+          />
+          <button
+            type="submit"
+            id="imsgActionBtn"
+            aria-label="Send message"
+            class="w-7 h-7 rounded-full flex items-center justify-center shrink-0 text-[#8e8e93] transition-all duration-150"
+          >
+            <!-- Mic Icon (shown when input empty) -->
+            <svg id="imsgMicIcon" class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 14a3 3 0 003-3V5a3 3 0 10-6 0v6a3 3 0 003 3zm5-3a1 1 0 10-2 0 3 3 0 01-6 0 1 1 0 10-2 0 5 5 0 004 4.9V19H9a1 1 0 100 2h6a1 1 0 100-2h-2v-3.1A5 5 0 0017 11z"/>
+            </svg>
+            <!-- iOS Blue Send Arrow (shown when typing) -->
+            <svg id="imsgSendIcon" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 19V5m0 0l-6 6m6-6l6 6"/>
+            </svg>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       DATA & ZERO-LAG 60FPS PARTICLE ENGINE
+       ===================================================================== -->
   <script>
-    // 1. Theme Toggle Functionality
-    const themeToggleBtn = document.getElementById('theme-toggle');
-    const darkIcon = document.getElementById('theme-toggle-dark-icon');
-    const lightIcon = document.getElementById('theme-toggle-light-icon');
+    /* =====================================================================
+       ✏️  EDIT HERE — everything you usually change is in this one block.
+       Save, upload to GitHub, done. (Keep the quotes and commas.)
+       ===================================================================== */
+    const SITE = {
+      // Your name (changes the header, intro, chat window and messages)
+      firstName: 'Mianelle',
+      fullName:  'Mianelle Tan',
 
-    function updateIcons() {
-      if (document.documentElement.classList.contains('dark')) {
-        darkIcon.classList.add('hidden');
-        lightIcon.classList.remove('hidden');
-      } else {
-        darkIcon.classList.remove('hidden');
-        lightIcon.classList.add('hidden');
-      }
-    }
+      // Your links. Leave one as '' to hide it (add your Upwork link when ready).
+      links: {
+        behance:  'https://www.behance.net/miatan88',
+        linkedin: 'https://www.linkedin.com/in/mianelle-tan-6b0a4a145/',
+        upwork:   '',
+        email:    'Tmianelle@gmail.com'
+      },
 
-    updateIcons();
+      // Chat form -> your email. Get a free key at https://web3forms.com (enter Tmianelle@gmail.com),
+      // then paste the key it emails you between the quotes.
+      formKey: '09c99d66-a7d1-4c3f-bd33-a021d8271cd5',
 
-    themeToggleBtn.addEventListener('click', () => {
-      document.documentElement.classList.toggle('dark');
-      updateIcons();
-    });
+      // Optional: your own 3D avatar picture for the chat, e.g. 'img/avatar.webp' (square, ~200 px). Leave '' to use the built-in one.
+      avatarImage: '',
 
-    // 2. Mobile Menu Toggle
-    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-    const mobileMenu = document.getElementById('mobile-menu');
-    const mobileMenuIcon = document.getElementById('mobile-menu-icon');
-    const mobileLinks = document.querySelectorAll('.mobile-link');
+      // Projects shown in the hero ring, in this order (use the project ids from the PROJECTS list).
+      heroProjects: ['laura-hockey', 'interflex', 'apexx-wealth', 'livingston-dentistry', 'lancaster', 'tdmp', 'theracare', 'numa-psychiatry', 'realtor'],
 
-    mobileMenuBtn.addEventListener('click', () => {
-      mobileMenu.classList.toggle('hidden');
-      if (mobileMenu.classList.contains('hidden')) {
-        mobileMenuIcon.classList.replace('fa-xmark', 'fa-bars');
-      } else {
-        mobileMenuIcon.classList.replace('fa-bars', 'fa-xmark');
-      }
-    });
+      // Hero media. Use a link, or a file you uploaded to your repo, e.g. 'img/hero.webp'
+      heroImage:  'img/laura-hockey.webp',
+      heroVideo:  'video/video.mp4',  // keep under ~10 MB
+      videoPoster:'video/poster.webp',
 
-    mobileLinks.forEach(link => {
-      link.addEventListener('click', () => {
-        mobileMenu.classList.add('hidden');
-        mobileMenuIcon.classList.replace('fa-xmark', 'fa-bars');
-      });
-    });
-
-    // 3. Smooth White Circle Cursor Follower
-    const cursor = document.getElementById('cursor-follower');
-    if (cursor) {
-      let mouseX = window.innerWidth / 2;
-      let mouseY = window.innerHeight / 2;
-      let cursorX = window.innerWidth / 2;
-      let cursorY = window.innerHeight / 2;
-
-      window.addEventListener('mousemove', (e) => {
-        mouseX = e.clientX;
-        mouseY = e.clientY;
-      });
-
-      function animateCursor() {
-        cursorX += (mouseX - cursorX) * 0.15;
-        cursorY += (mouseY - cursorY) * 0.15;
-
-        cursor.style.transform = `translate3d(${cursorX}px, ${cursorY}px, 0) translate(-50%, -50%)`;
-        requestAnimationFrame(animateCursor);
-      }
-
-      animateCursor();
-
-      const clickables = document.querySelectorAll('a, button, input, textarea');
-      clickables.forEach(el => {
-        el.addEventListener('mouseenter', () => {
-          cursor.style.width = '48px';
-          cursor.style.height = '48px';
-        });
-        el.addEventListener('mouseleave', () => {
-          cursor.style.width = '24px';
-          cursor.style.height = '24px';
-        });
-      });
-    }
-
-    // 4. Horizontal Projects Carousel Controls
-    const carousel = document.getElementById('projects-carousel');
-    const scrollLeftBtn = document.getElementById('scroll-left');
-    const scrollRightBtn = document.getElementById('scroll-right');
-
-    scrollLeftBtn.addEventListener('click', () => {
-      carousel.scrollBy({ left: -380, behavior: 'smooth' });
-    });
-
-    scrollRightBtn.addEventListener('click', () => {
-      carousel.scrollBy({ left: 380, behavior: 'smooth' });
-    });
-
-    // 5. Scroll Intersection Observer Animations
-    const observerOptions = {
-      root: null,
-      rootMargin: '0px',
-      threshold: 0.12
+      // Project images: upload img/<project id>.webp to your repo (id = the id in the PROJECTS list below,
+      // e.g. img/waterside-dental.webp). If a file is missing, the old image link is used instead.
+      projectImageFolder: 'img/',
+      projectImageType:   '.webp'
     };
-
-    const revealObserver = new IntersectionObserver((entries, observer) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('active');
+    (function applySite() {
+      const q = (id) => document.getElementById(id);
+      const hi = q('siteHeroImg'); if (hi && SITE.heroImage) hi.src = SITE.heroImage;
+      const v = q('siteHeroVideo');
+      if (v) {
+        if (SITE.videoPoster) v.poster = SITE.videoPoster;
+        if (SITE.heroVideo) { v.src = SITE.heroVideo; v.load(); const p = v.play(); if (p) p.catch(() => {}); }
+      }
+      const L = SITE.links || {};
+      const defs = [['Behance','Bē',L.behance],['LinkedIn','in',L.linkedin],['Upwork','Up',L.upwork],['Email','✉',L.email ? 'mailto:' + L.email : '']];
+      const foot = q('siteLinks'), dock = q('dockLinks');
+      defs.forEach(([name, short, href]) => {
+        if (!href) return;
+        const ext = href.indexOf('mailto:') !== 0;
+        if (foot) {
+          const a = document.createElement('a');
+          a.href = href; a.textContent = name;
+          a.className = 'venom-btn px-6 py-3 rounded-full text-[11px] font-bold tracking-[0.12em] uppercase';
+          if (ext) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
+          foot.appendChild(a);
+        }
+        if (dock) {
+          const a = document.createElement('a');
+          a.href = href; a.textContent = short; a.title = name; a.setAttribute('aria-label', name);
+          a.className = 'px-2 py-1 rounded-full text-[11px] font-semibold text-slate-400 hover:text-white hover:bg-white/10 transition-colors';
+          if (ext) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
+          dock.appendChild(a);
         }
       });
-    }, observerOptions);
+      const avSvg = q('imsgAvatarSvg');
+      if (avSvg && SITE.avatarImage) {
+        const im = document.createElement('img');
+        im.src = SITE.avatarImage; im.alt = SITE.firstName; im.className = 'w-full h-full object-cover';
+        im.onerror = () => { im.replaceWith(avSvg); };
+        avSvg.replaceWith(im);
+      }
+      document.querySelectorAll('[data-name]').forEach((el) => {
+        const k = el.dataset.name;
+        el.textContent = k === 'full' ? SITE.fullName : k === 'firstUpper' ? SITE.firstName.toUpperCase() : SITE.firstName;
+      });
+    })();
+  </script>
+  <script>
+    /* 1. VERIFIED CLIENT PROJECTS */
+    const PROJECTS = [
+      { id: 'rechip', title: 'Rechip', shortTitle: 'Rechip', category: 'Corporate & IT', filterGroup: 'Corporate & Finance', stack: 'Web Design', url: '', image: 'img/rechip.webp', desc: 'Clean green IT-integration site for finance teams, with service packages, pricing and a clear consultation call-to-action.' },
+      { id: 'dog-academy', title: 'Dog Academy', shortTitle: 'Dog Academy', category: 'Pets & Services', filterGroup: 'Hospitality & Local', stack: 'Web Design', url: '', image: 'img/dog-academy.webp', desc: 'Friendly dog-training site with a playful orange and green brand, trainer profiles and an assessment booking button.' },
+      { id: 'construction-inc', title: 'Construction Inc.', shortTitle: 'Construction Inc.', category: 'Construction', filterGroup: 'Trades & Auto', stack: 'Web Design', url: '', image: 'img/construction-inc.webp', desc: 'Bold yellow and charcoal site for a construction firm, with service highlights, project stats and a project gallery.' },
+      { id: 'radwrx', title: 'RADwrx Technology', shortTitle: 'RADwrx', category: 'Corporate & Industrial', filterGroup: 'Corporate & Finance', stack: 'Web Design', url: '', image: 'img/radwrx.webp', desc: 'Dark, technical site for a radiation shielding and power quality company, with a strong hero and a get-a-quote path.' },
+      { id: 'jollibee', title: 'Jollibee Ordering (Concept)', shortTitle: 'Jollibee Concept', category: 'Food & Restaurant', filterGroup: 'E-commerce & Retail', stack: 'Web Design', url: '', image: 'img/jollibee.webp', desc: 'Concept redesign of a fast-food ordering experience, with a featured menu, category filters and a step-by-step cart.' },
+      { id: 'miltons-bakers', title: 'Milton\'s Bakers', shortTitle: 'Milton\'s Bakers', category: 'Food & Retail', filterGroup: 'E-commerce & Retail', stack: 'Web Design', url: '', image: 'img/miltons-bakers.webp', desc: 'Bright bakery storefront with a bold hero, best-seller product grid and simple online ordering.' },
+      { id: 'william-mitchell-paint', title: 'William Mitchell Paint', shortTitle: 'W. Mitchell Paint', category: 'Painting Services', filterGroup: 'Trades & Auto', stack: 'Web Design', url: '', image: 'img/william-mitchell-paint.webp', desc: 'Dark, elegant landing page for a painting and pressure washing service, built around a moody interior hero.' },
+      { id: 'golden-fire', title: 'Golden Fire', shortTitle: 'Golden Fire', category: 'Retail', filterGroup: 'E-commerce & Retail', stack: 'Web Design', url: '', image: 'img/golden-fire.webp', desc: 'Concept site for a firearms retailer and training range, with featured products, categories and a registration path.' },
+      { id: 'urban-commercial', title: 'Urban Commercial Property Group', shortTitle: 'Urban Commercial', category: 'Real Estate', filterGroup: 'Corporate & Finance', stack: 'Web Design', url: '', image: 'img/urban-commercial.webp', desc: 'Property management site with a skyline hero, available listings, sold properties and an agent team section.' },
+      { id: 'be-hospitality', title: 'BE Hospitality', shortTitle: 'BE Hospitality', category: 'Hospitality & Local', filterGroup: 'Hospitality & Local', stack: 'Web Design', url: '', image: 'img/be-hospitality.webp', desc: 'Private chef and hospitality site with an elegant brown palette, service highlights and a specialties menu.' },
+      { id: 'the-martin', title: 'The Martin Event Space', shortTitle: 'The Martin', category: 'Events & Weddings', filterGroup: 'Hospitality & Local', stack: 'Web Design', url: '', image: 'img/the-martin.webp', desc: 'Warm, romantic site for a wedding and event venue, with packages, a gallery and tour scheduling.' },
+      { id: 'drinkup', title: 'DrinkUP', shortTitle: 'DrinkUP', category: 'Events & Bars', filterGroup: 'Hospitality & Local', stack: 'Web Design', url: '', image: 'img/drinkup.webp', desc: 'Playful mobile bar hire site with a bright palette, a featured cocktail menu, reviews and event booking.' },
+      { id: 'laura-hockey', title: 'Laura Hockey', shortTitle: 'Laura Hockey', category: 'Lifestyle & Wellness', filterGroup: 'Lifestyle & Wellness', stack: 'Web Design', url: 'https://laurahockey.com/', image: 'img/laura-hockey.webp', desc: 'Personal brand site for a health and wellness speaker and coach, with a bold type-led hero and a clear contact path.', orbitRing: 0.3, orbitSpeed: 0.23, angle: 0.4, featuredOrbit: true },
+      { id: 'interflex', title: 'InterFlex', shortTitle: 'InterFlex', category: 'Interior Design', filterGroup: 'Lifestyle & Retail', stack: 'Web Design', url: 'https://yanellegit.github.io/architecture/', image: 'img/interflex.webp', desc: 'Architecture and interior studio site with a dark, elegant look, gold accents and four clear service areas.', orbitRing: 0.66, orbitSpeed: 0.13, angle: 3.1, featuredOrbit: true },
+      { id: 'livingston-dentistry', title: 'Livingston Family Dentistry', shortTitle: 'Livingston Dental', category: 'Dental & Healthcare', filterGroup: 'Dental & Healthcare', stack: 'Web Design', url: 'https://livingstondentistry.com/', image: 'img/livingston-dentistry.webp', desc: 'Family dentistry and dental implants site with a strong call-to-action, insurance information and easy appointment requests.', orbitRing: 0.82, orbitSpeed: 0.1, angle: 1.6, featuredOrbit: true },
+      { id: 'lancaster', title: 'Lancaster Coffee and Pastry Shop', shortTitle: 'Lancaster', category: 'Hospitality & Local', filterGroup: 'Hospitality & Local', stack: 'Web Design', url: '', image: 'img/lancaster.webp', desc: 'Menu-led site for a coffee and pastry shop, with product cards, pricing and customer testimonials.', orbitRing: 0.38, orbitSpeed: 0.2, angle: 2.4, featuredOrbit: true },
+      { id: 'theracare', title: 'TheraCare', shortTitle: 'TheraCare', category: 'Mental Health', filterGroup: 'Dental & Healthcare', stack: 'Web Design', url: '', image: 'img/theracare.webp', desc: 'Warm therapy practice site with an illustrated style, therapist profiles and a simple find-a-therapist path.', orbitRing: 0.9, orbitSpeed: 0.09, angle: 0.9, featuredOrbit: true },
+      { id: 'numa-psychiatry', title: 'Numa Psychiatry and Psychedelic Medicine', shortTitle: 'Numa Psychiatry', category: 'Mental Health', filterGroup: 'Dental & Healthcare', stack: 'Web Design', url: 'https://numapsych.com/', image: 'img/numa-psychiatry.webp', desc: 'Calm, trust-focused site for a psychiatry practice, with clear text and call actions on every screen.', orbitRing: 0.54, orbitSpeed: 0.15, angle: 3.9, featuredOrbit: true },
+      { id: 'realtor', title: 'Realtor Website', shortTitle: 'Realtor', category: 'Real Estate', filterGroup: 'Hospitality & Local', stack: 'Web Design', url: '', image: 'img/realtor.webp', desc: 'Real estate agent site with a property search hero, featured listings and a personal about section.', orbitRing: 0.62, orbitSpeed: 0.14, angle: 5.9, featuredOrbit: true },
+      { id: 'roseville-center', title: 'Roseville Center', shortTitle: 'Roseville Center', category: 'Mental Health', filterGroup: 'Dental & Healthcare', stack: 'Web Design', url: 'https://rosevillecenter.org/', image: 'img/roseville-center.webp', desc: 'Interventional psychiatry clinic site with a calm green palette, treatment pages and private-care messaging.' },
+      { id: 'wilshire-institute', title: 'Wilshire Institute for Interventional Psychiatry', shortTitle: 'Wilshire Institute', category: 'Mental Health', filterGroup: 'Dental & Healthcare', stack: 'Web Design', url: 'https://wilshireinstitute.com/', image: 'img/wilshire-institute.webp', desc: 'Treatment-focused clinic site with a warm hero image, conditions navigation and text or call actions.' },
+      { id: 'tooth-patrol', title: 'Tooth Patrol Pediatric Dentistry', shortTitle: 'Tooth Patrol', category: 'Dental & Healthcare', filterGroup: 'Dental & Healthcare', stack: 'Web Design', url: 'https://www.toothpatrolpd.com/', image: 'img/tooth-patrol.webp', desc: 'Playful, kid-friendly dental site with a colorful brand, two office locations and easy contact.' },
+      { id: 'sunnyside-als-barn', title: 'Sunnyside Al\'s Barn', shortTitle: 'Sunnyside', category: 'E-commerce & Retail', filterGroup: 'E-commerce & Retail', stack: 'Web Design', url: 'https://yanellegit.github.io/sunnysidexalsbarn/', image: 'img/sunnyside-als-barn.webp', desc: 'Toy swap and donation marketplace concept with a playful sky-blue brand and a clear step-by-step explainer.' },
+      { id: 'intellicomms', title: 'Intellicomms', shortTitle: 'Intellicomms', category: 'Corporate & IT', filterGroup: 'Corporate & Finance', stack: 'Web Design', url: '', image: 'img/intellicomms.webp', desc: 'Dark, modern IT services site with service cards, partner logos and a clear call to get IT support.' },
+      { id: 'audiocare', title: 'AudioCare (Concept)', shortTitle: 'AudioCare', category: 'Dental & Healthcare', filterGroup: 'Dental & Healthcare', stack: 'Web Design', url: '', image: 'img/audiocare.webp', desc: 'Audiology clinic concept with a bold hero, service cards and an FAQ section.' },
+      { id: 'dentalcare', title: 'DentalCare (Concept)', shortTitle: 'DentalCare', category: 'Dental & Healthcare', filterGroup: 'Dental & Healthcare', stack: 'Web Design', url: '', image: 'img/dentalcare.webp', desc: 'Bright dental clinic concept with treatments, team profiles and a virtual clinic tour.' },
+      { id: 'stratus-it-sa', title: 'Stratus IT (SA)', shortTitle: 'Stratus IT (SA)', category: 'Corporate & IT', filterGroup: 'Corporate & Finance', stack: 'WordPress · Elementor', url: 'https://www.stratusit.co.za/', image: 'https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=900&q=80', desc: 'Managed IT services website focused on clarity, enterprise trust, and streamlined inquiry capture.' },
+      { id: 'stratus-it-ie', title: 'Stratus IT (Ireland)', shortTitle: 'Stratus IT (IE)', category: 'Corporate & IT', filterGroup: 'Corporate & Finance', stack: 'WordPress · Elementor', url: 'https://stratusit.ie/', image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=80', desc: 'Regional IT solutions platform tailored for Irish business clients with clean service navigation.' },
+      { id: 'vhalemba-mining', title: 'Vhalemba Mining', shortTitle: 'Vhalemba', category: 'Corporate & Industrial', filterGroup: 'Corporate & Finance', stack: 'WordPress · Corporate Web', url: 'https://www.vhalemba.com/', image: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=80', desc: 'Industrial mining group website highlighting operations, safety standards, and stakeholder updates.' },
+      { id: 'moepathutsi-consulting', title: 'Moepathutsi (Consulting)', shortTitle: 'Moepathutsi', category: 'Corporate & Finance', filterGroup: 'Corporate & Finance', stack: 'WordPress · Elementor', url: 'https://moepathutsiconsulting.co.za/', image: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=900&q=80', desc: 'Advisory and consulting firm website structured for executive readability and direct contact.' },
+      { id: 'moepathutsi-fs', title: 'Moepathutsi (Financial Services)', shortTitle: 'Moepathutsi FS', category: 'Corporate & Finance', filterGroup: 'Corporate & Finance', stack: 'WordPress · Lead Forms', url: 'https://www.moepathutsifs.co.za/', image: 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=900&q=80', desc: 'Financial services portal engineered for trust, compliance clarity, and client onboarding.' },
+      { id: 'ngm-advisory', title: 'NGM Advisory Group', shortTitle: 'NGM Advisory', category: 'Corporate & Finance', filterGroup: 'Corporate & Finance', stack: 'WordPress · Elementor', url: 'https://www.ngmadvisoryfirm.com/', image: 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=900&q=80', desc: 'Modern advisory firm presence presenting core services, leadership, and consultation booking.' },
+      { id: 'apexx-wealth', title: 'Apexx Wealth', shortTitle: 'Apexx Wealth', category: 'Corporate & Finance', filterGroup: 'Corporate & Finance', stack: 'WordPress · Elementor · CRM', url: 'https://apexxwealth.co.za/', image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=80', desc: 'Financial advisory platform designed for authority, structured service tiers, and automated client onboarding inquiries.', orbitRing: 0.46, orbitSpeed: 0.17, angle: 5.2, featuredOrbit: true },
+      { id: 'unpolished-sa', title: 'Unpolished (SA)', shortTitle: 'Unpolished', category: 'Lifestyle & Retail', filterGroup: 'E-commerce & Retail', stack: 'Wix · Brand Refresh', url: 'https://www.unpolished.co.za/', image: 'https://images.unsplash.com/photo-1558655146-9f40138edfeb?auto=format&fit=crop&w=900&q=80', desc: 'Editorial lifestyle brand experience balancing minimal aesthetics with bold product storytelling.' },
+      { id: 'metsop', title: 'MetSoP', shortTitle: 'MetSoP', category: 'Education & Corporate', filterGroup: 'Corporate & Finance', stack: 'WordPress · Elementor', url: 'https://www.metsop.com/', image: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=900&q=80', desc: 'Training and corporate education site structured for fast program discovery and enrollment.' },
+      { id: 'tdmp', title: 'The Dental Management Partners (TDMP)', shortTitle: 'TDMP', category: 'Dental & Healthcare', filterGroup: 'Dental & Healthcare', stack: 'WordPress · Corporate Web', url: 'https://tdmpartnership.com/', image: 'https://images.unsplash.com/photo-1551076805-e1869033e561?auto=format&fit=crop&w=900&q=80', desc: 'Dental management group platform built for authority and multi-practice partnership inquiries.', orbitRing: 0.74, orbitSpeed: 0.12, angle: 4.4, featuredOrbit: true },
+      { id: 'rose-guesthouse', title: 'Rose Guesthouse (Klerksdorp)', shortTitle: 'Rose Guesthouse', category: 'Hospitality & Local', filterGroup: 'Hospitality & Local', stack: 'WordPress · Hospitality', url: 'https://www.roseguesthouseklerksdorp.co.za/', image: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=900&q=80', desc: 'Guesthouse site with a price-led hero, WhatsApp and call buttons, room details, a local guide and a quick availability form.' },
+    ];
+    // Use your own image per project (see SITE above); fall back to the original link if the file is missing.
+    PROJECTS.forEach(p => { p.fallback = p.image; p.image = SITE.projectImageFolder + p.id + SITE.projectImageType; });
 
-    document.querySelectorAll('.reveal').forEach(el => {
-      revealObserver.observe(el);
+    const ORBIT_PROJECTS = PROJECTS.filter((p) => p.featuredOrbit);
+    const HERO_CARDS = SITE.heroProjects.map((id) => PROJECTS.find((p) => p.id === id)).filter(Boolean);
+
+    /* 2. WORK EXPERIENCE DATA — Dark Obsidian Accordion Cards */
+    const EXPERIENCE = [
+      {
+        num: '01',
+        org: 'LAUNCHDIGITAL',
+        role: 'Web Designer & Developer',
+        metaLeft: 'Agency Collaboration',
+        metaRight: 'WordPress · SEO · UI',
+        bg: '#0d1117',
+        stripes: true,
+        desc: 'Designed and customized website layouts, translated brand identities into digital experiences, and worked on SEO, performance improvements, and responsive website builds.',
+        bullets: [
+          'Custom WordPress & Elementor layouts',
+          'Brand identity to web translation',
+          'On-page SEO & speed optimization',
+          'Mobile-first responsive builds',
+        ],
+      },
+      {
+        num: '02',
+        org: 'WRITEWAY DIGITAL',
+        role: 'Web Developer',
+        metaLeft: 'Agency Development',
+        metaRight: 'Migrations · Fixes',
+        bg: '#11161f',
+        stripes: false,
+        desc: 'Worked on custom website layouts, site migrations, development adjustments, and troubleshooting to bring incomplete website projects closer to completion.',
+        bullets: [
+          'Zero-downtime website migrations',
+          'Custom layout & CSS adjustments',
+          'Bug fixing & troubleshooting',
+          'Launch-ready QA & polish',
+        ],
+      },
+      {
+        num: '03',
+        org: 'SERENITY',
+        role: 'Web Designer & Developer',
+        metaLeft: 'Healthcare & Wellness',
+        metaRight: 'Usability · SEO',
+        bg: '#151b26',
+        stripes: false,
+        desc: 'Designed and developed websites for mental health and healthcare businesses, with a focus on responsive design, usability, SEO, and ongoing website support.',
+        bullets: [
+          'Accessible healthcare & therapy UI',
+          'Patient-first booking pathways',
+          'Ongoing updates & SEO care',
+          'Calm, trustworthy visual hierarchy',
+        ],
+      },
+      {
+        num: '04',
+        org: 'FAB WEB DESIGNS',
+        role: 'Web & Graphic Designer',
+        metaLeft: 'Creative Studio',
+        metaRight: 'Figma · Graphics',
+        bg: '#0a0e14',
+        stripes: false,
+        desc: 'Translated Figma designs into functional websites, created website graphics, and collaborated with writers, SEO specialists, and development teams.',
+        bullets: [
+          'Pixel-accurate Figma to web builds',
+          'Custom web & social graphic assets',
+          'Cross-team SEO & dev collaboration',
+          'Fast iterative feedback cycles',
+        ],
+      },
+    ];
+
+    /* 3. INTERACTIVE PARTICLE CUBES (Chapter 03) */
+    const CUBES = [
+      {
+        id: 'leadflow-auto',
+        title: 'LeadFlow Auto',
+        status: 'Now Offering',
+        desc: 'Automated lead-capture, smart forms & appointment-setting pipeline that turns visitors into booked calls 24/7.',
+        serviceValue: 'LeadFlow Auto',
+        nx: 0.56,
+        ny: 0.44,
+      },
+      {
+        id: 'ai-web-builds',
+        title: 'AI Web Builds',
+        status: 'Live',
+        desc: 'High-converting WordPress, Wix & custom front-end sites built for sub-second speed, mobile clarity & SEO.',
+        serviceValue: 'AI Web Builds',
+        nx: 0.72,
+        ny: 0.56,
+      },
+      {
+        id: 'creative-workflow',
+        title: 'Creative Workflow',
+        status: 'Live Demos',
+        desc: 'Interactive 3D / GitHub Pages demos & creative web experiments showcasing zero-lag motion.',
+        serviceValue: 'Creative Workflow',
+        nx: 0.86,
+        ny: 0.46,
+      },
+    ];
+
+    const DESKTOP_SLOTS = [
+      { top: '12%', left: '19%', w: '14%', ratio: '16/10', depth: 0.35, opacity: 0.45, z: 2 },
+      { top: '4%',  left: '40%', w: '16%', ratio: '16/10', depth: 0.68, opacity: 0.90, z: 5 },
+      { top: '10%', left: '62%', w: '15%', ratio: '16/10', depth: 0.50, opacity: 0.65, z: 3 },
+      { top: '24%', left: '79%', w: '16.5%', ratio: '16/10', depth: 0.85, opacity: 0.96, z: 6 },
+      { top: '44%', left: '84%', w: '16%', ratio: '16/10', depth: 0.92, opacity: 0.98, z: 7 },
+      { top: '63%', left: '78%', w: '17%', ratio: '16/10', depth: 0.80, opacity: 0.95, z: 6 },
+      { top: '76%', left: '62%', w: '17%', ratio: '16/10', depth: 0.56, opacity: 0.78, z: 4 },
+      { top: '80%', left: '41%', w: '18%', ratio: '16/10', depth: 0.94, opacity: 1.00, z: 8 },
+      { top: '73%', left: '20%', w: '17%', ratio: '16/10', depth: 0.44, opacity: 0.58, z: 3 },
+      { top: '60%', left: '5%',  w: '17.5%', ratio: '16/10', depth: 0.86, opacity: 0.96, z: 6 },
+      { top: '42%', left: '0.5%',w: '17%', ratio: '16/10', depth: 0.76, opacity: 0.92, z: 5 },
+      { top: '23%', left: '4%',  w: '16%', ratio: '16/10', depth: 0.66, opacity: 0.88, z: 4 },
+      { top: '5%',  left: '81%', w: '12.5%', ratio: '16/10', depth: 0.25, opacity: 0.30, z: 1 },
+      { top: '4%',  left: '2%',  w: '12%', ratio: '16/10', depth: 0.22, opacity: 0.28, z: 1 },
+    ];
+
+    /* =====================================================================
+       POPULATE DARK MONOCHROME STICKER MARQUEE BANNERS
+       ===================================================================== */
+    const STICKER_PEACE = `<svg class="w-10 h-10 sm:w-12 sm:h-12 sticker-svg" viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="24" fill="#151b26" stroke="rgba(165,180,252,0.35)" stroke-width="2"/><path d="M26 34V18a3 3 0 016 0v12m0-12a3 3 0 016 0v14m-12 2c0-2 2-3 4-3h8a5 5 0 015 5v4c0 6-5 11-11 11h-2c-5 0-9-4-9-9v-3" stroke="#e2e8f0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+    const STICKER_LAPTOP = `<svg class="w-10 h-10 sm:w-12 sm:h-12 sticker-svg" viewBox="0 0 64 64" fill="none"><rect x="10" y="16" width="44" height="30" rx="6" fill="#151b26" stroke="rgba(165,180,252,0.4)" stroke-width="2"/><ellipse cx="25" cy="31" rx="4" ry="5.5" fill="#e2e8f0"/><circle cx="26" cy="31.5" r="2" fill="#06080b"/><ellipse cx="39" cy="31" rx="4" ry="5.5" fill="#e2e8f0"/><circle cx="38" cy="31.5" r="2" fill="#06080b"/></svg>`;
+    const STICKER_COOL = `<svg class="w-10 h-10 sm:w-12 sm:h-12 sticker-svg" viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="24" fill="#151b26" stroke="rgba(165,180,252,0.35)" stroke-width="2"/><rect x="16" y="25" width="13" height="9" rx="3" fill="#e2e8f0"/><rect x="35" y="25" width="13" height="9" rx="3" fill="#e2e8f0"/><line x1="29" y1="28" x2="35" y2="28" stroke="#e2e8f0" stroke-width="2.5"/><path d="M24 41q8 6 16 0" stroke="#a5b4fc" stroke-width="2.5" stroke-linecap="round" fill="none"/></svg>`;
+
+    const TICKER_HTML = `
+      <span class="zuppo-sticker-word text-white/90">ODD</span>
+      ${STICKER_PEACE}
+      <span class="zuppo-sticker-word text-slate-400">A LOT OF</span>
+      ${STICKER_LAPTOP}
+      <span class="zuppo-sticker-word text-indigo-300">THOUGHTS</span>
+      ${STICKER_COOL}
+      <span class="zuppo-sticker-word text-white/90">WORDPRESS</span>
+      ${STICKER_LAPTOP}
+      <span class="zuppo-sticker-word text-slate-400">A LITTLE</span>
+      ${STICKER_PEACE}
+      <span class="zuppo-sticker-word text-indigo-300">BOLD IDEAS</span>
+      ${STICKER_COOL}
+    `;
+
+    document.querySelectorAll('[data-zuppo-ticker="true"]').forEach((track) => {
+      track.innerHTML = TICKER_HTML + TICKER_HTML;
+    });
+
+    /* =====================================================================
+       DOM POPULATION (Hero Cards, Mobile Marquees, Dark Accordion, Site Mode)
+       ===================================================================== */
+    const floatLayer = document.getElementById('desktopFloatLayer');
+    const heroCardNodes = [];
+
+    HERO_CARDS.forEach((proj, idx) => {
+      const slot = DESKTOP_SLOTS[idx % DESKTOP_SLOTS.length];
+      const baseAngle = (idx / HERO_CARDS.length) * Math.PI * 2;
+      const el = document.createElement('button');
+      el.type = 'button';
+      el.className = 'float-card text-left';
+      el.style.top = '50%';
+      el.style.left = '50%';
+      el.style.width = 'clamp(138px, 12.5vw, 196px)';
+      el.style.aspectRatio = '16/10';
+      el.style.opacity = slot.opacity;
+      el.style.zIndex = slot.z;
+      el.innerHTML = `
+        <img src="${proj.image}" onerror="this.onerror=null;this.src='${proj.fallback}'" alt="${proj.title}" loading="eager" />
+        <div class="card-caption">
+          <span class="text-[9px] font-bold uppercase tracking-[0.12em] text-indigo-300">${proj.category}</span>
+          <span class="text-[12px] font-bold text-white leading-tight mt-0.5 truncate">${proj.title}</span>
+        </div>
+      `;
+      el.addEventListener('click', () => openProjectModal(proj));
+      floatLayer.appendChild(el);
+      heroCardNodes.push({ el, depth: slot.depth, baseAngle });
+    });
+
+    function fillMarquee(id, items) {
+      const el = document.getElementById(id);
+      [...items, ...items].forEach((p) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'marquee-card';
+        b.innerHTML = `<img src="${p.image}" onerror="this.onerror=null;this.src='${p.fallback}'" alt="${p.title}" loading="eager" />`;
+        b.addEventListener('click', () => openProjectModal(p));
+        el.appendChild(b);
+      });
+    }
+    fillMarquee('marqueeTop1', HERO_CARDS.slice(0, 4));
+    fillMarquee('marqueeTop2', HERO_CARDS.slice(4, 9));
+    fillMarquee('marqueeBot1', HERO_CARDS.slice(2, 6));
+    fillMarquee('marqueeBot2', [...HERO_CARDS.slice(5, 9), HERO_CARDS[0]]);
+    /* DARK OBSIDIAN ACCORDION (Chapter 04 Work Experience) */
+    const expAccordion = document.getElementById('experienceAccordion');
+    const accNodes = [];
+
+    EXPERIENCE.forEach((item, idx) => {
+      const wrapper = document.createElement('div');
+      const isDefaultOpen = idx === 0;
+      wrapper.className = `zuppo-acc-item ${isDefaultOpen ? 'is-open' : ''} ${item.stripes ? 'zuppo-acc-stripes' : ''}`;
+      wrapper.style.backgroundColor = item.bg;
+
+      wrapper.innerHTML = `
+        <button type="button" class="zuppo-acc-trigger w-full px-6 sm:px-8 py-5 sm:py-6 flex items-center justify-between gap-4 text-left focus:outline-none">
+          <div class="flex items-center gap-5 sm:gap-14 lg:gap-24 min-w-0">
+            <span class="text-[13px] sm:text-[14px] font-bold tracking-[0.08em] text-indigo-300 shrink-0">+ ${item.num}</span>
+            <span class="text-[20px] sm:text-[26px] lg:text-[28px] font-extrabold tracking-[-0.03em] uppercase text-white truncate">${item.org}</span>
+          </div>
+          <span class="acc-toggle-icon w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center text-[18px] font-semibold shrink-0 transition-colors duration-200 ${isDefaultOpen ? 'bg-indigo-300 text-[#06080b]' : 'bg-white/10 text-white'}">
+            ${isDefaultOpen ? '−' : '+'}
+          </span>
+        </button>
+
+        <div class="zuppo-acc-body">
+          <div class="zuppo-acc-inner">
+            <div class="px-6 sm:px-8 pb-8 pt-4 border-t border-white/10">
+              <div class="flex flex-wrap items-center justify-between gap-2 text-[12px] font-semibold tracking-[0.04em] text-slate-400 mb-5">
+                <span>${item.metaLeft}</span>
+                <span class="text-indigo-300">${item.metaRight}</span>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+                <div class="md:col-span-7 space-y-3">
+                  <h3 class="text-[24px] sm:text-[30px] font-extrabold tracking-[-0.03em] leading-[1.08] text-white">
+                    ${item.role}
+                  </h3>
+                  <p class="text-[14.5px] sm:text-[15.5px] leading-relaxed text-slate-300">
+                    ${item.desc}
+                  </p>
+                </div>
+
+                <div class="md:col-span-5 space-y-4">
+                  <ul class="space-y-1.5 text-[13.5px] font-medium text-slate-200">
+                    ${item.bullets.map((b) => `<li class="flex items-center gap-2"><span class="text-indigo-300 font-bold">+</span><span>${b}</span></li>`).join('')}
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const trigger = wrapper.querySelector('.zuppo-acc-trigger');
+      const icon = wrapper.querySelector('.acc-toggle-icon');
+
+      trigger.addEventListener('click', () => {
+        const willOpen = !wrapper.classList.contains('is-open');
+        accNodes.forEach((n) => {
+          n.wrapper.classList.remove('is-open');
+          n.icon.textContent = '+';
+          n.icon.className = 'acc-toggle-icon w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center text-[18px] font-semibold shrink-0 transition-colors duration-200 bg-white/10 text-white';
+        });
+        if (willOpen) {
+          wrapper.classList.add('is-open');
+          icon.textContent = '−';
+          icon.className = 'acc-toggle-icon w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center text-[18px] font-semibold shrink-0 transition-colors duration-200 bg-indigo-300 text-[#06080b]';
+        }
+      });
+
+      expAccordion.appendChild(wrapper);
+      accNodes.push({ wrapper, icon });
+    });
+
+    /* Site Mode Archive Grid */
+    const siteGrid = document.getElementById('siteModeGrid');
+    function renderArchiveGrid(filter = 'All') {
+      siteGrid.innerHTML = '';
+      const filtered = filter === 'All' ? PROJECTS : PROJECTS.filter((p) => p.filterGroup === filter);
+      filtered.forEach((p) => {
+        const card = document.createElement('div');
+        card.className = 'text-left rounded-2xl overflow-hidden border border-white/10 bg-white/[0.04] backdrop-blur-xl shadow-[0_18px_40px_-20px_rgba(0,0,0,0.85)] hover:bg-white/[0.07] hover:border-indigo-400/50 transition-all group flex flex-col cursor-pointer';
+        card.innerHTML = `
+          <button type="button" class="aspect-[16/10] w-full overflow-hidden bg-black block" aria-label="Preview ${p.title}">
+            <img src="${p.image}" onerror="this.onerror=null;this.src='${p.fallback}'" alt="${p.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+          </button>
+          <div class="p-4 flex-1 flex flex-col justify-between gap-2">
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-[0.12em] text-indigo-300">${p.category}</span>
+              <h3 class="text-[16px] font-bold text-white mt-1">${p.title}</h3>
+            </div>
+          </div>
+        `;
+        card.addEventListener('click', () => openProjectModal(p));
+        siteGrid.appendChild(card);
+      });
+    }
+    renderArchiveGrid('All');
+
+    document.querySelectorAll('#archiveFilters .filter-pill').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#archiveFilters .filter-pill').forEach((b) => {
+          b.className = 'filter-pill px-4 py-1.5 rounded-full text-[12px] font-semibold bg-white/5 text-slate-300 border border-white/10 hover:border-indigo-400/50 transition-colors';
+        });
+        btn.className = 'filter-pill px-4 py-1.5 rounded-full text-[12px] font-semibold bg-white text-[#090c10] transition-colors';
+        renderArchiveGrid(btn.dataset.filter);
+      });
+    });
+
+    /* =====================================================================
+       DYNAMIC FLOATING LABELS (Planets in Ch 05 & Cubes in Ch 03)
+       ===================================================================== */
+    const labelsLayer = document.getElementById('canvasLabelsLayer');
+    const cubeTooltip = document.getElementById('cubeTooltip');
+    const cubeTooltipTitle = document.getElementById('cubeTooltipTitle');
+    const cubeTooltipStatus = document.getElementById('cubeTooltipStatus');
+    const cubeTooltipDesc = document.getElementById('cubeTooltipDesc');
+
+    const planetLabels = ORBIT_PROJECTS.map((p) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'canvas-label-pill';
+      btn.style.opacity = '0';
+      btn.style.pointerEvents = 'none';
+      btn.innerHTML = `<span>${p.shortTitle || p.title}</span>`;
+      btn.addEventListener('mouseenter', () => { hoveredPlanetId = p.id; });
+      btn.addEventListener('mouseleave', () => { hoveredPlanetId = null; });
+      btn.addEventListener('click', () => openProjectModal(p));
+      labelsLayer.appendChild(btn);
+      return { proj: p, el: btn };
+    });
+
+    const cubeLabels = CUBES.map((c) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'canvas-label-pill';
+      btn.style.opacity = '0';
+      btn.style.pointerEvents = 'none';
+      btn.innerHTML = `<span>${c.title}</span>`;
+      btn.addEventListener('mouseenter', () => { hoveredCubeId = c.id; });
+      btn.addEventListener('mouseleave', () => { hoveredCubeId = null; });
+      btn.addEventListener('click', () => openInquiry(c.title, c.serviceValue));
+      labelsLayer.appendChild(btn);
+      return { cube: c, el: btn, x: 0, y: 0 };
+    });
+
+    /* =====================================================================
+       60FPS 2D PARTICLE ENGINE — ORIGINAL #a5b4fc (36%) & #e2e8f0 (64%)
+       ===================================================================== */
+    const canvas = document.getElementById('particleCanvas');
+    const ctx = canvas.getContext('2d', { alpha: true });
+
+    let width = window.innerWidth;
+    let height = window.innerHeight;
+    let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    function resizeCanvas() {
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+
+    const PARTICLE_COUNT = width < 768 ? 900 : 1900;
+    const particles = [];
+
+    for (let i = 0; i < PARTICLE_COUNT; i++) {
+      const isLavender = Math.random() < 0.36;
+      const cubeIdx = i % CUBES.length;
+      const u = (Math.random() - 0.5) * 2;
+      const v = (Math.random() - 0.5) * 2;
+      const rEdge = Math.random();
+      let cu = u, cv = v;
+      if (rEdge < 0.35) cu = Math.sign(u) * (0.82 + Math.random() * 0.18);
+      else if (rEdge < 0.70) cv = Math.sign(v) * (0.82 + Math.random() * 0.18);
+
+      particles.push({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        vx: (Math.random() - 0.5) * 0.4,
+        vy: (Math.random() - 0.5) * 0.4,
+        size: Math.random() * 1.65 + 0.65,
+        color: isLavender ? '#a5b4fc' : '#e2e8f0',
+        alpha: Math.random() * 0.65 + 0.25,
+        seed: Math.random() * Math.PI * 2,
+        ringFrac: 0.24 + (i % 7) * 0.105 + (Math.random() - 0.5) * 0.03,
+        ringAngle: Math.random() * Math.PI * 2,
+        ringSpeed: (i % 2 === 0 ? 1 : -1) * (0.08 + Math.random() * 0.08),
+        planetIdx: i % 10 < 2 ? i % ORBIT_PROJECTS.length : -1,
+        cubeIdx,
+        cu,
+        cv,
+      });
+    }
+
+    let activeChapter = 0;
+    let particleMode = 'orbit';
+    let orbitSpin = 0;
+    let isDragging = false;
+    let dragStartX = 0;
+    let dragVelocity = 0;
+    let mouseX = width / 2;
+    let mouseY = height / 2;
+    let parallaxX = 0, parallaxY = 0;
+    let hoveredPlanetId = null;
+    let hoveredCubeId = null;
+    let lastTime = performance.now();
+
+    const dragRing = document.getElementById('dragRing');
+
+    window.addEventListener('mousemove', (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+    }, { passive: true });
+
+    canvas.addEventListener('mousedown', (e) => {
+      isDragging = true;
+      dragStartX = e.clientX;
+      dragRing.classList.add('is-dragging');
+    });
+    window.addEventListener('mousemove', (e) => {
+      if (!isDragging) return;
+      const dx = e.clientX - dragStartX;
+      dragStartX = e.clientX;
+      dragVelocity = dx * 0.004;
+      orbitSpin += dragVelocity;
+    });
+    window.addEventListener('mouseup', () => {
+      isDragging = false;
+      dragRing.classList.remove('is-dragging');
+    });
+
+    function animate(now) {
+      const dt = Math.min((now - lastTime) / 1000, 0.05);
+      lastTime = now;
+      const time = now * 0.001;
+
+      ctx.clearRect(0, 0, width, height);
+
+      const targetPX = (mouseX / width - 0.5) * 2;
+      const targetPY = (mouseY / height - 0.5) * 2;
+      parallaxX += (targetPX - parallaxX) * 0.06;
+      parallaxY += (targetPY - parallaxY) * 0.06;
+
+      if (activeChapter === 0 && window.innerWidth >= 768) {
+        const rx = Math.min(width * 0.41, 560);
+        const ry = Math.min(height * 0.36, 310);
+        for (let i = 0; i < heroCardNodes.length; i++) {
+          const n = heroCardNodes[i];
+          const angle = n.baseAngle + time * 0.14;
+          const ox = Math.cos(angle) * rx - parallaxX * 26 * n.depth;
+          const oy = Math.sin(angle) * ry - parallaxY * 18 * n.depth;
+          const depthScale = 0.88 + (Math.sin(angle) + 1) * 0.08;
+          const depthOpacity = 0.62 + (Math.sin(angle) + 1) * 0.19;
+          n.el.style.zIndex = Math.round((Math.sin(angle) + 1) * 10);
+          n.el.style.opacity = depthOpacity.toFixed(2);
+          n.el.style.transform = `translate3d(${ox.toFixed(1)}px, ${oy.toFixed(1)}px, 0) translate(-50%, -50%) scale(${depthScale.toFixed(3)})`;
+        }
+      }
+
+      if (!isDragging) {
+        dragVelocity *= 0.94;
+        orbitSpin += dragVelocity;
+        if (particleMode === 'orbit' && !hoveredPlanetId) {
+          orbitSpin += dt * 0.10;
+        }
+      }
+
+      const orbitCx = width >= 1024 ? width * 0.62 : width * 0.5;
+      const orbitCy = height * 0.52;
+      const orbitRx = Math.min(width * (width >= 1024 ? 0.36 : 0.44), 460);
+      const orbitRy = orbitRx * 0.42;
+
+      const planetPos = ORBIT_PROJECTS.map((p) => {
+        const a = p.angle + orbitSpin * (p.orbitSpeed * 5.0);
+        const rx = orbitRx * p.orbitRing;
+        const ry = orbitRy * p.orbitRing;
+        return {
+          proj: p,
+          x: orbitCx + Math.cos(a) * rx,
+          y: orbitCy + Math.sin(a) * ry,
+          z: Math.sin(a),
+        };
+      });
+
+      const cubeCenters = CUBES.map((c, idx) => {
+        const isMobile = width < 768;
+        const cx = isMobile ? width * (0.22 + idx * 0.28) : width * c.nx;
+        const cy = isMobile ? height * 0.68 : height * c.ny + Math.sin(time * 1.1 + idx * 1.7) * 10;
+        const size = isMobile ? 54 : Math.min(width * 0.088, 118);
+        return { cube: c, x: cx, y: cy, size };
+      });
+
+      const ease = activeChapter === 0 ? 0.035 : 0.075;
+
+      for (let i = 0; i < PARTICLE_COUNT; i++) {
+        const p = particles[i];
+        let tx = p.x;
+        let ty = p.y;
+        let pColor = p.color;
+        let pAlpha = p.alpha;
+        let pSize = p.size;
+
+        if (particleMode === 'drift' || activeChapter === 0) {
+          p.x += Math.cos(time * 0.4 + p.seed) * 0.35;
+          p.y += Math.sin(time * 0.35 + p.seed) * 0.35;
+          if (p.x < 0) p.x = width;
+          if (p.x > width) p.x = 0;
+          if (p.y < 0) p.y = height;
+          if (p.y > height) p.y = 0;
+          tx = p.x;
+          ty = p.y;
+          pAlpha = activeChapter === 0 ? p.alpha * 0.55 : p.alpha;
+        } else if (activeChapter === 1 || activeChapter === 3) {
+          const frac = i / PARTICLE_COUNT;
+          const phase = activeChapter === 1 ? 0.9 : 1.3;
+          tx = frac * width;
+          ty = height * 0.5 + Math.sin(frac * 9 + time * phase + p.seed * 0.3) * (height * 0.14) + Math.cos(p.seed * 2) * 38;
+          pAlpha = p.alpha * 0.45;
+        } else if (activeChapter === 2) {
+          if (i % 5 === 0) {
+            tx = (i * 97.3) % width;
+            ty = (i * 53.7 + Math.sin(time + p.seed) * 18) % height;
+            pAlpha = 0.20;
+          } else {
+            const cb = cubeCenters[p.cubeIdx];
+            const isHovered = hoveredCubeId === cb.cube.id;
+            const rot = Math.sin(time * 0.7 + cb.cube.nx * 3) * 0.08;
+            const rx = p.cu * Math.cos(rot) - p.cv * Math.sin(rot);
+            const ry = p.cu * Math.sin(rot) + p.cv * Math.cos(rot);
+            const s = isHovered ? cb.size * 1.12 : cb.size;
+            tx = cb.x + rx * s * 0.72;
+            ty = cb.y + ry * s * 0.72;
+            if (isHovered) {
+              pColor = '#818cf8';
+              pAlpha = 0.98;
+              pSize = p.size * 1.28;
+            }
+          }
+        } else if (activeChapter === 4) {
+          if (p.planetIdx >= 0) {
+            const pl = planetPos[p.planetIdx];
+            const isHovered = hoveredPlanetId === pl.proj.id;
+            const sphereR = (isHovered ? 32 : 20) * (0.85 + (pl.z + 1) * 0.18);
+            const phi = p.seed + time * 0.8;
+            tx = pl.x + Math.cos(phi) * sphereR * Math.abs(Math.sin(p.ringAngle));
+            ty = pl.y + Math.sin(phi) * sphereR * Math.abs(Math.cos(p.ringAngle));
+            if (isHovered) {
+              pColor = '#a5b4fc';
+              pAlpha = 0.95;
+              pSize = p.size * 1.35;
+            }
+          } else {
+            const a = p.ringAngle + orbitSpin * (p.ringSpeed * 6.5);
+            tx = orbitCx + Math.cos(a) * orbitRx * p.ringFrac;
+            ty = orbitCy + Math.sin(a) * orbitRy * p.ringFrac;
+            pAlpha = 0.25 + (Math.sin(a) + 1) * 0.30;
+          }
+        }
+
+        if (particleMode === 'orbit' && activeChapter !== 0) {
+          p.x += (tx - p.x) * ease;
+          p.y += (ty - p.y) * ease;
+        }
+
+        ctx.globalAlpha = pAlpha;
+        ctx.fillStyle = pColor;
+        ctx.fillRect(p.x, p.y, pSize, pSize);
+      }
+
+      ctx.globalAlpha = 1;
+
+      planetLabels.forEach((item, idx) => {
+        if (activeChapter === 4) {
+          const pl = planetPos[idx];
+          item.el.style.left = `${pl.x.toFixed(1)}px`;
+          item.el.style.top = `${(pl.y - 26).toFixed(1)}px`;
+          item.el.style.opacity = pl.z > -0.8 ? '1' : '0.45';
+          item.el.style.pointerEvents = 'auto';
+          item.el.classList.toggle('is-active', hoveredPlanetId === item.proj.id);
+        } else {
+          item.el.style.opacity = '0';
+          item.el.style.pointerEvents = 'none';
+        }
+      });
+
+      let activeCubeObj = null;
+      cubeLabels.forEach((item, idx) => {
+        if (activeChapter === 2) {
+          const cb = cubeCenters[idx];
+          item.el.style.left = `${cb.x.toFixed(1)}px`;
+          item.el.style.top = `${(cb.y - cb.size * 0.85).toFixed(1)}px`;
+          item.el.style.opacity = '1';
+          item.el.style.pointerEvents = 'auto';
+          const isH = hoveredCubeId === item.cube.id;
+          item.el.classList.toggle('is-active', isH);
+          if (isH) activeCubeObj = cb;
+        } else {
+          item.el.style.opacity = '0';
+          item.el.style.pointerEvents = 'none';
+        }
+      });
+
+      if (activeCubeObj && activeChapter === 2) {
+        cubeTooltipTitle.textContent = activeCubeObj.cube.title;
+        cubeTooltipStatus.textContent = activeCubeObj.cube.status;
+        cubeTooltipDesc.textContent = activeCubeObj.cube.desc;
+        const tipX = Math.min(Math.max(activeCubeObj.x - 130, 16), width - 276);
+        const tipY = Math.max(activeCubeObj.y + activeCubeObj.size * 0.55, 16);
+        cubeTooltip.style.left = `${tipX}px`;
+        cubeTooltip.style.top = `${tipY}px`;
+        cubeTooltip.classList.add('is-visible');
+      } else {
+        cubeTooltip.classList.remove('is-visible');
+      }
+
+      requestAnimationFrame(animate);
+    }
+    requestAnimationFrame(animate);
+
+    /* =====================================================================
+       CHAPTER SCROLL DETECTION & NAVIGATION CONTROLS
+       ===================================================================== */
+    const sections = document.querySelectorAll('[data-chapter]');
+    const timelineItems = document.querySelectorAll('.timeline-item');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const ch = parseInt(entry.target.dataset.chapter, 10);
+          activeChapter = ch;
+          timelineItems.forEach((t, i) => t.classList.toggle('is-active', i === ch));
+        }
+      });
+    }, { threshold: 0.35 });
+
+    sections.forEach((s) => observer.observe(s));
+
+    function scrollToChapter(chIdx) {
+      setViewMode('story');
+      const target = document.querySelector(`[data-chapter="${chIdx}"]`);
+      if (target) target.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    document.querySelectorAll('[data-scroll-chapter]').forEach((btn) => {
+      btn.addEventListener('click', () => scrollToChapter(parseInt(btn.dataset.scrollChapter, 10)));
+    });
+
+    document.getElementById('skipToWorkBtn').addEventListener('click', () => setViewMode('site'));
+    document.getElementById('viewAllProjectsBtn').addEventListener('click', () => setViewMode('site'));
+
+    const particleModeBtn = document.getElementById('particleModeBtn');
+    const particleModeLabel = document.getElementById('particleModeLabel');
+    particleModeBtn.addEventListener('click', () => {
+      particleMode = particleMode === 'orbit' ? 'drift' : 'orbit';
+      particleModeLabel.textContent = particleMode === 'orbit' ? 'Orbit' : 'Drift';
+    });
+
+    const siteOverlay = document.getElementById('siteOverlay');
+    const modeSiteBtn = document.getElementById('modeSiteBtn');
+    const modeStoryBtn = document.getElementById('modeStoryBtn');
+
+    function setViewMode(mode) {
+      const isSite = mode === 'site';
+      if (isSite) {
+        siteOverlay.classList.remove('hidden');
+        siteOverlay.scrollTop = 0;
+        siteOverlay.classList.remove('is-entered');
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => siteOverlay.classList.add('is-entered'));
+        });
+      } else {
+        siteOverlay.classList.remove('is-entered');
+        siteOverlay.classList.add('hidden');
+      }
+      modeSiteBtn.classList.toggle('bg-white', isSite);
+      modeSiteBtn.classList.toggle('text-[#090c10]', isSite);
+      modeSiteBtn.classList.toggle('text-slate-300', !isSite);
+      modeStoryBtn.classList.toggle('bg-white', !isSite);
+      modeStoryBtn.classList.toggle('text-[#090c10]', !isSite);
+      modeStoryBtn.classList.toggle('text-slate-300', isSite);
+    }
+    modeSiteBtn.addEventListener('click', () => setViewMode('site'));
+    modeStoryBtn.addEventListener('click', () => setViewMode('story'));
+
+    document.getElementById('siteBackToStoryBtn').addEventListener('click', () => setViewMode('story'));
+    document.getElementById('lusionLogoBtn').addEventListener('click', () => setViewMode('story'));
+    document.getElementById('siteScrollArchiveBtn').addEventListener('click', () => {
+      document.getElementById('siteArchiveSection').scrollIntoView({ behavior: 'smooth' });
+    });
+    document.getElementById('lusionApproachBtn').addEventListener('click', () => {
+      document.getElementById('lusionFeaturedSection').scrollIntoView({ behavior: 'smooth' });
+    });
+    document.getElementById('lusionPreviewCard').addEventListener('click', () => {
+      document.getElementById('lusionFeaturedSection').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    const lusionFeaturedGrid = document.getElementById('lusionFeaturedGrid');
+    const FEATURED_FOUR = PROJECTS.filter((p) =>
+      ['laura-hockey', 'interflex', 'livingston-dentistry', 'apexx-wealth'].includes(p.id)
+    );
+    FEATURED_FOUR.forEach((p) => {
+      const card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'text-left group w-full focus:outline-none';
+      card.innerHTML = `
+        <div class="rounded-[24px] overflow-hidden aspect-[16/10] bg-[#e2e4f2] shadow-[0_18px_45px_-22px_rgba(11,13,20,0.22)]">
+          <img src="${p.image}" onerror="this.onerror=null;this.src='${p.fallback}'" alt="${p.title}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+        </div>
+        <div class="mt-3.5 flex items-center justify-between gap-3">
+          <span class="text-[11px] font-bold uppercase tracking-[0.12em] text-[#2c3342]">
+            ${p.category} · ${p.title}
+          </span>
+        </div>
+      `;
+      card.addEventListener('click', () => openProjectModal(p));
+      lusionFeaturedGrid.appendChild(card);
+    });
+
+    const lusionVideoSection = document.getElementById('lusionVideoSection');
+    const videoObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) lusionVideoSection.classList.add('in-view');
+        });
+      },
+      { root: siteOverlay, threshold: 0.25 }
+    );
+    videoObserver.observe(lusionVideoSection);
+
+    /* =====================================================================
+       MODALS (Project Detail Modal + iMessage Chat Inquiry Modal)
+       ===================================================================== */
+    const projectModal = document.getElementById('projectModal');
+    const projectBackdrop = document.getElementById('projectBackdrop');
+    const projectPanel = document.getElementById('projectPanel');
+    let currentProjForInquiry = null;
+
+    function openProjectModal(proj) {
+      currentProjForInquiry = proj;
+      const mImg = document.getElementById('projModalImg');
+      mImg.onerror = () => { mImg.onerror = null; mImg.src = proj.fallback; };
+      mImg.src = proj.image;
+      document.getElementById('projModalImg').alt = proj.title;
+      document.getElementById('projModalCat').textContent = proj.category;
+      document.getElementById('projModalTitle').textContent = proj.title;
+      document.getElementById('projModalDesc').textContent = proj.desc || 'Custom responsive website designed for speed and conversion.';
+      const visitBtn = document.getElementById('projModalUrl');
+      visitBtn.href = proj.url || '#';
+      visitBtn.style.display = proj.url ? '' : 'none';
+      projectModal.classList.remove('hidden');
+      projectModal.classList.add('flex');
+      requestAnimationFrame(() => {
+        projectBackdrop.classList.remove('opacity-0');
+        projectPanel.classList.remove('opacity-0', 'scale-95');
+      });
+    }
+    function closeProjectModal() {
+      projectBackdrop.classList.add('opacity-0');
+      projectPanel.classList.add('opacity-0', 'scale-95');
+      setTimeout(() => {
+        projectModal.classList.add('hidden');
+        projectModal.classList.remove('flex');
+      }, 240);
+    }
+    document.getElementById('closeProjectModalBtn').addEventListener('click', closeProjectModal);
+    projectBackdrop.addEventListener('click', closeProjectModal);
+    document.getElementById('projModalInquireBtn').addEventListener('click', () => {
+      closeProjectModal();
+      openInquiry(`Similar to ${currentProjForInquiry ? currentProjForInquiry.shortTitle || currentProjForInquiry.title : 'Project'}`);
+    });
+
+    /* iMessage Interactive Chat Modal Logic */
+    const inquiryModal = document.getElementById('inquiryModal');
+    const inquiryBackdrop = document.getElementById('inquiryBackdrop');
+    const inquiryPanel = document.getElementById('inquiryPanel');
+    const inquiryForm = document.getElementById('inquiryForm');
+    const imsgThread = document.getElementById('imsgThread');
+    const imsgTimestamp = document.getElementById('imsgTimestamp');
+    const imsgInput = document.getElementById('imsgInput');
+    const imsgActionBtn = document.getElementById('imsgActionBtn');
+    const imsgMicIcon = document.getElementById('imsgMicIcon');
+    const imsgSendIcon = document.getElementById('imsgSendIcon');
+    const imsgPlusBtn = document.getElementById('imsgPlusBtn');
+    const imsgQuickTags = document.getElementById('imsgQuickTags');
+
+    function formatLiveTime() {
+      const now = new Date();
+      return 'Today at ' + now.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+    }
+
+    function scrollChatToBottom() {
+      imsgThread.scrollTop = imsgThread.scrollHeight;
+    }
+
+    function updateSendButtonState() {
+      const hasText = imsgInput.value.trim().length > 0;
+      if (hasText) {
+        imsgActionBtn.classList.add('bg-[#007AFF]', 'text-white');
+        imsgActionBtn.classList.remove('text-[#8e8e93]');
+        imsgMicIcon.classList.add('hidden');
+        imsgSendIcon.classList.remove('hidden');
+      } else {
+        imsgActionBtn.classList.remove('bg-[#007AFF]', 'text-white');
+        imsgActionBtn.classList.add('text-[#8e8e93]');
+        imsgMicIcon.classList.remove('hidden');
+        imsgSendIcon.classList.add('hidden');
+      }
+    }
+
+    imsgInput.addEventListener('input', updateSendButtonState);
+
+    imsgPlusBtn.addEventListener('click', () => {
+      const isHidden = imsgQuickTags.classList.toggle('hidden');
+      imsgPlusBtn.style.transform = isHidden ? 'rotate(0deg)' : 'rotate(45deg)';
+    });
+
+    document.querySelectorAll('[data-quick-tag]').forEach((tagBtn) => {
+      tagBtn.addEventListener('click', () => {
+        const tag = tagBtn.dataset.quickTag;
+        imsgInput.value = `Hi ${SITE.firstName}! I'm interested in ${tag}.`;
+        imsgQuickTags.classList.add('hidden');
+        imsgPlusBtn.style.transform = 'rotate(0deg)';
+        updateSendButtonState();
+        imsgInput.focus();
+      });
+    });
+
+    function openInquiry(prefillContext) {
+      imsgTimestamp.textContent = formatLiveTime();
+      if (prefillContext && typeof prefillContext === 'string' && prefillContext !== 'Start a Project' && prefillContext !== "Let's Talk" && prefillContext !== 'Book a Strategy Call') {
+        imsgInput.value = `Hi! I'd like to ask about ${prefillContext}.`;
+      }
+      updateSendButtonState();
+      inquiryModal.classList.remove('hidden');
+      inquiryModal.classList.add('flex');
+      requestAnimationFrame(() => {
+        inquiryBackdrop.classList.remove('opacity-0');
+        inquiryPanel.classList.remove('opacity-0', 'scale-95');
+        imsgInput.focus();
+      });
+    }
+
+    function closeInquiry() {
+      inquiryBackdrop.classList.add('opacity-0');
+      inquiryPanel.classList.add('opacity-0', 'scale-95');
+      imsgQuickTags.classList.add('hidden');
+      imsgPlusBtn.style.transform = 'rotate(0deg)';
+      setTimeout(() => {
+        inquiryModal.classList.add('hidden');
+        inquiryModal.classList.remove('flex');
+      }, 240);
+    }
+
+    document.querySelectorAll('[data-open-inquiry]').forEach((btn) => {
+      btn.addEventListener('click', () => openInquiry(btn.dataset.openInquiry));
+    });
+    document.getElementById('closeInquiryBtn').addEventListener('click', closeInquiry);
+    inquiryBackdrop.addEventListener('click', closeInquiry);
+
+    /* ---- Chat flow: message first, then email, then it is sent to your inbox ---- */
+    const chatState = { step: 'message', message: '', email: '' };
+
+    function addBubble(content, mine) {
+      const row = document.createElement('div');
+      row.className = mine ? 'flex justify-end pr-1' : 'flex justify-start pl-1';
+      const b = document.createElement('div');
+      b.className = mine
+        ? 'imsg-out-tail max-w-[82%] px-3.5 py-2 rounded-[18px] bg-[#007AFF] text-white text-[14.5px] leading-[1.35] break-words'
+        : 'imsg-in-tail max-w-[84%] px-3.5 py-2 rounded-[18px] bg-[#e9e9eb] text-[#111111] text-[14.5px] leading-[1.35]';
+      if (typeof content === 'string') b.textContent = content; else b.appendChild(content);
+      row.appendChild(b);
+      imsgThread.appendChild(row);
+      scrollChatToBottom();
+    }
+
+    function botSay(content) {
+      return new Promise((resolve) => {
+        const typingRow = document.createElement('div');
+        typingRow.className = 'flex justify-start pl-1';
+        typingRow.innerHTML = `
+          <div class="imsg-in-tail px-4 py-2.5 rounded-[18px] bg-[#e9e9eb] inline-flex items-center gap-1">
+            <span class="typing-dot w-2 h-2 rounded-full bg-[#8e8e93]"></span>
+            <span class="typing-dot w-2 h-2 rounded-full bg-[#8e8e93]"></span>
+            <span class="typing-dot w-2 h-2 rounded-full bg-[#8e8e93]"></span>
+          </div>`;
+        imsgThread.appendChild(typingRow);
+        scrollChatToBottom();
+        setTimeout(() => { typingRow.remove(); addBubble(content, false); resolve(); }, 800);
+      });
+    }
+
+    async function sendInquiry(message, email) {
+      const key = SITE.formKey;
+      if (!key || key === 'YOUR_ACCESS_KEY') return false;
+      try {
+        const r = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ access_key: key, subject: 'New inquiry from your portfolio', from_name: 'Portfolio chat', name: email, email: email, message: message })
+        });
+        const j = await r.json();
+        return !!j.success;
+      } catch (err) { return false; }
+    }
+
+    async function finishInquiry() {
+      imsgInput.disabled = true;
+      const ok = await sendInquiry(chatState.message, chatState.email);
+      imsgInput.disabled = false;
+      imsgInput.placeholder = 'iMessage';
+      chatState.step = 'message';
+      if (ok) {
+        await botSay(`Thanks for reaching out! ${SITE.firstName} received your message and will reply to ${chatState.email} within 24 hours (PHT).`);
+      } else {
+        const wrap = document.createElement('span');
+        wrap.append('Sorry, that did not go through. Please email me directly at ');
+        const a = document.createElement('a');
+        a.href = 'mailto:' + SITE.links.email + '?subject=' + encodeURIComponent('Website inquiry') + '&body=' + encodeURIComponent(chatState.message + '\n\nFrom: ' + chatState.email);
+        a.textContent = SITE.links.email; a.className = 'underline text-[#007AFF]';
+        wrap.appendChild(a); wrap.append('.');
+        await botSay(wrap);
+      }
+      imsgInput.focus();
+    }
+
+    inquiryForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const text = imsgInput.value.trim();
+      if (!text || imsgInput.disabled) return;
+      addBubble(text, true);
+      imsgInput.value = '';
+      updateSendButtonState();
+
+      if (chatState.step === 'message') {
+        chatState.message = text;
+        if (chatState.email) { await finishInquiry(); return; }
+        chatState.step = 'email';
+        imsgInput.placeholder = 'Your email address';
+        imsgInput.setAttribute('inputmode', 'email');
+        await botSay('Thanks! What email should I reply to?');
+        imsgInput.focus();
+      } else if (chatState.step === 'email') {
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(text)) {
+          await botSay("Hmm, that email doesn't look right. Could you type it again?");
+          imsgInput.focus();
+          return;
+        }
+        chatState.email = text;
+        imsgInput.removeAttribute('inputmode');
+        await finishInquiry();
+      }
     });
   </script>
 </body>
