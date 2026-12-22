@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="dark scroll-smooth pre-intro">
+<html lang="en" class="lt scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -17,10 +17,10 @@
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Nunito, Plus Jakarta Sans & Inter -->
+  <!-- Google Fonts: Montserrat (headings) & Nunito (everything else) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Nunito:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <script>
     tailwind.config = {
@@ -28,8 +28,8 @@
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Nunito', '"Plus Jakarta Sans"', 'Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
-            display: ['"Plus Jakarta Sans"', 'Nunito', 'sans-serif'],
+            sans: ['Nunito', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            display: ['Montserrat', 'Nunito', 'sans-serif'],
           },
           colors: {
             obsidian: '#06080b',
@@ -48,14 +48,14 @@
        Strict GPU-accelerated transforms for zero-lag 60fps performance.
        ===================================================================== */
     :root {
-      --bg-base: #06080b;
+      --bg-base: #ffffff;
       --bg-hero-glow: #0a1419;
       --surface-glass: rgba(12, 16, 22, 0.72);
       --border-subtle: rgba(255, 255, 255, 0.10);
       --accent-soft: #a5b4fc;
       --accent-bright: #818cf8;
-      --ink-primary: #ffffff;
-      --ink-muted: #94a3b8;
+      --ink-primary: #0b0d14;
+      --ink-muted: #5b6475;
     }
 
     * { box-sizing: border-box; }
@@ -65,11 +65,13 @@
       padding: 0;
       background-color: var(--bg-base);
       color: var(--ink-primary);
-      font-family: "Nunito", "Plus Jakarta Sans", Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: "Nunito", -apple-system, BlinkMacSystemFont, sans-serif;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
       overflow-x: hidden;
     }
+
+    h1, h2, h3, h4 { font-family: "Montserrat", "Nunito", sans-serif; }
 
     /* Venom-Style Liquid Gloss Button (No Bullets) */
     .venom-btn {
@@ -323,21 +325,6 @@
       box-shadow: 0 20px 50px -12px rgba(0, 0, 0, 0.85);
     }
 
-    /* Blurry See-Through Glassmorphism Cards (Chapters 02 & 03) */
-    .glass-card {
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.06) 0%, rgba(12, 16, 22, 0.30) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      backdrop-filter: blur(22px) saturate(140%);
-      -webkit-backdrop-filter: blur(22px) saturate(140%);
-      box-shadow:
-        0 18px 40px -20px rgba(0, 0, 0, 0.75),
-        inset 0 1px 0 rgba(255, 255, 255, 0.12);
-    }
-    .glass-card-hover:hover {
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.10) 0%, rgba(18, 24, 34, 0.38) 100%);
-      border-color: rgba(165, 180, 252, 0.45);
-    }
-
     /* Floating Planet & Cube Pill Labels (Rendered over Canvas) */
     .canvas-label-pill {
       position: fixed;
@@ -487,7 +474,7 @@
       transition: opacity 0.35s ease;
     }
     .lusion-hero {
-      background-color: #f4f4fc;
+      background-color: #ffffff;
       color: #0b0d14;
       position: relative;
       overflow: hidden;
@@ -559,85 +546,204 @@
     #lusionVideoSection.in-view .lusion-wave-path {
       stroke-dashoffset: 0;
     }
+
+    /* =====================================================================
+       WHITE THEME — overrides the old dark classes (edit colors here)
+       ===================================================================== */
+    html.lt #storyMain .text-white,
+    html.lt #contact .text-white,
+    html.lt #chapterAside .text-white,
+    html.lt #storyDock .text-white,
+    html.lt #cubeTooltip .text-white,
+    html.lt #projectModal .text-white,
+    html.lt #siteArchiveSection .text-white { color:#0b0d14 !important; }
+    html.lt #storyMain .text-white\/90,
+    html.lt #contact .text-white\/90,
+    html.lt #chapterAside .text-white\/90,
+    html.lt #storyDock .text-white\/90,
+    html.lt #cubeTooltip .text-white\/90,
+    html.lt #projectModal .text-white\/90,
+    html.lt #siteArchiveSection .text-white\/90 { color:#0b0d14 !important; }
+    html.lt #storyMain .text-slate-200,
+    html.lt #contact .text-slate-200,
+    html.lt #chapterAside .text-slate-200,
+    html.lt #storyDock .text-slate-200,
+    html.lt #cubeTooltip .text-slate-200,
+    html.lt #projectModal .text-slate-200,
+    html.lt #siteArchiveSection .text-slate-200 { color:#2f3646 !important; }
+    html.lt #storyMain .text-slate-300,
+    html.lt #contact .text-slate-300,
+    html.lt #chapterAside .text-slate-300,
+    html.lt #storyDock .text-slate-300,
+    html.lt #cubeTooltip .text-slate-300,
+    html.lt #projectModal .text-slate-300,
+    html.lt #siteArchiveSection .text-slate-300 { color:#444c5e !important; }
+    html.lt #storyMain .text-slate-400,
+    html.lt #contact .text-slate-400,
+    html.lt #chapterAside .text-slate-400,
+    html.lt #storyDock .text-slate-400,
+    html.lt #cubeTooltip .text-slate-400,
+    html.lt #projectModal .text-slate-400,
+    html.lt #siteArchiveSection .text-slate-400 { color:#6b7385 !important; }
+    html.lt #storyMain .text-slate-500,
+    html.lt #contact .text-slate-500,
+    html.lt #chapterAside .text-slate-500,
+    html.lt #storyDock .text-slate-500,
+    html.lt #cubeTooltip .text-slate-500,
+    html.lt #projectModal .text-slate-500,
+    html.lt #siteArchiveSection .text-slate-500 { color:#7d8596 !important; }
+    html.lt #storyMain .text-indigo-300,
+    html.lt #contact .text-indigo-300,
+    html.lt #chapterAside .text-indigo-300,
+    html.lt #storyDock .text-indigo-300,
+    html.lt #cubeTooltip .text-indigo-300,
+    html.lt #projectModal .text-indigo-300,
+    html.lt #siteArchiveSection .text-indigo-300 { color:#4f46e5 !important; }
+    html.lt #storyMain .text-indigo-300\/90,
+    html.lt #contact .text-indigo-300\/90,
+    html.lt #chapterAside .text-indigo-300\/90,
+    html.lt #storyDock .text-indigo-300\/90,
+    html.lt #cubeTooltip .text-indigo-300\/90,
+    html.lt #projectModal .text-indigo-300\/90,
+    html.lt #siteArchiveSection .text-indigo-300\/90 { color:#4f46e5 !important; }
+    html.lt #storyMain .border-white\/10,
+    html.lt #contact .border-white\/10,
+    html.lt #chapterAside .border-white\/10,
+    html.lt #storyDock .border-white\/10,
+    html.lt #cubeTooltip .border-white\/10,
+    html.lt #projectModal .border-white\/10,
+    html.lt #siteArchiveSection .border-white\/10 { border-color:rgba(11,13,20,.10) !important; }
+    html.lt #storyMain .border-white\/15,
+    html.lt #contact .border-white\/15,
+    html.lt #chapterAside .border-white\/15,
+    html.lt #storyDock .border-white\/15,
+    html.lt #cubeTooltip .border-white\/15,
+    html.lt #projectModal .border-white\/15,
+    html.lt #siteArchiveSection .border-white\/15 { border-color:rgba(11,13,20,.12) !important; }
+    html.lt #storyMain .border-white\/25,
+    html.lt #contact .border-white\/25,
+    html.lt #chapterAside .border-white\/25,
+    html.lt #storyDock .border-white\/25,
+    html.lt #cubeTooltip .border-white\/25,
+    html.lt #projectModal .border-white\/25,
+    html.lt #siteArchiveSection .border-white\/25 { border-color:rgba(11,13,20,.30) !important; }
+    html.lt #storyMain .bg-white\/5,
+    html.lt #contact .bg-white\/5,
+    html.lt #chapterAside .bg-white\/5,
+    html.lt #storyDock .bg-white\/5,
+    html.lt #cubeTooltip .bg-white\/5,
+    html.lt #projectModal .bg-white\/5,
+    html.lt #siteArchiveSection .bg-white\/5 { background-color:rgba(11,13,20,.05) !important; }
+    html.lt #storyMain .bg-white\/10,
+    html.lt #contact .bg-white\/10,
+    html.lt #chapterAside .bg-white\/10,
+    html.lt #storyDock .bg-white\/10,
+    html.lt #cubeTooltip .bg-white\/10,
+    html.lt #projectModal .bg-white\/10,
+    html.lt #siteArchiveSection .bg-white\/10 { background-color:rgba(11,13,20,.07) !important; }
+    html.lt #storyMain .bg-white\/15,
+    html.lt #contact .bg-white\/15,
+    html.lt #chapterAside .bg-white\/15,
+    html.lt #storyDock .bg-white\/15,
+    html.lt #cubeTooltip .bg-white\/15,
+    html.lt #projectModal .bg-white\/15,
+    html.lt #siteArchiveSection .bg-white\/15 { background-color:rgba(11,13,20,.15) !important; }
+    html.lt #storyMain .hover\:text-white:hover,
+    html.lt #contact .hover\:text-white:hover,
+    html.lt #chapterAside .hover\:text-white:hover,
+    html.lt #storyDock .hover\:text-white:hover,
+    html.lt #cubeTooltip .hover\:text-white:hover,
+    html.lt #projectModal .hover\:text-white:hover,
+    html.lt #siteArchiveSection .hover\:text-white:hover { color:#0b0d14 !important; }
+    html.lt #storyMain .hover\:bg-white\/10:hover,
+    html.lt #contact .hover\:bg-white\/10:hover,
+    html.lt #chapterAside .hover\:bg-white\/10:hover,
+    html.lt #storyDock .hover\:bg-white\/10:hover,
+    html.lt #cubeTooltip .hover\:bg-white\/10:hover,
+    html.lt #projectModal .hover\:bg-white\/10:hover,
+    html.lt #siteArchiveSection .hover\:bg-white\/10:hover { background-color:rgba(11,13,20,.06) !important; }
+    html.lt #storyMain .bg-indigo-500\/20,
+    html.lt #contact .bg-indigo-500\/20,
+    html.lt #chapterAside .bg-indigo-500\/20,
+    html.lt #storyDock .bg-indigo-500\/20,
+    html.lt #cubeTooltip .bg-indigo-500\/20,
+    html.lt #projectModal .bg-indigo-500\/20,
+    html.lt #siteArchiveSection .bg-indigo-500\/20 { background-color:rgba(99,102,241,.12) !important; }
+    html.lt #storyMain .border-indigo-400\/30,
+    html.lt #contact .border-indigo-400\/30,
+    html.lt #chapterAside .border-indigo-400\/30,
+    html.lt #storyDock .border-indigo-400\/30,
+    html.lt #cubeTooltip .border-indigo-400\/30,
+    html.lt #projectModal .border-indigo-400\/30,
+    html.lt #siteArchiveSection .border-indigo-400\/30 { border-color:rgba(99,102,241,.35) !important; }
+    html.lt #storyMain .drag-dot,
+    html.lt #contact .drag-dot,
+    html.lt #chapterAside .drag-dot,
+    html.lt #storyDock .drag-dot,
+    html.lt #cubeTooltip .drag-dot,
+    html.lt #projectModal .drag-dot,
+    html.lt #siteArchiveSection .drag-dot { background:#0b0d14 !important; }
+
+    html.lt, html.lt body { background: #ffffff; color: #0b0d14; }
+    html.lt .glass-pill { background: rgba(255,255,255,.86); border: 1px solid rgba(11,13,20,.10); box-shadow: 0 16px 40px -14px rgba(20,28,60,.28); }
+    html.lt .chapter-watermark { -webkit-text-stroke: 1px rgba(11,13,20,.07); }
+    html.lt .timeline-tick { background: rgba(11,13,20,.22); }
+    html.lt .timeline-item.is-active .timeline-tick { background: #4f46e5; box-shadow: none; }
+    html.lt .drag-ring.is-dragging { border-color: #4f46e5 !important; box-shadow: 0 0 0 4px rgba(79,70,229,.12); }
+    html.lt .drag-ring.is-dragging .drag-dot { background: #4f46e5 !important; }
+    html.lt #storyDock .bg-white { background: #0b0d14 !important; color: #ffffff !important; }
+    html.lt #storyDock .hover\:text-white:hover { color: #0b0d14 !important; }
+    html.lt #storyDock .bg-white, html.lt #storyDock .bg-white:hover { color: #ffffff !important; }
+    html.lt .venom-btn { box-shadow: 0 10px 24px -12px rgba(11,13,20,.55), inset 0 1px 0 rgba(255,255,255,.22), inset 0 -3px 8px rgba(0,0,0,.5); border-color: rgba(11,13,20,.9); }
+    html.lt .zuppo-acc-item { background: #ffffff !important; border-color: rgba(11,13,20,.10); box-shadow: 0 16px 38px -26px rgba(20,28,60,.35); }
+    html.lt .zuppo-acc-item.is-open { background: #fafaff !important; border-color: rgba(99,102,241,.5); box-shadow: 0 22px 48px -26px rgba(79,70,229,.35); }
+    html.lt .zuppo-acc-stripes { background-image: none; }
+    html.lt .zuppo-acc-item .border-t { border-color: rgba(11,13,20,.08) !important; }
+    html.lt .canvas-label-pill { background: rgba(255,255,255,.92); color: #0b0d14; border-color: rgba(11,13,20,.12); box-shadow: 0 6px 16px -8px rgba(20,28,60,.3); }
+    html.lt .canvas-label-pill.is-active, html.lt .canvas-label-pill:hover { background: #0b0d14; color: #fff; border-color: #0b0d14; box-shadow: 0 8px 22px -8px rgba(79,70,229,.6); }
+    html.lt #cubeTooltip { background: #ffffff; border-color: rgba(99,102,241,.35); box-shadow: 0 24px 50px -18px rgba(20,28,60,.4); }
+    html.lt #projectPanel { background: #ffffff; border-color: rgba(11,13,20,.08); }
+    html.lt #projectBackdrop { background: rgba(15,20,40,.45); }
+    html.lt #closeProjectModalBtn { background: rgba(255,255,255,.92); border-color: rgba(11,13,20,.12); color: #0b0d14; }
+    html.lt #siteArchiveSection { background: #f6f6fb; color: #0b0d14; }
+    html.lt #siteArchiveSection .filter-pill.bg-white { background: #0b0d14 !important; color: #fff !important; }
+    html.lt #siteOverlay { background: #ffffff; }
+
+    /* ---------- HERO: pinned headline, then a rolling cylinder of project cards ---------- */
+    body { overflow-x: clip; } /* "hidden" here would stop the hero from pinning */
+    /* Flat white; only the last stretch turns see-through, so the particles below start without a hard line */
+    #statement { background: linear-gradient(#ffffff calc(100% - 140px), rgba(255,255,255,0)); }
+    #statement h2 { font-weight: 600; font-size: clamp(38px, 5.6vw, 80px); line-height: 1.02; letter-spacing: -.055em; color: #0b0d14; text-wrap: balance; }
+    #statement p { text-wrap: balance; }
+    #statement strong { display: block; margin-top: .3em; font-size: 1.6em; font-weight: 800; line-height: 1.25; letter-spacing: -.02em; color: #4f46e5; text-wrap: balance; }
+    #intro { display: block; height: 220vh; height: 220svh; background: #ffffff; } /* the extra height is the scroll distance of the reveal */
+    #intro.is-done { height: auto; min-height: 0; }
+    #heroStage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; overflow: clip; background: #ffffff; }
+    #heroTitle { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; margin: 0; padding: 0 4vw; text-align: center; font-weight: 600; font-size: min(9vw, 25vh); line-height: 1; letter-spacing: -.06em; color: #0b0d14; will-change: transform, opacity; }
+    #heroGallery { position: absolute; inset: 0; overflow: hidden; overflow: clip; background: #ffffff; clip-path: inset(100% 0 0 0); touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
+    #heroGallery.is-grabbing { cursor: grabbing; }
+    #heroRing, .hero-card { position: absolute; left: 50%; top: 0; width: 0; height: 0; transform-style: preserve-3d; }
+    #heroRing { will-change: transform; }
+    .hero-card { left: 0; cursor: inherit; outline: none; }
+    .hero-strip { position: absolute; top: 0; background-color: #f1f2f8; background-repeat: no-repeat; box-shadow: inset 0 1px rgba(11,13,20,.09), inset 0 -1px rgba(11,13,20,.09); }
+    .hero-strip::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: #ffffff; opacity: var(--veil, 0); }
+    .hero-card .hero-chip { position: absolute; left: 0; top: 0; width: max-content; display: inline-flex; flex-direction: column; padding: 9px 15px; border-radius: 16px; background: rgba(255,255,255,.94); pointer-events: none; }
+    .hero-card:focus-visible .hero-chip { outline: 3px solid #4f46e5; outline-offset: 2px; }
+    .hero-card .hero-chip b { font-size: 14px; font-weight: 800; color: #0b0d14; letter-spacing: -.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .hero-card .hero-chip i { font-style: normal; font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #4f46e5; }
+    @media (max-width: 639px) { #heroTitle { font-size: min(11.6vw, 16vh); } }
+    @media (prefers-reduced-motion: reduce) {
+      /* No pinning or reveal: headline on top, gallery already visible below it */
+      #intro { height: auto; min-height: 0; }
+      #heroStage { position: relative; display: flex; flex-direction: column; }
+      #heroTitle { position: static; flex: none; padding-top: 4vh; padding-bottom: 2vh; font-size: min(9vw, 13vh); }
+      #heroGallery { position: relative; inset: auto; flex: 1; min-height: 0; clip-path: none; }
+    }
+    @media (prefers-reduced-motion: reduce) { .venom-btn::after { display: none; } }
   </style>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://yanellegit.github.io/personal_portfolio_yanelle/#website","url":"https://yanellegit.github.io/personal_portfolio_yanelle/","name":"Mianelle Tan","inLanguage":"en"},{"@type":"Person","@id":"https://yanellegit.github.io/personal_portfolio_yanelle/#person","name":"Mianelle Tan","jobTitle":"Web Designer & Developer","url":"https://yanellegit.github.io/personal_portfolio_yanelle/","email":"mailto:Tmianelle@gmail.com","sameAs":["https://www.behance.net/miatan88","https://www.linkedin.com/in/mianelle-tan-6b0a4a145/"],"knowsAbout":["Web design","WordPress","Wix","SEO","Business automation","Lead generation"]},{"@type":"ProfessionalService","@id":"https://yanellegit.github.io/personal_portfolio_yanelle/#service","name":"Mianelle Tan Web Design","url":"https://yanellegit.github.io/personal_portfolio_yanelle/","email":"Tmianelle@gmail.com","founder":{"@id":"https://yanellegit.github.io/personal_portfolio_yanelle/#person"},"description":"Web design, development, SEO and lead automation for clinics, dental practices and small businesses.","serviceType":["Web design","Web development","SEO","Lead automation"]},{"@type":"ItemList","name":"Selected website projects","itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"CreativeWork","name":"Rechip","description":"Clean green IT-integration site for finance teams, with service packages, pricing and a clear consultation call-to-action.","creator":{"@id":"https://yanellegit.github.io/personal_portfolio_yanelle/#person"}}},{"@type":"ListItem","position":2,"item":{"@type":"CreativeWork","name":"Dog Academy","description":"Friendly dog-training site with a playful orange and green brand, trainer profiles and an assessment booking button.","creator":{"@id":"https://yanellegit.github.io/personal_portfolio_yanelle/#person"}}},{"@type":"ListItem","position":3,"item":{"@type":"CreativeWork","name":"Construction Inc.","description":"Bold yellow and charcoal site for a construction firm, with service highlights, project stats and a project gallery.","creator":{"@id":"https://yanellegit.github.io/personal_portfolio_yanelle/#person"}}},{"@type":"ListItem","position":4,"item":{"@type":"CreativeWork","name":"RADwrx Technology","description":"Dark, technical site for a radiation shielding and power quality company, with a strong hero and a get-a-quote path.","creator":{"@id":"https://yanellegit.github.io/personal_portfolio_yanelle/#person"}}},{"@type":"ListItem","position":5,"item":{"@type":"CreativeWork","name":"Jollibee Ordering (Concept)","description":"Concept redesign of a fast-food ordering experience, with a featured menu, category filters and a step-by-step cart.","creator":{"@id":"https://yanellegit.github.io/personal_portfolio_yanelle/#person"}}},{"@type":"ListItem","position":6,"item":{"@type":"CreativeWork","name":"Milton's Bakers","description":"Bright bakery storefront with a bold hero, best-seller product grid and simple online ordering.","creator":{"@id":"https://yanellegit.github.io/personal_portfolio_yanelle/#person"}}},{"@type":"ListItem","position":7,"item":{"@type":"CreativeWork","name":"William Mitchell Paint","description":"Dark, elegant landing page for a painting and pressure washing service, built around a moody interior hero.","creator":{"@id":"https://yanellegit.github.io/personal_portfolio_yanelle/#person"}}},{"@type":"ListItem","position":8,"item":{"@type":"CreativeWork","name":"Golden Fire","description":"Concept site for a firearms retailer and training range, with featured products, categories and a registration path.","creator":{"@id":"https://yanellegit.github.io/personal_portfolio_yanelle/#person"}}},{"@type":"ListItem","position":9,"item":{"@type":"CreativeWork","name":"Urban Commercial Property Group","description":"Property management site with a skyline hero, available listings, sold properties and an agent team section.","creator":{"@id":"https://yanellegit.github.io/personal_portfolio_yanelle/#person"}}},{"@type":"ListItem","position":10,"item":{"@type":"CreativeWork","name":"BE Hospitality","description":"Private chef and hospitality site with an elegant brown palette, service highlights and a specialties menu.","creator":{"@id":"https://yanellegit.github.io/personal_portfolio_yanelle/#person"}}},{"@type":"ListItem","position":11,"item":{"@type":"CreativeWork","name":"The Martin Event Space","description":"Warm, romantic site for a wedding and event venue, with packages, a gallery and tour scheduling.","creator":{"@id":"https://yanellegit.github.io/personal_portfolio_yanelle/#person"}}},{"@type":"ListItem","position":12,"item":{"@type":"CreativeWork","name":"DrinkUP","description":"Playful mobile bar hire site with a bright palette, a featured cocktail menu, reviews and event booking.","creator":{"@id":"https://yanellegit.github.io/personal_portfolio_yanelle/#person"}}},{"@type":"ListItem","position":13,"item":{"@type":"CreativeWork","name":"Laura Hockey","description":"Personal brand site for a health and wellness speaker and coach, with a bold type-led hero and a clear contact path.","url":"https://laurahockey.com/","creator":{"@id":"https://yanellegit.github.io/personal_portfolio_yanelle/#person"}}},{"@type":"ListItem","position":14,"item":{"@type":"CreativeWork","name":"InterFlex","description":"Architecture and interior studio site with a dark, elegant look, gold accents and four clear service areas.","url":"https://yanellegit.github.io/architecture/","creator":{"@id":"https://yanellegit.github.io/personal_portfolio_yanelle/#person"}}},{"@type":"ListItem","position":15,"item":{"@type":"CreativeWork","name":"Livingston Family Dentistry","description":"Family dentistry and dental implants site with a strong call-to-action, insurance information and easy appointment requests.","url":"https://livingstondentistry.com/","creator":{"@id":"https://yanellegit.github.io/personal_portfolio_yanelle/#person"}}},{"@type":"ListItem","position":16,"item":{"@type":"CreativeWork","name":"Lancaster Coffee and Pastry Shop","description":"Menu-led site for a coffee and pastry shop, with product cards, pricing and customer testimonials.","creator":{"@id":"https://yanellegit.github.io/personal_portfolio_yanelle/#person"}}},{"@type":"ListItem","position":17,"item":{"@type":"CreativeWork","name":"TheraCare","description":"Warm therapy practice site with an illustrated style, therapist profiles and a simple find-a-therapist path.","creator":{"@id":"https://yanellegit.github.io/personal_portfolio_yanelle/#person"}}},{"@type":"ListItem","position":18,"item":{"@type":"CreativeWork","name":"Numa Psychiatry and Psychedelic Medicine","description":"Calm, trust-focused site for a psychiatry practice, with clear text and call actions on every screen.","url":"https://numapsych.com/","creator":{"@id":"https://yanellegit.github.io/personal_portfolio_yanelle/#person"}}},{"@type":"ListItem","position":19,"item":{"@type":"CreativeWork","name":"Realtor Website","description":"Real estate agent site with a property search hero, featured listings and a personal about section.","creator":{"@id":"https://yanellegit.github.io/personal_portfolio_yanelle/#person"}}},{"@type":"ListItem","position":20,"item":{"@type":"CreativeWork","name":"Roseville Center","description":"Interventional psychiatry clinic site with a calm green palette, treatment pages and private-care messaging.","url":"https://rosevillecenter.org/","creator":{"@id":"https://yanellegit.github.io/personal_portfolio_yanelle/#person"}}},{"@type":"ListItem","position":21,"item":{"@type":"CreativeWork","name":"Wilshire Institute for Interventional Psychiatry","description":"Treatment-focused clinic site with a warm hero image, conditions navigation and text or call actions.","url":"https://wilshireinstitute.com/","creator":{"@id":"https://yanellegit.github.io/personal_portfolio_yanelle/#person"}}},{"@type":"ListItem","position":22,"item":{"@type":"CreativeWork","name":"Tooth Patrol Pediatric Dentistry","description":"Playful, kid-friendly dental site with a colorful brand, two office locations and easy contact.","url":"https://www.toothpatrolpd.com/","creator":{"@id":"https://yanellegit.github.io/personal_portfolio_yanelle/#person"}}},{"@type":"ListItem","position":23,"item":{"@type":"CreativeWork","name":"Sunnyside Al's Barn","description":"Toy swap and donation marketplace concept with a playful sky-blue brand and a clear step-by-step explainer.","url":"https://yanellegit.github.io/sunnysidexalsbarn/","creator":{"@id":"https://yanellegit.github.io/personal_portfolio_yanelle/#person"}}},{"@type":"ListItem","position":24,"item":{"@type":"CreativeWork","name":"Intellicomms","description":"Dark, modern IT services site with service cards, partner logos and a clear call to get IT support.","creator":{"@id":"https://yanellegit.github.io/personal_portfolio_yanelle/#person"}}},{"@type":"ListItem","position":25,"item":{"@type":"CreativeWork","name":"AudioCare (Concept)","description":"Audiology clinic concept with a bold hero, service cards and an FAQ section.","creator":{"@id":"https://yanellegit.github.io/personal_portfolio_yanelle/#person"}}},{"@type":"ListItem","position":26,"item":{"@type":"CreativeWork","name":"DentalCare (Concept)","description":"Bright dental clinic concept with treatments, team profiles and a virtual clinic tour.","creator":{"@id":"https://yanellegit.github.io/personal_portfolio_yanelle/#person"}}},{"@type":"ListItem","position":27,"item":{"@type":"CreativeWork","name":"Stratus IT (SA)","description":"Managed IT services website focused on clarity, enterprise trust, and streamlined inquiry capture.","url":"https://www.stratusit.co.za/","creator":{"@id":"https://yanellegit.github.io/personal_portfolio_yanelle/#person"}}},{"@type":"ListItem","position":28,"item":{"@type":"CreativeWork","name":"Stratus IT (Ireland)","description":"Regional IT solutions platform tailored for Irish business clients with clean service navigation.","url":"https://stratusit.ie/","creator":{"@id":"https://yanellegit.github.io/personal_portfolio_yanelle/#person"}}},{"@type":"ListItem","position":29,"item":{"@type":"CreativeWork","name":"Vhalemba Mining","description":"Industrial mining group website highlighting operations, safety standards, and stakeholder updates.","url":"https://www.vhalemba.com/","creator":{"@id":"https://yanellegit.github.io/personal_portfolio_yanelle/#person"}}},{"@type":"ListItem","position":30,"item":{"@type":"CreativeWork","name":"Moepathutsi (Consulting)","description":"Advisory and consulting firm website structured for executive readability and direct contact.","url":"https://moepathutsiconsulting.co.za/","creator":{"@id":"https://yanellegit.github.io/personal_portfolio_yanelle/#person"}}},{"@type":"ListItem","position":31,"item":{"@type":"CreativeWork","name":"Moepathutsi (Financial Services)","description":"Financial services portal engineered for trust, compliance clarity, and client onboarding.","url":"https://www.moepathutsifs.co.za/","creator":{"@id":"https://yanellegit.github.io/personal_portfolio_yanelle/#person"}}},{"@type":"ListItem","position":32,"item":{"@type":"CreativeWork","name":"NGM Advisory Group","description":"Modern advisory firm presence presenting core services, leadership, and consultation booking.","url":"https://www.ngmadvisoryfirm.com/","creator":{"@id":"https://yanellegit.github.io/personal_portfolio_yanelle/#person"}}},{"@type":"ListItem","position":33,"item":{"@type":"CreativeWork","name":"Apexx Wealth","description":"Financial advisory platform designed for authority, structured service tiers, and automated client onboarding inquiries.","url":"https://apexxwealth.co.za/","creator":{"@id":"https://yanellegit.github.io/personal_portfolio_yanelle/#person"}}},{"@type":"ListItem","position":34,"item":{"@type":"CreativeWork","name":"Unpolished (SA)","description":"Editorial lifestyle brand experience balancing minimal aesthetics with bold product storytelling.","url":"https://www.unpolished.co.za/","creator":{"@id":"https://yanellegit.github.io/personal_portfolio_yanelle/#person"}}},{"@type":"ListItem","position":35,"item":{"@type":"CreativeWork","name":"MetSoP","description":"Training and corporate education site structured for fast program discovery and enrollment.","url":"https://www.metsop.com/","creator":{"@id":"https://yanellegit.github.io/personal_portfolio_yanelle/#person"}}},{"@type":"ListItem","position":36,"item":{"@type":"CreativeWork","name":"The Dental Management Partners (TDMP)","description":"Dental management group platform built for authority and multi-practice partnership inquiries.","url":"https://tdmpartnership.com/","creator":{"@id":"https://yanellegit.github.io/personal_portfolio_yanelle/#person"}}},{"@type":"ListItem","position":37,"item":{"@type":"CreativeWork","name":"Rose Guesthouse (Klerksdorp)","description":"Guesthouse site with a price-led hero, WhatsApp and call buttons, room details, a local guide and a quick availability form.","url":"https://www.roseguesthouseklerksdorp.co.za/","creator":{"@id":"https://yanellegit.github.io/personal_portfolio_yanelle/#person"}}}]}]}</script>
-  <!-- INTRO VIDEO: settings + safety. Edit the PRELOADER values if you want to change timing. -->
-  <script>
-    const PRELOADER = {
-      enabled: true,                 // false = no intro video at all
-      src: 'video/preloader.mp4',    // the intro video file
-      revealAt: 1.5,                 // second of the video when your first screen starts appearing (the flash peak)
-      showOnce: true                 // true = once per visit; false = every page load (use false while testing)
-    };
-    (function () {
-      var h = document.documentElement, skip = !PRELOADER.enabled;
-      try {
-        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) skip = true;
-        if (PRELOADER.showOnce && sessionStorage.getItem('introSeen')) skip = true;
-      } catch (e) {}
-      PRELOADER.skip = skip;
-      if (skip) h.classList.remove('pre-intro');
-      // Safety net: the site can never stay hidden, whatever happens
-      setTimeout(function () { h.classList.remove('pre-intro', 'pre-reveal'); var a = document.getElementById('preBg'), b = document.getElementById('preVid'), c = document.getElementById('preSkip'); [a, b, c].forEach(function (n) { if (n) n.remove(); }); }, 8000);
-    })();
-  </script>
-  <noscript><style>html.pre-intro body > * { opacity: 1 !important; } #preBg, #preVid, #preSkip { display: none !important; }</style></noscript>
-  <style>
-    /* ---- Intro video: hidden site until the flash, then it fades up underneath the light ---- */
-    html.pre-intro, html.pre-intro body { overflow: hidden; background: #050608; }
-    html.pre-intro body > *:not(#preBg):not(#preVid):not(#preSkip):not(script):not(style) { opacity: 0 !important; pointer-events: none; }
-    html.pre-reveal body > *:not(#preBg):not(#preVid):not(#preSkip):not(script):not(style) { transition: opacity 1.3s ease-out; }
-    html.pre-intro #desktopFloatLayer { transform: scale(0.72); }
-    html.pre-intro #heroCopy { transform: translateY(22px) scale(0.98); }
-    html.pre-reveal #desktopFloatLayer { transition: transform 1.7s cubic-bezier(0.16, 1, 0.3, 1); }
-    html.pre-reveal #heroCopy { transition: transform 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.15s; }
-    #preBg { position: fixed; inset: 0; z-index: 9998; background: #050608; transition: opacity 0.8s ease-in-out; }
-    #preVid { position: fixed; inset: 0; z-index: 9999; width: 100vw; height: 100vh; height: 100dvh; object-fit: cover; mix-blend-mode: screen; pointer-events: none; transition: opacity 0.35s ease; }
-    #preSkip { position: fixed; right: 18px; bottom: 18px; z-index: 10000; padding: 8px 16px; border-radius: 999px; border: 1px solid rgba(255,255,255,.25); background: rgba(5,6,8,.55); color: #e2e8f0; font: 600 11px/1 Inter, system-ui, sans-serif; letter-spacing: .12em; text-transform: uppercase; cursor: pointer; opacity: 0; transition: opacity .4s ease; }
-    #preSkip.show { opacity: 1; }
-    @media (orientation: portrait) { #preVid { object-fit: contain; } }
-  </style>
 </head>
-<body class="bg-obsidian text-white selection:bg-indigo-500/30 selection:text-white">
-
-  <!-- INTRO VIDEO (plays once, then your first screen appears under the flash) -->
-  <div id="preBg" aria-hidden="true"></div>
-  <video id="preVid" muted playsinline preload="auto" aria-hidden="true"></video>
-  <button id="preSkip" type="button" aria-label="Skip intro">Skip</button>
-  <script>
-    (function () {
-      var h = document.documentElement, bg = document.getElementById('preBg'), vid = document.getElementById('preVid'), skipBtn = document.getElementById('preSkip');
-      var revealed = false, cleaned = false;
-      function cleanup() { if (cleaned) return; cleaned = true; h.classList.remove('pre-intro'); setTimeout(function () { h.classList.remove('pre-reveal'); }, 1900); [bg, vid, skipBtn].forEach(function (n) { if (n) n.remove(); }); }
-      if (PRELOADER.skip) { cleanup(); return; }
-      function reveal() {
-        if (revealed) return; revealed = true;
-        try { sessionStorage.setItem('introSeen', '1'); } catch (e) {}
-        h.classList.add('pre-reveal'); h.classList.remove('pre-intro');
-        bg.style.opacity = '0';
-        skipBtn.classList.remove('show');
-        setTimeout(function () { if (bg) bg.remove(); }, 900);
-      }
-      function finish() { reveal(); if (vid) { vid.style.opacity = '0'; } setTimeout(cleanup, 400); }
-      function abort() { reveal(); setTimeout(cleanup, 50); }
-      vid.src = PRELOADER.src;
-      vid.addEventListener('error', abort);
-      vid.addEventListener('ended', finish);
-      skipBtn.addEventListener('click', finish);
-      var p = vid.play();
-      if (p && p.catch) p.catch(abort);
-      // If the video has not started moving shortly, do not make the visitor wait
-      var started = false;
-      var startGuard = setTimeout(function () { if (!started) abort(); }, 3500);
-      setTimeout(function () { skipBtn.classList.add('show'); }, 600);
-      (function watch() {
-        if (cleaned) return;
-        if (vid.currentTime > 0.05) { started = true; clearTimeout(startGuard); }
-        if (started && vid.currentTime >= PRELOADER.revealAt) reveal();
-        requestAnimationFrame(watch);
-      })();
-    })();
-  </script>
+<body class="bg-white text-[#0b0d14] selection:bg-indigo-500/20 selection:text-[#0b0d14]">
 
   <!-- Full-Screen Fixed 2D Particle Canvas -->
   <canvas id="particleCanvas" aria-hidden="true"></canvas>
@@ -658,9 +764,9 @@
   <!-- =====================================================================
        SITE MODE OVERLAY (Original Lusion-Inspired Light Lavender + Cobalt Blue)
        ===================================================================== -->
-  <div id="siteOverlay" class="fixed inset-0 z-30 hidden overflow-y-auto bg-[#f4f4fc] text-[#0b0d14]">
+  <div id="siteOverlay" class="fixed inset-0 z-30 hidden overflow-y-auto bg-[#ffffff] text-[#0b0d14]">
     <!-- Top Lusion-Style Header -->
-    <div class="sticky top-0 z-20 px-6 sm:px-10 py-5 flex items-center justify-between bg-[#f4f4fc]/85 backdrop-blur-md border-b border-black/5">
+    <div class="sticky top-0 z-20 px-6 sm:px-10 py-5 flex items-center justify-between bg-[#ffffff]/85 backdrop-blur-md border-b border-black/5">
       <button type="button" id="lusionLogoBtn" class="text-[15px] font-extrabold tracking-[0.06em] uppercase text-[#0b0d14] hover:opacity-70 transition-opacity">
         <span data-name="firstUpper">MIANELLE</span>
       </button>
@@ -735,7 +841,7 @@
     </section>
 
     <!-- Lusion-Inspired Showreel Video Section -->
-    <section id="lusionVideoSection" class="relative py-20 sm:py-28 px-6 sm:px-12 lg:px-20 bg-[#f4f4fc] overflow-hidden">
+    <section id="lusionVideoSection" class="relative py-20 sm:py-28 px-6 sm:px-12 lg:px-20 bg-[#ffffff] overflow-hidden">
       <!-- Flowing Cobalt Blue Wave Ribbon SVG -->
       <svg class="absolute inset-x-0 top-1/2 -translate-y-1/2 w-[125%] -left-[12%] h-[360px] sm:h-[460px] pointer-events-none" viewBox="0 0 1440 420" fill="none" preserveAspectRatio="none" aria-hidden="true">
         <path class="lusion-wave-path" d="M-60 220 C 160 20, 320 390, 560 210 C 800 30, 960 360, 1200 180 C 1340 80, 1420 260, 1520 150" stroke="#2632ff" stroke-width="22" stroke-linecap="round" />
@@ -768,7 +874,7 @@
     </section>
 
     <!-- Lusion-Inspired Light "Featured Work" 2-Column Editorial Section -->
-    <section id="lusionFeaturedSection" class="py-16 sm:py-24 px-6 sm:px-12 lg:px-20 bg-[#f4f4fc] text-[#0b0d14]">
+    <section id="lusionFeaturedSection" class="py-16 sm:py-24 px-6 sm:px-12 lg:px-20 bg-[#ffffff] text-[#0b0d14]">
       <div class="max-w-6xl mx-auto">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <h2 class="text-[clamp(44px,7.2vw,96px)] font-semibold tracking-[-0.04em] leading-[0.96] text-[#0b0d14]">
@@ -784,7 +890,7 @@
     </section>
 
     <!-- Verified Client Archive Section -->
-    <section id="siteArchiveSection" class="px-5 sm:px-10 pt-16 pb-32 bg-[#060a0d] text-white rounded-t-[32px] sm:rounded-t-[48px]">
+    <section id="siteArchiveSection" class="px-5 sm:px-10 pt-16 pb-32 bg-[#f6f6fb] text-[#0b0d14] rounded-t-[32px] sm:rounded-t-[48px]">
       <div class="max-w-6xl mx-auto space-y-8">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
@@ -812,28 +918,10 @@
   </div>
 
   <!-- =====================================================================
-       1. TOP FIXED HEADER
-       ===================================================================== -->
-  <header class="fixed top-0 inset-x-0 z-40 px-5 sm:px-8 py-5 flex items-center justify-between pointer-events-none">
-    <a href="#intro" class="pointer-events-auto text-[13px] sm:text-[14px] font-medium tracking-[-0.01em] text-white/90 hover:text-white transition-colors">
-      <span class="font-bold text-white" data-name="full">Mianelle Tan</span>
-      <span class="text-slate-400"> - a story in particles</span>
-    </a>
-
-    <button
-      type="button"
-      id="skipToWorkBtn"
-      class="pointer-events-auto text-[13px] font-medium text-slate-300 hover:text-white transition-colors inline-flex items-center gap-1.5"
-    >
-      <span>Skip to the site</span>
-      <span aria-hidden="true">→</span>
-    </button>
-  </header>
-
-  <!-- =====================================================================
        2. RIGHT-SIDE VERTICAL TIMELINE SCRUBBER & • DRAG INDICATOR (5 Chapters)
        ===================================================================== -->
   <aside
+    id="chapterAside"
     aria-label="Chapter Timeline"
     class="hidden sm:flex fixed right-5 lg:right-7 top-1/2 -translate-y-1/2 z-40 flex-col items-end gap-5 pointer-events-auto"
   >
@@ -873,6 +961,7 @@
        3. BOTTOM FLOATING PILL DOCK
        ===================================================================== -->
   <nav
+    id="storyDock"
     aria-label="Story Controls"
     class="fixed bottom-5 left-1/2 -translate-x-1/2 z-40 glass-pill rounded-full px-2 py-1.5 flex items-center gap-1.5 sm:gap-2"
   >
@@ -937,48 +1026,29 @@
     <!-- -------------------------------------------------------------------
          CHAPTER 01: HERO & PARALLAX PERIMETER
          ------------------------------------------------------------------- -->
-    <section id="intro" data-chapter="0" class="story-section hero-ambient min-h-screen flex-col justify-between md:justify-center overflow-hidden">
-      <!-- Mobile Top Dual Marquee Rows -->
-      <div class="md:hidden relative z-10 w-full pt-16 space-y-2.5 overflow-hidden story-interactive">
-        <div id="marqueeTop1" class="marquee-track marquee-left-slow gap-2.5 px-2"></div>
-        <div id="marqueeTop2" class="marquee-track marquee-right-slow gap-2.5 px-2"></div>
+    <section id="intro" data-chapter="0" class="story-section">
+      <div id="heroStage" class="story-interactive">
+        <h1 id="heroTitle"><span>Built to Evolve,<br />Designed <br class="sm:hidden" />to Lead.</span></h1>
+        <!-- Rolling cylinder of projects (cards come from SITE.heroProjects) -->
+        <div id="heroGallery" role="group" aria-label="Selected projects. Drag sideways to browse."></div>
       </div>
+    </section>
 
-      <!-- Desktop Floating Perimeter Website Preview Cards -->
-      <div id="desktopFloatLayer" class="hidden md:block absolute inset-0 z-10 overflow-hidden story-interactive" aria-label="Floating website showcase"></div>
 
-      <!-- Centered Hero Focal Typography -->
-      <div id="heroCopy" class="relative z-20 text-center px-6 py-8 md:py-0 max-w-2xl mx-auto story-interactive">
-       
-        <h1 class="text-[36px] sm:text-[52px] lg:text-[64px] font-extrabold tracking-[-0.04em] leading-[1.04] text-white">
-          Built to Evolve,<br />Designed to Lead.
-        </h1>
-        <p class="mt-4 sm:mt-5 text-[15px] sm:text-[17px] leading-[1.6] text-slate-300 max-w-xl mx-auto">
-          Websites, creative development, and smarter digital solutions shaped for a world that&rsquo;s always evolving.
-        </p>
-        <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
-          <button
-            type="button"
-            data-open-inquiry="Start a Project"
-            class="venom-btn px-6 py-3 rounded-full text-[11px] font-bold tracking-[0.12em] uppercase inline-flex items-center"
-          >
-            <span>Start a Project</span>
-          </button>
-          <button
-            type="button"
-            data-scroll-chapter="4"
-            class="venom-btn px-6 py-3 rounded-full text-[11px] font-bold tracking-[0.12em] uppercase inline-flex items-center"
-          >
-            <span>Explore the Orbit ↓</span>
-          </button>
+    <!-- Intro statement: headline, sub-text and buttons, right after the hero -->
+    <section id="statement" class="story-section py-24 px-6" style="min-height:auto">
+        <div id="heroCopy" class="relative z-20 text-center px-6 max-w-5xl mx-auto story-interactive">
+          <h2>Revolving Development</h2>
+          <p class="mt-6 text-[14.5px] sm:text-[16.5px] leading-[1.6] text-[#444c5e] max-w-2xl mx-auto">
+            Websites, creative development, and smarter digital solutions shaped for a world that&rsquo;s always evolving.
+          </p>
+          <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+            <button type="button" data-open-inquiry="Start a Project" class="venom-btn px-6 py-3 rounded-full text-[11px] font-bold tracking-[0.12em] uppercase inline-flex items-center"><span>Start a Project</span></button>
+            <button type="button" data-scroll-chapter="4" class="px-5 py-3 rounded-full text-[11px] font-bold tracking-[0.12em] uppercase inline-flex items-center border border-[#0b0d14]/15 text-[#0b0d14] hover:bg-black/5 transition-colors">See my work &darr;</button>
+          </div>
         </div>
-      </div>
 
-      <!-- Mobile Bottom Dual Marquee Rows -->
-      <div class="md:hidden relative z-10 w-full pb-24 space-y-2.5 overflow-hidden story-interactive">
-        <div id="marqueeBot1" class="marquee-track marquee-left-med gap-2.5 px-2"></div>
-        <div id="marqueeBot2" class="marquee-track marquee-right-med gap-2.5 px-2"></div>
-      </div>
+        <!-- Services row -->
     </section>
 
     <!-- -------------------------------------------------------------------
@@ -991,15 +1061,12 @@
           <p class="relative text-[11px] font-bold tracking-[0.2em] uppercase text-indigo-300 mb-3">
             02 &nbsp;A LITTLE ABOUT ME
           </p>
-          <p class="relative text-[12px] font-semibold tracking-[0.18em] uppercase text-slate-400 mb-3">
-            WEB DESIGN · DEVELOPMENT · DIGITAL SOLUTIONS
-          </p>
-          <h2 class="relative text-[36px] sm:text-[48px] lg:text-[54px] font-extrabold tracking-[-0.04em] leading-[1.04] text-white">
+          <h2 class="relative text-[36px] sm:text-[48px] lg:text-[36px] xl:text-[47px] min-[1440px]:text-[54px] font-extrabold tracking-[-0.04em] leading-[1.04] text-white">
             Design-minded.<br />Development-focused.<br />Always evolving.
           </h2>
         </div>
 
-        <div class="lg:col-span-6 story-interactive space-y-4 rounded-3xl glass-card p-6 sm:p-8">
+        <div class="lg:col-span-6 story-interactive space-y-5 lg:pr-12">
           <p class="text-[15px] leading-[1.7] text-slate-200">
             I'm <span data-name="first">Mianelle</span>, a Web Designer &amp; Developer with nearly 4 years of experience turning ideas into functional, engaging digital experiences.
           </p>
@@ -1023,26 +1090,26 @@
           <p class="relative text-[11px] font-bold tracking-[0.2em] uppercase text-indigo-300 mb-3">
             03 &nbsp;WHY WORK WITH ME
           </p>
-          <h2 class="relative text-[38px] sm:text-[50px] lg:text-[56px] font-extrabold tracking-[-0.04em] leading-[1.03] text-white">
+          <h2 class="relative text-[38px] sm:text-[50px] lg:text-[56px] font-extrabold tracking-[-0.04em] leading-[1.03] text-white" style="font-size:clamp(32px,8.6vw,56px)">
             Creative Thinking.<br />Practical Execution.
           </h2>
           <p class="relative mt-4 text-[14.5px] leading-relaxed text-slate-300 max-w-md">
             I bring together design, development, and adaptability to help turn project requirements into thoughtful digital experiences.
           </p>
-          <div class="relative mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-lg">
-            <div class="rounded-2xl glass-card glass-card-hover transition-all p-4">
+          <div class="relative mt-6 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-6 max-w-lg">
+            <div>
               <h3 class="text-[13.5px] font-bold text-white">Design Meets Development</h3>
               <p class="text-[12px] leading-relaxed text-slate-300 mt-1">I understand both the visual and technical sides of building websites, from Figma concepts to responsive implementation.</p>
             </div>
-            <div class="rounded-2xl glass-card glass-card-hover transition-all p-4">
+            <div>
               <h3 class="text-[13.5px] font-bold text-white">Adaptable Across Platforms</h3>
               <p class="text-[12px] leading-relaxed text-slate-300 mt-1">Comfortable working with WordPress, Elementor, Divi, Shopify, Wix, and other website tools to meet different project needs.</p>
             </div>
-            <div class="rounded-2xl glass-card glass-card-hover transition-all p-4">
+            <div>
               <h3 class="text-[13.5px] font-bold text-white">Collaborative &amp; Detail-Oriented</h3>
               <p class="text-[12px] leading-relaxed text-slate-300 mt-1">Able to follow project briefs, work with established workflows, communicate with teams, and handle feedback and revisions.</p>
             </div>
-            <div class="rounded-2xl glass-card glass-card-hover transition-all p-4">
+            <div>
               <h3 class="text-[13.5px] font-bold text-white">AI-Assisted &amp; Always Evolving</h3>
               <p class="text-[12px] leading-relaxed text-slate-300 mt-1">I use AI tools to support research, creative exploration, coding assistance, and more efficient project workflows.</p>
             </div>
@@ -1061,7 +1128,7 @@
           <p class="relative text-[11px] font-bold tracking-[0.2em] uppercase text-indigo-300 mb-2">
             04 — WORK EXPERIENCE
           </p>
-          <h2 class="relative text-[38px] sm:text-[50px] lg:text-[56px] font-extrabold tracking-[-0.04em] leading-[1.03] text-white">
+          <h2 class="relative text-[38px] sm:text-[50px] lg:text-[56px] font-extrabold tracking-[-0.04em] leading-[1.03] text-white" style="font-size:clamp(30px,8.4vw,56px)">
             Built with agencies &amp; direct clients.
           </h2>
           <p class="relative mt-3 text-[15px] leading-relaxed text-slate-300 max-w-2xl">
@@ -1084,7 +1151,7 @@
           <p class="relative text-[11px] font-bold tracking-[0.2em] uppercase text-indigo-300 mb-3">
             05 &nbsp;SELECTED WORK
           </p>
-          <h2 class="relative text-[40px] sm:text-[52px] lg:text-[58px] font-extrabold tracking-[-0.04em] leading-[1.03] text-white">
+          <h2 class="relative text-[36px] sm:text-[48px] lg:text-[50px] font-extrabold tracking-[-0.04em] leading-[1.03] text-white">
             Ideas Turned Into<br />Digital Experiences.
           </h2>
           <p class="relative mt-4 text-[14.5px] leading-relaxed text-slate-300">
@@ -1106,12 +1173,12 @@
   </main>
 
   <!-- CONTACT / PROFILE LINKS (edit the links in the SITE block near the bottom of this file) -->
-  <footer id="contact" class="relative z-10 px-6 sm:px-12 lg:px-20 pb-28 text-white">
+  <footer id="contact" class="relative z-10 px-6 sm:px-12 lg:px-20 pb-28 text-[#0b0d14]">
 
-    <div class="max-w-6xl mx-auto border-t border-white/10 pt-12 flex flex-col md:flex-row md:items-end md:justify-between gap-8">
+    <div class="max-w-6xl mx-auto border-t border-[#0b0d14]/10 pt-12 flex flex-col md:flex-row md:items-end md:justify-between gap-8">
       <div>
         <p class="text-[11px] font-bold uppercase tracking-[0.14em] text-indigo-300">Let&rsquo;s work together</p>
-        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight mt-2">Have a project in mind?</h2>
+        <h2 class="text-[25px] sm:text-4xl font-extrabold tracking-tight mt-2">Have a project in mind?</h2>
         <p class="text-slate-400 mt-2 max-w-md">Send me a message, or find me on the platforms below.</p>
       </div>
       <div id="siteLinks" class="flex flex-wrap gap-3"></div>
@@ -1552,48 +1619,210 @@
     /* =====================================================================
        DOM POPULATION (Hero Cards, Mobile Marquees, Dark Accordion, Site Mode)
        ===================================================================== */
-    const floatLayer = document.getElementById('desktopFloatLayer');
-    const heroCardNodes = [];
+    /* =====================================================================
+       HERO: PINNED HEADLINE -> ROLLING CYLINDER OF CARDS (cards = SITE.heroProjects)
+       ===================================================================== */
+    (function initHero() {
+      const HERO = {
+        autoRevealAfter: 2,   // seconds before the gallery reveals by itself
+        revealSeconds: 1.8,   // length of that automatic reveal
+        driftSpeed: 0.05,     // cards per second
+        strips: 14,           // vertical slices per card (more = smoother curve)
+        backOpacity: 0.25     // how faint the cards on the far side are
+      };
+      const intro = document.getElementById('intro');
+      const stage = document.getElementById('heroStage');
+      const title = document.getElementById('heroTitle');
+      const gallery = document.getElementById('heroGallery');
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const clamp01 = (v) => Math.min(Math.max(v, 0), 1);
+      const easeInOut = (t) => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 
-    HERO_CARDS.forEach((proj, idx) => {
-      const slot = DESKTOP_SLOTS[idx % DESKTOP_SLOTS.length];
-      const baseAngle = (idx / HERO_CARDS.length) * Math.PI * 2;
-      const el = document.createElement('button');
-      el.type = 'button';
-      el.className = 'float-card text-left';
-      el.style.top = '50%';
-      el.style.left = '50%';
-      el.style.width = 'clamp(138px, 12.5vw, 196px)';
-      el.style.aspectRatio = '16/10';
-      el.style.opacity = slot.opacity;
-      el.style.zIndex = slot.z;
-      el.innerHTML = `
-        <img src="${proj.image}" onerror="this.onerror=null;this.src='${proj.fallback}'" alt="${proj.title}" loading="eager" />
-        <div class="card-caption">
-          <span class="text-[9px] font-bold uppercase tracking-[0.12em] text-indigo-300">${proj.category}</span>
-          <span class="text-[12px] font-bold text-white leading-tight mt-0.5 truncate">${proj.title}</span>
-        </div>
-      `;
-      el.addEventListener('click', () => openProjectModal(proj));
-      floatLayer.appendChild(el);
-      heroCardNodes.push({ el, depth: slot.depth, baseAngle });
-    });
+      /* ---- Cards ---- */
+      let list = HERO_CARDS.slice();
+      while (list.length && list.length < 7) list = list.concat(HERO_CARDS); // enough cards to close the ring
+      const count = list.length;
+      let pos = 0, vel = 0, focusTarget = null, dragging = false, moved = 0, lastX = 0;
+      let spacing = 1, radius = 1, stripAngle = 0;
+      const step = 2 * Math.PI / Math.max(count, 1); // the cards share the full 360 degrees
 
-    function fillMarquee(id, items) {
-      const el = document.getElementById(id);
-      [...items, ...items].forEach((p) => {
-        const b = document.createElement('button');
-        b.type = 'button';
-        b.className = 'marquee-card';
-        b.innerHTML = `<img src="${p.image}" onerror="this.onerror=null;this.src='${p.fallback}'" alt="${p.title}" loading="eager" />`;
-        b.addEventListener('click', () => openProjectModal(p));
-        el.appendChild(b);
+      const offsetOf = (i) => { const d = (((i - pos) % count) + count) % count; return d > count / 2 ? d - count : d; };
+
+      const ring = document.createElement('div');
+      ring.id = 'heroRing';
+      gallery.appendChild(ring);
+
+      const cards = list.map((proj, i) => {
+        const el = document.createElement('div');
+        el.className = 'hero-card';
+        el.setAttribute('role', 'button');
+        el.setAttribute('aria-label', 'Open project: ' + proj.title);
+        if (i >= HERO_CARDS.length) el.setAttribute('aria-hidden', 'true'); else el.tabIndex = 0;
+        const strips = [];
+        for (let k = 0; k < HERO.strips; k++) {
+          const st = document.createElement('div');
+          st.className = 'hero-strip';
+          el.appendChild(st);
+          strips.push({ el: st, shown: -1 });
+        }
+        const chip = document.createElement('span');
+        chip.className = 'hero-chip';
+        chip.innerHTML = `<i>${proj.category}</i><b>${proj.title}</b>`;
+        el.appendChild(chip);
+        const card = { el, strips, chip, chipAngle: 0, chipShown: -1, img: new Image() };
+        card.img.onload = () => {
+          strips.forEach((st) => { st.el.style.backgroundImage = `url("${card.img.src}")`; });
+          sizeGallery();
+        };
+        card.img.onerror = () => { card.img.onerror = null; card.img.src = proj.fallback; };
+        card.img.src = proj.image;
+
+        el.addEventListener('click', () => { if (moved < 6) openProjectModal(proj); });
+        el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openProjectModal(proj); } });
+        el.addEventListener('focus', () => { if (el.matches(':focus-visible')) { vel = 0; focusTarget = pos + offsetOf(i); } });
+        el.addEventListener('blur', () => { focusTarget = null; });
+        ring.appendChild(el);
+        return card;
       });
-    }
-    fillMarquee('marqueeTop1', HERO_CARDS.slice(0, 4));
-    fillMarquee('marqueeTop2', HERO_CARDS.slice(4, 9));
-    fillMarquee('marqueeBot1', HERO_CARDS.slice(2, 6));
-    fillMarquee('marqueeBot2', [...HERO_CARDS.slice(5, 9), HERO_CARDS[0]]);
+
+      function sizeGallery() {
+        const W = gallery.clientWidth, H = gallery.clientHeight, n = HERO.strips;
+        if (!W || !H) return;
+        const mobile = W < 640;
+        const top = reduced ? 8 : 24, bottom = 84; // the bottom space keeps cards clear of the dock
+        const room = Math.max(H - top - bottom, 120);
+        const maxH = room / 1.26;                   // the far side of the ring shows above the front cards
+        const sw = Math.max(Math.round((mobile ? Math.min(W * 0.74, maxH * 1.4) : Math.min(W * 0.48, maxH * 1.7)) / n), 4);
+        const w = sw * n;                           // whole-pixel strips, so the slices meet exactly
+        const h = Math.round(Math.min(maxH, mobile ? w * 1.45 : w / 1.25));
+        spacing = w * 1.1;
+        radius = spacing * count / (2 * Math.PI);
+        stripAngle = 2 * Math.atan(sw / 2 / radius);
+        const y = Math.round(top + (room - h * 1.26) / 2 + h * 0.26); // top edge of the front card
+        gallery.style.perspective = (radius * 1.85) + 'px';
+        gallery.style.perspectiveOrigin = '50% ' + (y - h * 0.45) + 'px'; // looking slightly down into the ring
+        ring.style.top = y + 'px';
+        const r = Math.min(sw, W * 0.024 + 10, 36) + 'px';
+
+        cards.forEach((card, i) => {
+          card.el.style.transform = `rotateY(${i * step}rad)`;
+          const iw = card.img.naturalWidth || w, ih = card.img.naturalHeight || h;
+          const scale = Math.max(w / iw, h / ih), bw = iw * scale, bh = ih * scale; // same framing as object-fit: cover, top
+          card.strips.forEach((st, k) => {
+            const a = (k - (n - 1) / 2) * stripAngle, css = st.el.style, end = k === n - 1;
+            css.width = (end ? sw : sw + 1) + 'px'; // 1px of overlap hides hairlines between slices
+            css.height = h + 'px';
+            css.left = (-sw / 2) + 'px';
+            css.transformOrigin = (sw / 2) + 'px 50%';
+            css.transform = `rotateY(${a}rad) translateZ(${radius}px)`;
+            css.backgroundSize = `${bw}px ${bh}px`;
+            css.backgroundPosition = `${(w - bw) / 2 - k * sw}px 0`;
+            css.borderRadius = k === 0 ? `${r} 0 0 ${r}` : end ? `0 ${r} ${r} 0` : '0';
+          });
+          const cw = card.chip.offsetWidth, ch = card.chip.offsetHeight;
+          card.chipAngle = -(w / 2 - 16 - cw / 2) / radius;
+          card.chip.style.left = (-cw / 2) + 'px';
+          card.chip.style.top = (h - ch - 16) + 'px';
+          card.chip.style.transform = `rotateY(${card.chipAngle}rad) translateZ(${radius + 8}px)`;
+        });
+        paintCards();
+      }
+
+      // Roll the ring, and fade each slice as it goes round to the far side.
+      // (A white veil on solid slices: real transparency would show seams, and on a whole card it would flatten the curve.)
+      function paintCards() {
+        ring.style.transform = `translateZ(${-radius}px) rotateY(${-pos * step}rad)`;
+        for (let i = 0; i < count; i++) {
+          const card = cards[i], base = (i - pos) * step;
+          for (let k = 0; k < HERO.strips; k++) {
+            const st = card.strips[k], c = Math.cos(base + (k - (HERO.strips - 1) / 2) * stripAngle);
+            const o = Math.round((HERO.backOpacity + (1 - HERO.backOpacity) * clamp01((c + 0.1) / 0.45)) * 50) / 50;
+            if (o !== st.shown) { st.shown = o; st.el.style.setProperty('--veil', (1 - o).toFixed(2)); st.el.style.pointerEvents = c > 0.2 ? 'auto' : 'none'; }
+          }
+          const co = Math.round(clamp01((Math.cos(base + card.chipAngle) - 0.4) / 0.25) * 50) / 50;
+          if (co !== card.chipShown) { card.chipShown = co; card.chip.style.opacity = co; }
+        }
+      }
+
+      new ResizeObserver(sizeGallery).observe(gallery);
+      sizeGallery();
+
+      /* ---- Drag and horizontal scroll ---- */
+      gallery.addEventListener('pointerdown', (e) => {
+        if (e.button !== 0) return;
+        dragging = true; moved = 0; lastX = e.clientX; vel = 0; focusTarget = null;
+        gallery.classList.add('is-grabbing');
+      });
+      window.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        const dx = e.clientX - lastX; lastX = e.clientX; moved += Math.abs(dx);
+        pos -= dx / spacing; vel = -dx / spacing;
+      });
+      const release = () => { dragging = false; gallery.classList.remove('is-grabbing'); };
+      window.addEventListener('pointerup', release);
+      window.addEventListener('pointercancel', release);
+      gallery.addEventListener('wheel', (e) => {
+        if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return; // vertical scrolling stays with the page
+        e.preventDefault(); focusTarget = null; vel = 0; pos += e.deltaX / spacing;
+      }, { passive: false });
+
+      /* ---- Reveal ---- */
+      let shown = reduced ? 1 : 0, autoClock = 0, auto = 0, collapsed = reduced, lastScroll = 0, touching = false;
+      window.addEventListener('scroll', () => { lastScroll = performance.now(); autoClock = 0; }, { passive: true });
+      window.addEventListener('touchstart', () => { touching = true; }, { passive: true });
+      ['touchend', 'touchcancel'].forEach((t) => window.addEventListener(t, (e) => { touching = e.touches.length > 0; }, { passive: true }));
+
+      function paintReveal() {
+        const out = clamp01(shown / 0.6), open = easeInOut(clamp01((shown - 0.12) / 0.88));
+        title.style.opacity = (1 - out).toFixed(3);
+        title.style.transform = `translate3d(0,${(-out * 22).toFixed(2)}vh,0)`;
+        gallery.style.clipPath = open >= 1 ? 'none' : `inset(${((1 - open) * 100).toFixed(2)}% 0 0 0)`;
+        gallery.inert = shown < 0.6;
+      }
+      if (!reduced) paintReveal();
+
+      // After an automatic reveal there is nothing left to pin for, so drop the extra scroll distance without a visible jump
+      function collapse(extra) {
+        const y = window.scrollY;
+        intro.classList.add('is-done');
+        if (y > 0) window.scrollTo({ top: Math.max(0, y - extra), behavior: 'instant' });
+        collapsed = true;
+      }
+
+      let last = performance.now();
+      function tick(now) {
+        const dt = Math.min((now - last) / 1000, 0.05); last = now;
+        const rect = intro.getBoundingClientRect();
+
+        if (!collapsed) {
+          const extra = intro.offsetHeight - stage.offsetHeight;
+          const scrolled = clamp01(-rect.top / (extra * 0.92)); // the last 8% holds the finished gallery before unpinning
+          if (auto > 0) auto = Math.min(auto + dt / HERO.revealSeconds, 1);
+          else if (scrolled < 1 && !touching) {
+            autoClock += dt;
+            if (autoClock >= HERO.autoRevealAfter) auto = Math.max(scrolled, 0.001); // also finishes a reveal the visitor left half-way
+          }
+          const goal = Math.max(scrolled, auto);
+          shown += (goal - shown) * (1 - Math.exp(-dt * 12));
+          if (Math.abs(goal - shown) < 0.001) shown = goal;
+          paintReveal();
+          if (auto === 1 && shown === 1 && !touching && (window.scrollY <= 0 || now - lastScroll > 180)) collapse(extra);
+        }
+
+        if (rect.bottom > 0 && shown > 0) {
+          if (focusTarget !== null) pos += (focusTarget - pos) * (reduced ? 1 : 1 - Math.exp(-dt * 8));
+          else if (!dragging) {
+            pos += vel; vel *= Math.exp(-dt * 4);
+            if (Math.abs(vel) < 0.0004) vel = 0;
+            if (!reduced && shown === 1 && vel === 0) pos += dt * HERO.driftSpeed;
+          }
+          paintCards();
+        }
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    })();
+
     /* DARK OBSIDIAN ACCORDION (Chapter 04 Work Experience) */
     const expAccordion = document.getElementById('experienceAccordion');
     const accNodes = [];
@@ -1608,7 +1837,7 @@
         <button type="button" class="zuppo-acc-trigger w-full px-6 sm:px-8 py-5 sm:py-6 flex items-center justify-between gap-4 text-left focus:outline-none">
           <div class="flex items-center gap-5 sm:gap-14 lg:gap-24 min-w-0">
             <span class="text-[13px] sm:text-[14px] font-bold tracking-[0.08em] text-indigo-300 shrink-0">+ ${item.num}</span>
-            <span class="text-[20px] sm:text-[26px] lg:text-[28px] font-extrabold tracking-[-0.03em] uppercase text-white truncate">${item.org}</span>
+            <span class="font-display text-[16px] sm:text-[26px] lg:text-[28px] font-extrabold tracking-[-0.03em] uppercase text-white truncate">${item.org}</span>
           </div>
           <span class="acc-toggle-icon w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center text-[18px] font-semibold shrink-0 transition-colors duration-200 ${isDefaultOpen ? 'bg-indigo-300 text-[#06080b]' : 'bg-white/10 text-white'}">
             ${isDefaultOpen ? '−' : '+'}
@@ -1625,7 +1854,7 @@
 
               <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
                 <div class="md:col-span-7 space-y-3">
-                  <h3 class="text-[24px] sm:text-[30px] font-extrabold tracking-[-0.03em] leading-[1.08] text-white">
+                  <h3 class="text-[21px] sm:text-[30px] font-extrabold tracking-[-0.03em] leading-[1.08] text-white">
                     ${item.role}
                   </h3>
                   <p class="text-[14.5px] sm:text-[15.5px] leading-relaxed text-slate-300">
@@ -1776,7 +2005,7 @@
         vx: (Math.random() - 0.5) * 0.4,
         vy: (Math.random() - 0.5) * 0.4,
         size: Math.random() * 1.65 + 0.65,
-        color: isLavender ? '#a5b4fc' : '#e2e8f0',
+        color: isLavender ? '#6366f1' : '#475569',
         alpha: Math.random() * 0.65 + 0.25,
         seed: Math.random() * Math.PI * 2,
         ringFrac: 0.24 + (i % 7) * 0.105 + (Math.random() - 0.5) * 0.03,
@@ -1838,22 +2067,6 @@
       parallaxX += (targetPX - parallaxX) * 0.06;
       parallaxY += (targetPY - parallaxY) * 0.06;
 
-      if (activeChapter === 0 && window.innerWidth >= 768) {
-        const rx = Math.min(width * 0.41, 560);
-        const ry = Math.min(height * 0.36, 310);
-        for (let i = 0; i < heroCardNodes.length; i++) {
-          const n = heroCardNodes[i];
-          const angle = n.baseAngle + time * 0.14;
-          const ox = Math.cos(angle) * rx - parallaxX * 26 * n.depth;
-          const oy = Math.sin(angle) * ry - parallaxY * 18 * n.depth;
-          const depthScale = 0.88 + (Math.sin(angle) + 1) * 0.08;
-          const depthOpacity = 0.62 + (Math.sin(angle) + 1) * 0.19;
-          n.el.style.zIndex = Math.round((Math.sin(angle) + 1) * 10);
-          n.el.style.opacity = depthOpacity.toFixed(2);
-          n.el.style.transform = `translate3d(${ox.toFixed(1)}px, ${oy.toFixed(1)}px, 0) translate(-50%, -50%) scale(${depthScale.toFixed(3)})`;
-        }
-      }
-
       if (!isDragging) {
         dragVelocity *= 0.94;
         orbitSpin += dragVelocity;
@@ -1912,9 +2125,9 @@
           const phase = activeChapter === 1 ? 0.9 : 1.3;
           tx = frac * width;
           ty = height * 0.5 + Math.sin(frac * 9 + time * phase + p.seed * 0.3) * (height * 0.14) + Math.cos(p.seed * 2) * 38;
-          pAlpha = p.alpha * 0.45;
+          pAlpha = p.alpha * (activeChapter === 1 ? 0.22 : 0.45); // softer behind the About text
         } else if (activeChapter === 2) {
-          if (i % 5 === 0) {
+          if (i % 5 === 0 || width < 1200) { // cubes need free space beside the text
             tx = (i * 97.3) % width;
             ty = (i * 53.7 + Math.sin(time + p.seed) * 18) % height;
             pAlpha = 0.20;
@@ -1928,7 +2141,7 @@
             tx = cb.x + rx * s * 0.72;
             ty = cb.y + ry * s * 0.72;
             if (isHovered) {
-              pColor = '#818cf8';
+              pColor = '#4338ca';
               pAlpha = 0.98;
               pSize = p.size * 1.28;
             }
@@ -1942,7 +2155,7 @@
             tx = pl.x + Math.cos(phi) * sphereR * Math.abs(Math.sin(p.ringAngle));
             ty = pl.y + Math.sin(phi) * sphereR * Math.abs(Math.cos(p.ringAngle));
             if (isHovered) {
-              pColor = '#a5b4fc';
+              pColor = '#4f46e5';
               pAlpha = 0.95;
               pSize = p.size * 1.35;
             }
@@ -1982,7 +2195,7 @@
 
       let activeCubeObj = null;
       cubeLabels.forEach((item, idx) => {
-        if (activeChapter === 2) {
+        if (activeChapter === 2 && width >= 1200) {
           const cb = cubeCenters[idx];
           item.el.style.left = `${cb.x.toFixed(1)}px`;
           item.el.style.top = `${(cb.y - cb.size * 0.85).toFixed(1)}px`;
@@ -2042,7 +2255,6 @@
       btn.addEventListener('click', () => scrollToChapter(parseInt(btn.dataset.scrollChapter, 10)));
     });
 
-    document.getElementById('skipToWorkBtn').addEventListener('click', () => setViewMode('site'));
     document.getElementById('viewAllProjectsBtn').addEventListener('click', () => setViewMode('site'));
 
     const particleModeBtn = document.getElementById('particleModeBtn');
