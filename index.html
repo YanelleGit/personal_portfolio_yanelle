@@ -732,12 +732,33 @@
     .hero-card .hero-chip b { font-size: 14px; font-weight: 800; color: #0b0d14; letter-spacing: -.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .hero-card .hero-chip i { font-style: normal; font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #4f46e5; }
     @media (max-width: 639px) { #heroTitle { font-size: min(11.6vw, 16vh); } }
+    .hero-rows { display: none; } /* phones only, see the end of this block */
     @media (prefers-reduced-motion: reduce) {
       /* No pinning or reveal: headline on top, gallery already visible below it */
       #intro { height: auto; min-height: 0; }
       #heroStage { position: relative; display: flex; flex-direction: column; }
       #heroTitle { position: static; flex: none; padding-top: 4vh; padding-bottom: 2vh; font-size: min(9vw, 13vh); }
       #heroGallery { position: relative; inset: auto; flex: 1; min-height: 0; clip-path: none; }
+    }
+    /* Phones (portrait): two sliding rows of projects above the headline and two below, no pinning.
+       Keep this media query the same as "phone" in initHero. */
+    @media (max-width: 639px) and (orientation: portrait) {
+      #intro { height: auto; min-height: 0; }
+      #heroStage { position: relative; display: flex; flex-direction: column; padding: 20px 0 88px; } /* the bottom space keeps the rows clear of the dock */
+      #heroGallery { display: none; }
+      #heroTitle { position: static; flex: 1; padding: 12px 4vw; font-size: min(11.6vw, 7.6vh); will-change: auto; }
+      .hero-rows { --gap: 8px; flex: none; display: flex; flex-direction: column; gap: var(--gap); }
+      .hero-row { overflow: hidden; }
+      .hero-row .marquee-track { animation-duration: 40s; }
+      .hero-row:nth-child(2) .marquee-track { animation-duration: 46s; }
+      .hero-row-card { flex: none; height: min(26vw, 13.4vh); height: min(26vw, 13.4svh); aspect-ratio: 16 / 9; margin-right: var(--gap); padding: 0; border: 0; border-radius: 10px; overflow: hidden; background: #f1f2f8; box-shadow: 0 0 0 1px rgba(11,13,20,.09) inset; cursor: pointer; }
+      .hero-row-card img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+      .hero-row-card:focus-visible { outline: 3px solid #4f46e5; outline-offset: -3px; }
+      .hero-row:has(:focus-visible) .marquee-track { animation-play-state: paused; }
+    }
+    @media (max-width: 639px) and (orientation: portrait) and (prefers-reduced-motion: reduce) {
+      .hero-row { overflow-x: auto; } /* no sliding: swipe the rows instead */
+      .hero-row .marquee-track { animation: none; }
     }
     @media (prefers-reduced-motion: reduce) { .venom-btn::after { display: none; } }
   </style>
@@ -1028,9 +1049,12 @@
          ------------------------------------------------------------------- -->
     <section id="intro" data-chapter="0" class="story-section">
       <div id="heroStage" class="story-interactive">
+        <!-- Phones only: sliding rows above and below the headline (projects come from SITE.heroMobileRows) -->
+        <div id="heroRowsTop" class="hero-rows" role="group" aria-label="Selected projects"></div>
         <h1 id="heroTitle"><span>Built to Evolve,<br />Designed <br class="sm:hidden" />to Lead.</span></h1>
         <!-- Rolling cylinder of projects (cards come from SITE.heroProjects) -->
         <div id="heroGallery" role="group" aria-label="Selected projects. Drag sideways to browse."></div>
+        <div id="heroRowsBottom" class="hero-rows" role="group" aria-label="More selected projects"></div>
       </div>
     </section>
 
@@ -1375,6 +1399,14 @@
       // Projects shown in the hero ring, in this order (use the project ids from the PROJECTS list).
       heroProjects: ['laura-hockey', 'interflex', 'apexx-wealth', 'livingston-dentistry', 'lancaster', 'tdmp', 'theracare', 'numa-psychiatry', 'realtor'],
 
+      // Projects in the sliding rows of the phone hero: two rows above the headline, two below. Use at least 4 per row.
+      heroMobileRows: [
+        ['laura-hockey', 'construction-inc', 'interflex', 'tdmp'],
+        ['livingston-dentistry', 'golden-fire', 'theracare', 'lancaster'],
+        ['numa-psychiatry', 'dog-academy', 'apexx-wealth', 'jollibee'],
+        ['realtor', 'drinkup', 'radwrx', 'the-martin']
+      ],
+
       // Hero media. Use a link, or a file you uploaded to your repo, e.g. 'img/hero.webp'
       heroImage:  'img/laura-hockey.webp',
       heroVideo:  'video/video.mp4',  // keep under ~10 MB
@@ -1638,6 +1670,34 @@
       const clamp01 = (v) => Math.min(Math.max(v, 0), 1);
       const easeInOut = (t) => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 
+      /* ---- Phone rows (each row holds its cards twice, so the loop has no visible seam) ---- */
+      const phone = window.matchMedia('(max-width: 639px) and (orientation: portrait)');
+      function buildPhoneRows() {
+        const top = document.getElementById('heroRowsTop'), bottom = document.getElementById('heroRowsBottom');
+        if (top.firstChild) return;
+        SITE.heroMobileRows.forEach((ids, r) => {
+          const row = document.createElement('div'), track = document.createElement('div');
+          row.className = 'hero-row';
+          track.className = 'marquee-track ' + (r % 2 ? 'marquee-right-slow' : 'marquee-left-slow');
+          const projects = ids.map((id) => PROJECTS.find((p) => p.id === id)).filter(Boolean);
+          [false, true].forEach((copy) => projects.forEach((proj) => {
+            const btn = document.createElement('button'), img = new Image();
+            btn.type = 'button';
+            btn.className = 'hero-row-card';
+            if (copy) { btn.tabIndex = -1; btn.setAttribute('aria-hidden', 'true'); }
+            else btn.setAttribute('aria-label', 'Open project: ' + proj.title);
+            img.alt = '';
+            img.onerror = () => { img.onerror = null; img.src = proj.fallback; };
+            img.src = proj.image;
+            btn.appendChild(img);
+            btn.addEventListener('click', () => openProjectModal(proj));
+            track.appendChild(btn);
+          }));
+          row.appendChild(track);
+          (r < 2 ? top : bottom).appendChild(row);
+        });
+      }
+
       /* ---- Cards ---- */
       let list = HERO_CARDS.slice();
       while (list.length && list.length < 7) list = list.concat(HERO_CARDS); // enough cards to close the ring
@@ -1779,7 +1839,13 @@
         gallery.style.clipPath = open >= 1 ? 'none' : `inset(${((1 - open) * 100).toFixed(2)}% 0 0 0)`;
         gallery.inert = shown < 0.6;
       }
-      if (!reduced) paintReveal();
+      // Phones show the headline and rows as they are; the reveal belongs to the ring on larger screens
+      function applyLayout() {
+        if (phone.matches) { buildPhoneRows(); title.style.opacity = title.style.transform = ''; }
+        else if (!reduced) paintReveal();
+      }
+      phone.addEventListener('change', applyLayout);
+      applyLayout();
 
       // After an automatic reveal there is nothing left to pin for, so drop the extra scroll distance without a visible jump
       function collapse(extra) {
@@ -1792,6 +1858,7 @@
       let last = performance.now();
       function tick(now) {
         const dt = Math.min((now - last) / 1000, 0.05); last = now;
+        if (phone.matches) { requestAnimationFrame(tick); return; } // no ring to animate
         const rect = intro.getBoundingClientRect();
 
         if (!collapsed) {
