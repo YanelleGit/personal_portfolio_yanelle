@@ -12,15 +12,13 @@
   <link rel="canonical" href="https://yanellegit.github.io/personal_portfolio_yanelle/" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Mianelle Tan | Web Designer for Clinics and Small Businesses" />
-  <meta property="og:description" content="Websites that book clients, with inquiries and follow-up automated." />
+  <meta property="og:description" content="Websites for clinics and small businesses, with inquiries and follow-up automated." />
   <meta property="og:image" content="https://yanellegit.github.io/personal_portfolio_yanelle/img/laura-hockey.webp" />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Montserrat (headings) & Nunito (everything else) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Fonts: Montserrat (headings) & Nunito (everything else), hosted in the fonts folder -->
+  <link rel="stylesheet" href="fonts/fonts.css" />
 
   <script>
     tailwind.config = {
@@ -444,7 +442,7 @@
       right: -6px;
       width: 14px;
       height: 16px;
-      background-color: #007AFF;
+      background-color: #0066d6;
       border-bottom-left-radius: 14px 12px;
     }
     .imsg-out-tail::after {
@@ -584,14 +582,14 @@
     html.lt #storyDock .text-slate-400,
     html.lt #cubeTooltip .text-slate-400,
     html.lt #projectModal .text-slate-400,
-    html.lt #siteArchiveSection .text-slate-400 { color:#6b7385 !important; }
+    html.lt #siteArchiveSection .text-slate-400 { color:#555d6e !important; }
     html.lt #storyMain .text-slate-500,
     html.lt #contact .text-slate-500,
     html.lt #chapterAside .text-slate-500,
     html.lt #storyDock .text-slate-500,
     html.lt #cubeTooltip .text-slate-500,
     html.lt #projectModal .text-slate-500,
-    html.lt #siteArchiveSection .text-slate-500 { color:#7d8596 !important; }
+    html.lt #siteArchiveSection .text-slate-500 { color:#626a7b !important; }
     html.lt #storyMain .text-indigo-300,
     html.lt #contact .text-indigo-300,
     html.lt #chapterAside .text-indigo-300,
@@ -761,6 +759,9 @@
       .hero-row .marquee-track { animation: none; }
     }
     @media (prefers-reduced-motion: reduce) { .venom-btn::after { display: none; } }
+    /* Keyboard users can always see where they are */
+    a:focus-visible, button:focus-visible, #imsgThread:focus-visible { outline: 3px solid #4f46e5 !important; outline-offset: 2px; }
+    #inquiryForm div:has(> #imsgInput:focus-visible) { outline: 2px solid #0066d6; outline-offset: 1px; }
   </style>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://yanellegit.github.io/personal_portfolio_yanelle/#website","url":"https://yanellegit.github.io/personal_portfolio_yanelle/","name":"Mianelle Tan","inLanguage":"en"},{"@type":"Person","@id":"https://yanellegit.github.io/personal_portfolio_yanelle/#person","name":"Mianelle Tan","jobTitle":"Web Designer & Developer","url":"https://yanellegit.github.io/personal_portfolio_yanelle/","email":"mailto:Tmianelle@gmail.com","sameAs":["https://www.behance.net/miatan88","https://www.linkedin.com/in/mianelle-tan-6b0a4a145/"],"knowsAbout":["Web design","WordPress","Wix","SEO","Business automation","Lead generation"]},{"@type":"ProfessionalService","@id":"https://yanellegit.github.io/personal_portfolio_yanelle/#service","name":"Mianelle Tan Web Design","url":"https://yanellegit.github.io/personal_portfolio_yanelle/","email":"Tmianelle@gmail.com","founder":{"@id":"https://yanellegit.github.io/personal_portfolio_yanelle/#person"},"description":"Web design, development, SEO and lead automation for clinics, dental practices and small businesses.","serviceType":["Web design","Web development","SEO","Lead automation"]},{"@type":"ItemList","name":"Selected website projects","itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"CreativeWork","name":"Rechip","description":"Clean green IT-integration site for finance teams, with service packages, pricing and a clear consultation call-to-action.","creator":{"@id":"https://yanellegit.github.io/personal_portfolio_yanelle/#person"}}},{"@type":"ListItem","position":2,"item":{"@type":"CreativeWork","name":"Dog Academy","description":"Friendly dog-training site with a playful orange and green brand, trainer profiles and an assessment booking button.","creator":{"@id":"https://yanellegit.github.io/personal_portfolio_yanelle/#person"}}},{"@type":"ListItem","position":3,"item":{"@type":"CreativeWork","name":"Construction Inc.","description":"Bold yellow and charcoal site for a construction firm, with service highlights, project stats and a project gallery.","creator":{"@id":"https://yanellegit.github.io/personal_portfolio_yanelle/#person"}}},{"@type":"ListItem","position":4,"item":{"@type":"CreativeWork","name":"RADwrx Technology","description":"Dark, technical site for a radiation shielding and power quality company, with a strong hero and a get-a-quote path.","creator":{"@id":"https://yanellegit.github.io/personal_portfolio_yanelle/#person"}}},{"@type":"ListItem","position":5,"item":{"@type":"CreativeWork","name":"Jollibee Ordering (Concept)","description":"Concept redesign of a fast-food ordering experience, with a featured menu, category filters and a step-by-step cart.","creator":{"@id":"https://yanellegit.github.io/personal_portfolio_yanelle/#person"}}},{"@type":"ListItem","position":6,"item":{"@type":"CreativeWork","name":"Milton's Bakers","description":"Bright bakery storefront with a bold hero, best-seller product grid and simple online ordering.","creator":{"@id":"https://yanellegit.github.io/personal_portfolio_yanelle/#person"}}},{"@type":"ListItem","position":7,"item":{"@type":"CreativeWork","name":"William Mitchell Paint","description":"Dark, elegant landing page for a painting and pressure washing service, built around a moody interior hero.","creator":{"@id":"https://yanellegit.github.io/personal_portfolio_yanelle/#person"}}},{"@type":"ListItem","position":8,"item":{"@type":"CreativeWork","name":"Golden Fire","description":"Concept site for a firearms retailer and training range, with featured products, categories and a registration path.","creator":{"@id":"https://yanellegit.github.io/personal_portfolio_yanelle/#person"}}},{"@type":"ListItem","position":9,"item":{"@type":"CreativeWork","name":"Urban Commercial Property Group","description":"Property management site with a skyline hero, available listings, sold properties and an agent team section.","creator":{"@id":"https://yanellegit.github.io/personal_portfolio_yanelle/#person"}}},{"@type":"ListItem","position":10,"item":{"@type":"CreativeWork","name":"BE Hospitality","description":"Private chef and hospitality site with an elegant brown palette, service highlights and a specialties menu.","creator":{"@id":"https://yanellegit.github.io/personal_portfolio_yanelle/#person"}}},{"@type":"ListItem","position":11,"item":{"@type":"CreativeWork","name":"The Martin Event Space","description":"Warm, romantic site for a wedding and event venue, with packages, a gallery and tour scheduling.","creator":{"@id":"https://yanellegit.github.io/personal_portfolio_yanelle/#person"}}},{"@type":"ListItem","position":12,"item":{"@type":"CreativeWork","name":"DrinkUP","description":"Playful mobile bar hire site with a bright palette, a featured cocktail menu, reviews and event booking.","creator":{"@id":"https://yanellegit.github.io/personal_portfolio_yanelle/#person"}}},{"@type":"ListItem","position":13,"item":{"@type":"CreativeWork","name":"Laura Hockey","description":"Personal brand site for a health and wellness speaker and coach, with a bold type-led hero and a clear contact path.","url":"https://laurahockey.com/","creator":{"@id":"https://yanellegit.github.io/personal_portfolio_yanelle/#person"}}},{"@type":"ListItem","position":14,"item":{"@type":"CreativeWork","name":"InterFlex","description":"Architecture and interior studio site with a dark, elegant look, gold accents and four clear service areas.","url":"https://yanellegit.github.io/architecture/","creator":{"@id":"https://yanellegit.github.io/personal_portfolio_yanelle/#person"}}},{"@type":"ListItem","position":15,"item":{"@type":"CreativeWork","name":"Bridgerton Concept Bookshop","description":"Bridgerton-inspired concept bookshop with gilded frames, trailing wisteria, a shoppable five-book collection and parchment-style reader notes.","url":"https://yanellegit.github.io/gentle-readers/","creator":{"@id":"https://yanellegit.github.io/personal_portfolio_yanelle/#person"}}},{"@type":"ListItem","position":16,"item":{"@type":"CreativeWork","name":"Lancaster Coffee and Pastry Shop","description":"Menu-led site for a coffee and pastry shop, with product cards, pricing and customer testimonials.","creator":{"@id":"https://yanellegit.github.io/personal_portfolio_yanelle/#person"}}},{"@type":"ListItem","position":17,"item":{"@type":"CreativeWork","name":"TheraCare","description":"Warm therapy practice site with an illustrated style, therapist profiles and a simple find-a-therapist path.","creator":{"@id":"https://yanellegit.github.io/personal_portfolio_yanelle/#person"}}},{"@type":"ListItem","position":18,"item":{"@type":"CreativeWork","name":"Numa Psychiatry and Psychedelic Medicine","description":"Calm, trust-focused site for a psychiatry practice, with clear text and call actions on every screen.","url":"https://numapsych.com/","creator":{"@id":"https://yanellegit.github.io/personal_portfolio_yanelle/#person"}}},{"@type":"ListItem","position":19,"item":{"@type":"CreativeWork","name":"Realtor Website","description":"Real estate agent site with a property search hero, featured listings and a personal about section.","creator":{"@id":"https://yanellegit.github.io/personal_portfolio_yanelle/#person"}}},{"@type":"ListItem","position":20,"item":{"@type":"CreativeWork","name":"Roseville Center","description":"Interventional psychiatry clinic site with a calm green palette, treatment pages and private-care messaging.","url":"https://rosevillecenter.org/","creator":{"@id":"https://yanellegit.github.io/personal_portfolio_yanelle/#person"}}},{"@type":"ListItem","position":21,"item":{"@type":"CreativeWork","name":"Wilshire Institute for Interventional Psychiatry","description":"Treatment-focused clinic site with a warm hero image, conditions navigation and text or call actions.","url":"https://wilshireinstitute.com/","creator":{"@id":"https://yanellegit.github.io/personal_portfolio_yanelle/#person"}}},{"@type":"ListItem","position":22,"item":{"@type":"CreativeWork","name":"Tooth Patrol Pediatric Dentistry","description":"Playful, kid-friendly dental site with a colorful brand, two office locations and easy contact.","url":"https://www.toothpatrolpd.com/","creator":{"@id":"https://yanellegit.github.io/personal_portfolio_yanelle/#person"}}},{"@type":"ListItem","position":23,"item":{"@type":"CreativeWork","name":"Sunnyside Al's Barn","description":"Toy swap and donation marketplace concept with a playful sky-blue brand and a clear step-by-step explainer.","url":"https://yanellegit.github.io/sunnysidexalsbarn/","creator":{"@id":"https://yanellegit.github.io/personal_portfolio_yanelle/#person"}}},{"@type":"ListItem","position":24,"item":{"@type":"CreativeWork","name":"Intellicomms","description":"Dark, modern IT services site with service cards, partner logos and a clear call to get IT support.","creator":{"@id":"https://yanellegit.github.io/personal_portfolio_yanelle/#person"}}},{"@type":"ListItem","position":25,"item":{"@type":"CreativeWork","name":"AudioCare (Concept)","description":"Audiology clinic concept with a bold hero, service cards and an FAQ section.","creator":{"@id":"https://yanellegit.github.io/personal_portfolio_yanelle/#person"}}},{"@type":"ListItem","position":26,"item":{"@type":"CreativeWork","name":"DentalCare (Concept)","description":"Bright dental clinic concept with treatments, team profiles and a virtual clinic tour.","creator":{"@id":"https://yanellegit.github.io/personal_portfolio_yanelle/#person"}}},{"@type":"ListItem","position":27,"item":{"@type":"CreativeWork","name":"Stratus IT (SA)","description":"Managed IT services website focused on clarity, enterprise trust, and streamlined inquiry capture.","url":"https://www.stratusit.co.za/","creator":{"@id":"https://yanellegit.github.io/personal_portfolio_yanelle/#person"}}},{"@type":"ListItem","position":28,"item":{"@type":"CreativeWork","name":"Vhalemba Mining","description":"Industrial mining group website highlighting operations, safety standards, and stakeholder updates.","url":"https://www.vhalemba.com/","creator":{"@id":"https://yanellegit.github.io/personal_portfolio_yanelle/#person"}}},{"@type":"ListItem","position":29,"item":{"@type":"CreativeWork","name":"Moepathutsi (Consulting)","description":"Advisory and consulting firm website structured for executive readability and direct contact.","url":"https://moepathutsiconsulting.co.za/","creator":{"@id":"https://yanellegit.github.io/personal_portfolio_yanelle/#person"}}},{"@type":"ListItem","position":30,"item":{"@type":"CreativeWork","name":"NGM Advisory Group","description":"Modern advisory firm presence presenting core services, leadership, and consultation booking.","url":"https://www.ngmadvisoryfirm.com/","creator":{"@id":"https://yanellegit.github.io/personal_portfolio_yanelle/#person"}}},{"@type":"ListItem","position":31,"item":{"@type":"CreativeWork","name":"Apexx Wealth","description":"Financial advisory platform designed for authority, structured service tiers, and automated client onboarding inquiries.","url":"https://apexxwealth.co.za/","creator":{"@id":"https://yanellegit.github.io/personal_portfolio_yanelle/#person"}}},{"@type":"ListItem","position":32,"item":{"@type":"CreativeWork","name":"Unpolished (SA)","description":"Editorial lifestyle brand experience balancing minimal aesthetics with bold product storytelling.","url":"https://www.unpolished.co.za/","creator":{"@id":"https://yanellegit.github.io/personal_portfolio_yanelle/#person"}}},{"@type":"ListItem","position":33,"item":{"@type":"CreativeWork","name":"MetSoP","description":"Training and corporate education site structured for fast program discovery and enrollment.","url":"https://www.metsop.com/","creator":{"@id":"https://yanellegit.github.io/personal_portfolio_yanelle/#person"}}},{"@type":"ListItem","position":34,"item":{"@type":"CreativeWork","name":"The Dental Management Partners (TDMP)","description":"Dental management group platform built for authority and multi-practice partnership inquiries.","url":"https://tdmpartnership.com/","creator":{"@id":"https://yanellegit.github.io/personal_portfolio_yanelle/#person"}}},{"@type":"ListItem","position":35,"item":{"@type":"CreativeWork","name":"Rose Guesthouse (Klerksdorp)","description":"Guesthouse site with a price-led hero, WhatsApp and call buttons, room details, a local guide and a quick availability form.","url":"https://www.roseguesthouseklerksdorp.co.za/","creator":{"@id":"https://yanellegit.github.io/personal_portfolio_yanelle/#person"}}}]}]}</script>
 </head>
@@ -846,7 +847,7 @@
 
         <div class="lg:col-span-6 lg:col-start-7 space-y-5 pb-2">
           <p class="lusion-fade-up delay-3 text-[15px] sm:text-[16px] leading-[1.65] text-[#434a59] font-normal max-w-xl">
-            I design and build fast, mobile-friendly websites for clinics, dental practices and small businesses, then automate the follow-up so no inquiry goes cold.
+            I design and build fast, mobile-friendly websites for clinics, dental practices and small businesses, then automate the follow-up so inquiries are easier to keep up with.
           </p>
           <div class="lusion-fade-up delay-4 pt-1">
             <button
@@ -902,7 +903,7 @@
             Featured Work
           </h2>
           <p class="font-sans text-[13px] sm:text-[14px] font-medium leading-relaxed text-[#2c3342] max-w-xs md:text-right">
-            A curated selection of high-converting websites and lead-capture systems built to help growing businesses turn traffic into booked clients.
+            A curated selection of websites and lead-capture systems built to help growing businesses turn visitors into inquiries.
           </p>
         </div>
 
@@ -1207,13 +1208,18 @@
       </div>
       <div id="siteLinks" class="flex flex-wrap gap-3"></div>
     </div>
-    <p class="max-w-6xl mx-auto mt-10 text-[12px] text-slate-500">&copy; 2026 <span data-name="full">Mianelle Tan</span></p>
+    <div class="max-w-6xl mx-auto mt-10 flex flex-wrap items-center gap-x-5 gap-y-1 text-[12px] text-[#444c5e]">
+      <p>&copy; 2026 <span data-name="full">Mianelle Tan</span></p>
+      <a href="privacy.html" class="underline py-1">Privacy &amp; Cookies</a>
+      <a href="terms.html" class="underline py-1">Terms</a>
+    </div>
+    <p class="max-w-6xl mx-auto mt-3 text-[12px] text-[#444c5e]">Some projects shown are design concepts. Brand names and logos belong to their owners, and showing them does not mean they endorse this site.</p>
   </footer>
 
   <!-- =====================================================================
        PROJECT DETAIL / PREVIEW MODAL
        ===================================================================== -->
-  <div id="projectModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4" role="dialog" aria-modal="true">
+  <div id="projectModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="projModalTitle">
     <div id="projectBackdrop" class="modal-backdrop absolute inset-0 bg-black/80 backdrop-blur-md opacity-0"></div>
     <div id="projectPanel" class="modal-panel relative w-full max-w-2xl rounded-3xl bg-[#0e1218] border border-white/15 overflow-hidden shadow-2xl opacity-0 scale-95">
       <button type="button" id="closeProjectModalBtn" aria-label="Close project preview" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-black/60 backdrop-blur-md border border-white/15 text-white flex items-center justify-center hover:bg-black/80 transition-colors">
@@ -1300,8 +1306,8 @@
       </div>
 
       <!-- Chat Thread Area -->
-      <div id="imsgThread" class="flex-1 overflow-y-auto px-4 py-4 space-y-2.5 bg-white">
-        <p id="imsgTimestamp" class="text-center text-[11px] font-medium text-[#8e8e93] pb-2">
+      <div id="imsgThread" role="log" aria-live="polite" aria-label="Messages" tabindex="0" class="flex-1 overflow-y-auto px-4 py-4 space-y-2.5 bg-white">
+        <p id="imsgTimestamp" class="text-center text-[11px] font-medium text-[#6b6b70] pb-2">
           Today at 10:09 PM
         </p>
 
@@ -1345,8 +1351,9 @@
             id="imsgInput"
             type="text"
             autocomplete="off"
-            placeholder="iMessage"
-            class="w-full bg-transparent text-[14.5px] text-[#111111] placeholder-[#a0a0a5] focus:outline-none py-0.5"
+            placeholder="Type your message"
+            aria-label="Type your message"
+            class="w-full bg-transparent text-[14.5px] text-[#111111] placeholder-[#6b6b70] focus:outline-none py-0.5"
           />
           <button
             type="submit"
@@ -1365,6 +1372,7 @@
           </button>
         </div>
       </form>
+      <p class="px-4 pb-3 text-center text-[11.5px] leading-[1.4] text-[#55555a]">Your message and email are only used to reply to you. <a href="privacy.html" target="_blank" rel="noopener" class="underline">Privacy</a></p>
     </div>
   </div>
 
@@ -1423,7 +1431,8 @@
       const v = q('siteHeroVideo');
       if (v) {
         if (SITE.videoPoster) v.poster = SITE.videoPoster;
-        if (SITE.heroVideo) { v.src = SITE.heroVideo; v.load(); const p = v.play(); if (p) p.catch(() => {}); }
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { v.autoplay = false; v.controls = true; if (SITE.heroVideo) v.src = SITE.heroVideo; }
+        else if (SITE.heroVideo) { v.src = SITE.heroVideo; v.load(); const p = v.play(); if (p) p.catch(() => {}); }
       }
       const L = SITE.links || {};
       const defs = [['Behance','Bē',L.behance],['LinkedIn','in',L.linkedin],['Upwork','Up',L.upwork],['Email','✉',L.email ? 'mailto:' + L.email : '']];
@@ -1440,7 +1449,7 @@
         }
         if (dock) {
           const a = document.createElement('a');
-          a.href = href; a.textContent = short; a.title = name; a.setAttribute('aria-label', name);
+          a.href = href; a.textContent = short; a.title = name; a.setAttribute('aria-label', short + ' ' + name);
           a.className = 'px-2 py-1 rounded-full text-[11px] font-semibold text-slate-400 hover:text-white hover:bg-white/10 transition-colors';
           if (ext) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
           dock.appendChild(a);
@@ -1532,7 +1541,7 @@
         stripes: false,
         desc: 'Worked on custom website layouts, site migrations, development adjustments, and troubleshooting to bring incomplete website projects closer to completion.',
         bullets: [
-          'Zero-downtime website migrations',
+          'Careful website migrations',
           'Custom layout & CSS adjustments',
           'Bug fixing & troubleshooting',
           'Launch-ready QA & polish',
@@ -1578,7 +1587,7 @@
         id: 'leadflow-auto',
         title: 'LeadFlow Auto',
         status: 'Now Offering',
-        desc: 'Automated lead-capture, smart forms & appointment-setting pipeline that turns visitors into booked calls 24/7.',
+        desc: 'Automated lead-capture, smart forms & appointment-setting pipeline that helps visitors get in touch and book a call.',
         serviceValue: 'LeadFlow Auto',
         nx: 0.56,
         ny: 0.44,
@@ -1587,7 +1596,7 @@
         id: 'ai-web-builds',
         title: 'AI Web Builds',
         status: 'Live',
-        desc: 'High-converting WordPress, Wix & custom front-end sites built for sub-second speed, mobile clarity & SEO.',
+        desc: 'WordPress, Wix & custom front-end sites built with speed, mobile clarity & SEO in mind.',
         serviceValue: 'AI Web Builds',
         nx: 0.72,
         ny: 0.56,
@@ -1714,7 +1723,7 @@
         const el = document.createElement('div');
         el.className = 'hero-card';
         el.setAttribute('role', 'button');
-        el.setAttribute('aria-label', 'Open project: ' + proj.title);
+        el.setAttribute('aria-label', proj.category + ' ' + proj.title + ', open project');
         if (i >= HERO_CARDS.length) el.setAttribute('aria-hidden', 'true'); else el.tabIndex = 0;
         const strips = [];
         for (let k = 0; k < HERO.strips; k++) {
@@ -1725,7 +1734,7 @@
         }
         const chip = document.createElement('span');
         chip.className = 'hero-chip';
-        chip.innerHTML = `<i>${proj.category}</i><b>${proj.title}</b>`;
+        chip.innerHTML = `<i>${proj.category}</i> <b>${proj.title}</b>`;
         el.appendChild(chip);
         const card = { el, strips, chip, chipAngle: 0, chipShown: -1, img: new Image() };
         card.img.onload = () => {
@@ -1939,6 +1948,7 @@
       `;
 
       const trigger = wrapper.querySelector('.zuppo-acc-trigger');
+      trigger.setAttribute('aria-expanded', String(isDefaultOpen));
       const icon = wrapper.querySelector('.acc-toggle-icon');
 
       trigger.addEventListener('click', () => {
@@ -1946,17 +1956,19 @@
         accNodes.forEach((n) => {
           n.wrapper.classList.remove('is-open');
           n.icon.textContent = '+';
+          n.trigger.setAttribute('aria-expanded', 'false');
           n.icon.className = 'acc-toggle-icon w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center text-[18px] font-semibold shrink-0 transition-colors duration-200 bg-white/10 text-white';
         });
         if (willOpen) {
           wrapper.classList.add('is-open');
           icon.textContent = '−';
+          trigger.setAttribute('aria-expanded', 'true');
           icon.className = 'acc-toggle-icon w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center text-[18px] font-semibold shrink-0 transition-colors duration-200 bg-indigo-300 text-[#06080b]';
         }
       });
 
       expAccordion.appendChild(wrapper);
-      accNodes.push({ wrapper, icon });
+      accNodes.push({ wrapper, icon, trigger });
     });
 
     /* Site Mode Archive Grid */
@@ -2409,6 +2421,28 @@
     const projectPanel = document.getElementById('projectPanel');
     let currentProjForInquiry = null;
 
+    /* Pop-ups and the keyboard: Escape closes, Tab stays inside, and focus goes back to where it was */
+    let returnFocusTo = null, openDialog = null;
+    function trapFocus(dialog, close) {
+      if (!openDialog) returnFocusTo = document.activeElement;
+      openDialog = { dialog, close };
+    }
+    function releaseFocus(dialog) {
+      if (!openDialog || openDialog.dialog !== dialog) return;
+      openDialog = null;
+      if (returnFocusTo && returnFocusTo.isConnected) returnFocusTo.focus({ preventScroll: true });
+    }
+    document.addEventListener('keydown', (e) => {
+      if (!openDialog) return;
+      if (e.key === 'Escape') { e.preventDefault(); openDialog.close(); return; }
+      if (e.key !== 'Tab') return;
+      const items = [...openDialog.dialog.querySelectorAll('a[href], button, input, [tabindex="0"]')].filter((el) => !el.disabled && el.offsetParent !== null);
+      if (!items.length) return;
+      const first = items[0], last = items[items.length - 1], inside = openDialog.dialog.contains(document.activeElement);
+      if (e.shiftKey && (document.activeElement === first || !inside)) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && (document.activeElement === last || !inside)) { e.preventDefault(); first.focus(); }
+    });
+
     function openProjectModal(proj) {
       currentProjForInquiry = proj;
       const mImg = document.getElementById('projModalImg');
@@ -2423,12 +2457,15 @@
       visitBtn.style.display = proj.url ? '' : 'none';
       projectModal.classList.remove('hidden');
       projectModal.classList.add('flex');
+      trapFocus(projectModal, closeProjectModal);
+      document.getElementById('closeProjectModalBtn').focus({ preventScroll: true });
       requestAnimationFrame(() => {
         projectBackdrop.classList.remove('opacity-0');
         projectPanel.classList.remove('opacity-0', 'scale-95');
       });
     }
     function closeProjectModal() {
+      releaseFocus(projectModal);
       projectBackdrop.classList.add('opacity-0');
       projectPanel.classList.add('opacity-0', 'scale-95');
       setTimeout(() => {
@@ -2469,12 +2506,12 @@
     function updateSendButtonState() {
       const hasText = imsgInput.value.trim().length > 0;
       if (hasText) {
-        imsgActionBtn.classList.add('bg-[#007AFF]', 'text-white');
+        imsgActionBtn.classList.add('bg-[#0066d6]', 'text-white');
         imsgActionBtn.classList.remove('text-[#8e8e93]');
         imsgMicIcon.classList.add('hidden');
         imsgSendIcon.classList.remove('hidden');
       } else {
-        imsgActionBtn.classList.remove('bg-[#007AFF]', 'text-white');
+        imsgActionBtn.classList.remove('bg-[#0066d6]', 'text-white');
         imsgActionBtn.classList.add('text-[#8e8e93]');
         imsgMicIcon.classList.remove('hidden');
         imsgSendIcon.classList.add('hidden');
@@ -2507,6 +2544,7 @@
       updateSendButtonState();
       inquiryModal.classList.remove('hidden');
       inquiryModal.classList.add('flex');
+      trapFocus(inquiryModal, closeInquiry);
       requestAnimationFrame(() => {
         inquiryBackdrop.classList.remove('opacity-0');
         inquiryPanel.classList.remove('opacity-0', 'scale-95');
@@ -2515,6 +2553,7 @@
     }
 
     function closeInquiry() {
+      releaseFocus(inquiryModal);
       inquiryBackdrop.classList.add('opacity-0');
       inquiryPanel.classList.add('opacity-0', 'scale-95');
       imsgQuickTags.classList.add('hidden');
@@ -2539,7 +2578,7 @@
       row.className = mine ? 'flex justify-end pr-1' : 'flex justify-start pl-1';
       const b = document.createElement('div');
       b.className = mine
-        ? 'imsg-out-tail max-w-[82%] px-3.5 py-2 rounded-[18px] bg-[#007AFF] text-white text-[14.5px] leading-[1.35] break-words'
+        ? 'imsg-out-tail max-w-[82%] px-3.5 py-2 rounded-[18px] bg-[#0066d6] text-white text-[14.5px] leading-[1.35] break-words'
         : 'imsg-in-tail max-w-[84%] px-3.5 py-2 rounded-[18px] bg-[#e9e9eb] text-[#111111] text-[14.5px] leading-[1.35]';
       if (typeof content === 'string') b.textContent = content; else b.appendChild(content);
       row.appendChild(b);
@@ -2577,20 +2616,22 @@
       } catch (err) { return false; }
     }
 
+    function setPrompt(text) { imsgInput.placeholder = text; imsgInput.setAttribute('aria-label', text); }
+
     async function finishInquiry() {
       imsgInput.disabled = true;
       const ok = await sendInquiry(chatState.message, chatState.email);
       imsgInput.disabled = false;
-      imsgInput.placeholder = 'iMessage';
+      setPrompt('Type your message');
       chatState.step = 'message';
       if (ok) {
-        await botSay(`Thanks for reaching out! ${SITE.firstName} received your message and will reply to ${chatState.email} within 24 hours (PHT).`);
+        await botSay(`Thanks for reaching out! Your message was sent, and ${SITE.firstName} will reply to ${chatState.email}.`);
       } else {
         const wrap = document.createElement('span');
         wrap.append('Sorry, that did not go through. Please email me directly at ');
         const a = document.createElement('a');
         a.href = 'mailto:' + SITE.links.email + '?subject=' + encodeURIComponent('Website inquiry') + '&body=' + encodeURIComponent(chatState.message + '\n\nFrom: ' + chatState.email);
-        a.textContent = SITE.links.email; a.className = 'underline text-[#007AFF]';
+        a.textContent = SITE.links.email; a.className = 'underline text-[#0053ad]';
         wrap.appendChild(a); wrap.append('.');
         await botSay(wrap);
       }
@@ -2609,7 +2650,7 @@
         chatState.message = text;
         if (chatState.email) { await finishInquiry(); return; }
         chatState.step = 'email';
-        imsgInput.placeholder = 'Your email address';
+        setPrompt('Your email address');
         imsgInput.setAttribute('inputmode', 'email');
         await botSay('Thanks! What email should I reply to?');
         imsgInput.focus();

@@ -1,0 +1,15 @@
+/* Privacy and Terms pages */
+* { box-sizing: border-box; }
+body { margin: 0 auto; max-width: 720px; padding: 28px 24px 56px; font: 400 17px/1.65 Nunito, system-ui, sans-serif; color: #2c3342; background: #fff; }
+h1, h2 { font-family: Montserrat, Nunito, sans-serif; color: #0b0d14; line-height: 1.15; }
+h1 { margin: 40px 0 8px; font-size: clamp(32px, 8vw, 48px); font-weight: 600; letter-spacing: -.045em; }
+h2 { margin: 36px 0 8px; font-size: 21px; font-weight: 700; letter-spacing: -.02em; }
+p { margin: 0 0 12px; }
+ul { margin: 0 0 12px; padding-left: 22px; }
+li { margin-bottom: 6px; }
+a { color: #4338ca; text-underline-offset: 3px; overflow-wrap: anywhere; }
+a:focus-visible { outline: 3px solid #4f46e5; outline-offset: 3px; border-radius: 4px; }
+.date { color: #555d6e; font-size: 15px; }
+header a { display: inline-block; padding: 8px 0; font-weight: 700; }
+footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid #e3e5ee; font-size: 14px; color: #444c5e; }
+footer a { margin-left: 14px; }
