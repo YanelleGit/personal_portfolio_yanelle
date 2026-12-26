@@ -21,7 +21,7 @@
 - DrinkUP: Playful mobile bar hire site with a bright palette, a featured cocktail menu, reviews and event booking.
 - Laura Hockey: Personal brand site for a health and wellness speaker and coach, with a bold type-led hero and a clear contact path. (https://laurahockey.com/)
 - InterFlex: Architecture and interior studio site with a dark, elegant look, gold accents and four clear service areas. (https://yanellegit.github.io/architecture/)
-- Regency Book Collection (Concept): Regency-style book landing page concept with gilded frames, trailing wisteria, a shoppable five-book collection and parchment-style reader notes.
+- Bridgerton Concept Bookshop: Bridgerton-inspired concept bookshop with gilded frames, trailing wisteria, a shoppable five-book collection and parchment-style reader notes. (https://yanellegit.github.io/gentle-readers/)
 - Lancaster Coffee and Pastry Shop: Menu-led site for a coffee and pastry shop, with product cards, pricing and customer testimonials.
 - TheraCare: Warm therapy practice site with an illustrated style, therapist profiles and a simple find-a-therapist path.
 - Numa Psychiatry and Psychedelic Medicine: Calm, trust-focused site for a psychiatry practice, with clear text and call actions on every screen. (https://numapsych.com/)
