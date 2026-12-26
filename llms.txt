@@ -20,11 +20,12 @@
 - The Martin Event Space: Warm, romantic site for a wedding and event venue, with packages, a gallery and tour scheduling.
 - DrinkUP: Playful mobile bar hire site with a bright palette, a featured cocktail menu, reviews and event booking.
 - Laura Hockey: Personal brand site for a health and wellness speaker and coach, with a bold type-led hero and a clear contact path. (https://laurahockey.com/)
-- InterFlex: Architecture and interior studio site with a dark, elegant look, gold accents and four clear service areas. (https://yanellegit.github.io/architecture/)
+- Yanelle Studio Architecture (Concept): Architecture studio concept that walks visitors through a house, with a drag-to-reveal sketch-to-photo hero and a time-of-day sunlight guide. (https://yanellegit.github.io/studio-architect/)
 - Bridgerton Concept Bookshop: Bridgerton-inspired concept bookshop with gilded frames, trailing wisteria, a shoppable five-book collection and parchment-style reader notes. (https://yanellegit.github.io/gentle-readers/)
 - Lancaster Coffee and Pastry Shop: Menu-led site for a coffee and pastry shop, with product cards, pricing and customer testimonials.
 - TheraCare: Warm therapy practice site with an illustrated style, therapist profiles and a simple find-a-therapist path.
 - Numa Psychiatry and Psychedelic Medicine: Calm, trust-focused site for a psychiatry practice, with clear text and call actions on every screen. (https://numapsych.com/)
+- InterFlex: Architecture and interior studio site with a dark, elegant look, gold accents and four clear service areas. (https://yanellegit.github.io/architecture/)
 - Realtor Website: Real estate agent site with a property search hero, featured listings and a personal about section.
 - Roseville Center: Interventional psychiatry clinic site with a calm green palette, treatment pages and private-care messaging. (https://rosevillecenter.org/)
 - Wilshire Institute for Interventional Psychiatry: Treatment-focused clinic site with a warm hero image, conditions navigation and text or call actions. (https://wilshireinstitute.com/)
