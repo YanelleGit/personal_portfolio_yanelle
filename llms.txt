@@ -22,6 +22,7 @@
 - Laura Hockey: Personal brand site for a health and wellness speaker and coach, with a bold type-led hero and a clear contact path. (https://laurahockey.com/)
 - Yanelle Studio Architecture (Concept): Architecture studio concept that walks visitors through a house, with a drag-to-reveal sketch-to-photo hero and a time-of-day sunlight guide. (https://yanellegit.github.io/studio-architect/)
 - Bridgerton Concept Bookshop: Bridgerton-inspired concept bookshop with gilded frames, trailing wisteria, a shoppable five-book collection and parchment-style reader notes. (https://yanellegit.github.io/gentle-readers/)
+- Yanelle Cosmetics (Concept): Skincare guide and shop concept: slide the light from morning to night, pick a skin type and follow four clear steps. Also designed as a guide-only phone app. (https://yanellegit.github.io/yanelle-cosmetics/)
 - Lancaster Coffee and Pastry Shop: Menu-led site for a coffee and pastry shop, with product cards, pricing and customer testimonials.
 - TheraCare: Warm therapy practice site with an illustrated style, therapist profiles and a simple find-a-therapist path.
 - Numa Psychiatry and Psychedelic Medicine: Calm, trust-focused site for a psychiatry practice, with clear text and call actions on every screen. (https://numapsych.com/)
