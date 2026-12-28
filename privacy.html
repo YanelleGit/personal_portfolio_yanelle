@@ -2,6 +2,9 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+<!-- Security: only code and files from the places listed here may load. Using a new outside service? Add its address. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Privacy &amp; Cookies | Mianelle Tan</title>
   <meta name="description" content="What information this portfolio collects, why, and how to have it deleted." />
@@ -27,7 +30,7 @@
     <ul>
       <li><a href="https://web3forms.com">Web3Forms</a> delivers the message form to my inbox.</li>
       <li>Google (Gmail) hosts that inbox.</li>
-      <li>GitHub Pages hosts this website. The page also loads a styling script from Tailwind CSS and may load stock pictures from Unsplash.</li>
+      <li>GitHub Pages hosts this website. The page may also load stock pictures from Unsplash.</li>
     </ul>
     <p>Like any website, these services receive technical details such as your IP address and browser type when your device connects to them. They may process information in other countries, under their own privacy policies.</p>
 
