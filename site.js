@@ -35,8 +35,8 @@
 
       // Hero media. Use a link, or a file you uploaded to your repo, e.g. 'img/hero.webp'
       heroImage:  'img/laura-hockey.webp',
-      heroVideo:  'video/video.mp4',  // keep under ~10 MB
-      videoPoster:'video/poster.webp',
+      heroVideo:  'video/responsive-showcase.mp4',  // keep under ~10 MB
+      videoPoster:'video/responsive-showcase-poster.webp',
 
       // Project images: upload img/<project id>.webp to your repo (id = the id in the PROJECTS list below,
       // e.g. img/waterside-dental.webp). If a file is missing, the old image link is used instead.
