@@ -24,7 +24,7 @@
 - Bridgerton Concept Bookshop: Bridgerton-inspired concept bookshop with gilded frames, trailing wisteria, a shoppable five-book collection and parchment-style reader notes. (https://yanellegit.github.io/gentle-readers/)
 - Yanelle Cosmetics (Concept): Skincare guide and shop concept: slide the light from morning to night, pick a skin type and follow four clear steps. Also designed as a guide-only phone app. (https://yanellegit.github.io/yanelle-cosmetics/)
 - Lancaster Coffee and Pastry Shop: Menu-led site for a coffee and pastry shop, with product cards, pricing and customer testimonials.
-- TheraCare: Warm therapy practice site with an illustrated style, therapist profiles and a simple find-a-therapist path.
+- TheraCare (Concept): Illustrated therapy practice concept: a mountain splits open to start the journey, then hills, therapists and hand-drawn scenes move as you scroll. (https://yanellegit.github.io/theracare/)
 - Numa Psychiatry and Psychedelic Medicine: Calm, trust-focused site for a psychiatry practice, with clear text and call actions on every screen. (https://numapsych.com/)
 - InterFlex: Architecture and interior studio site with a dark, elegant look, gold accents and four clear service areas. (https://yanellegit.github.io/architecture/)
 - Realtor Website: Real estate agent site with a property search hero, featured listings and a personal about section.
